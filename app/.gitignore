@@ -43,3 +43,9 @@ yarn-error.*
 # catálogo copiado/generado desde ../catalog (npm run sync-catalog)
 /assets/catalog/
 /src/catalog/generated.ts
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/

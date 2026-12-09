@@ -1,0 +1,29 @@
+import { expect, test } from '@playwright/test';
+
+test('elegir comunidad, tema y nivel, y responder una pregunta', async ({ page }) => {
+  await page.goto('/');
+
+  // Inicio: sin comunidad elegida se muestra el selector.
+  await expect(page.getByText('¿A qué comunidad te presentas?')).toBeVisible();
+  await page.getByText('Andalucía', { exact: true }).click();
+
+  // Con comunidad: chip de la región y botón para estudiar.
+  await expect(page.getByText(/especies? de examen/)).toBeVisible();
+  await page.getByText('Estudiar', { exact: true }).click();
+
+  // Temas: se puede estudiar un bloque entero.
+  await expect(page.getByText('Elige un tema o estudia un bloque entero.')).toBeVisible();
+  await page.getByText(/^Todo /).first().click();
+
+  // Nivel: el nivel 1 viene elegido por defecto.
+  await page.getByText('Empezar', { exact: true }).click();
+
+  // Pregunta: foto, enunciado y 4 opciones.
+  await expect(page.getByText('¿Qué especie es?')).toBeVisible();
+  const options = page.getByRole('button').filter({ hasText: /^[A-Z][a-z]+ [a-z]+$/ });
+  await expect(options).toHaveCount(4);
+
+  // Al responder aparece el botón para continuar.
+  await options.first().click();
+  await expect(page.getByText(/^(Siguiente|Ver resultados)$/)).toBeVisible();
+});

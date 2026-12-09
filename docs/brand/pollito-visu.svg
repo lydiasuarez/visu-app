@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>VISU — pollito caracola</title>
+  <defs>
+    <clipPath id="concha"><path d="M150 392 C138 252 222 146 334 146 C436 146 474 238 466 318 C460 368 424 392 382 392 Z"/></clipPath>
+  </defs>
+  <rect id="fondo" width="512" height="512" fill="#E7F5EB"/>
+  <g stroke="#6E1F2E" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" transform="translate(256 262) scale(0.98) translate(-282 -268)">
+    <ellipse cx="292" cy="404" rx="176" ry="12" fill="#477B61" opacity=".13" stroke="none"/>
+    <!-- Cola -->
+    <path d="M452 340 C470 318 494 312 506 318 C494 328 492 334 502 340 C490 352 494 360 504 366 C480 380 454 380 440 372 Z" fill="#F6A63E"/>
+    <!-- Concha -->
+    <path d="M150 392 C138 252 222 146 334 146 C436 146 474 238 466 318 C460 368 424 392 382 392 Z" fill="#F3A6B7"/>
+    <g clip-path="url(#concha)" stroke="none">
+      <path d="M262 400 C250 300 300 238 360 238 C430 238 470 300 460 360 L460 400 Z" fill="#EE90A6"/>
+      <path d="M240 196 C280 168 342 162 392 184" stroke="#FBD3DD" stroke-width="18" fill="none"/>
+      <circle cx="420" cy="208" r="8" fill="#FFFFFF" opacity=".9"/>
+    </g>
+    <!-- Espiral -->
+    <path d="M196 236 C246 196 334 194 388 236 C440 278 436 364 374 372 C322 378 306 322 334 302 C356 288 380 302 372 324" fill="none"/>
+    <!-- Cresta -->
+    <path d="M160 254 C150 228 170 214 184 226 C184 204 210 200 216 222 C226 206 248 214 240 238 Z" fill="#E8573F"/>
+    <!-- Cabeza -->
+    <path d="M108 330 C108 276 146 240 194 240 C244 240 276 280 276 330 C276 364 262 392 262 392 L130 392 C116 376 108 354 108 330 Z" fill="#F7B04A"/>
+    <!-- Ala -->
+    <path d="M186 392 C184 362 214 346 242 352 C264 356 274 374 268 392 C258 384 246 386 240 392 C232 382 216 382 210 392 Z" fill="#F39A35"/>
+    <!-- Pico -->
+    <path d="M118 304 L76 326 L118 346 Z" fill="#E8573F"/>
+    <!-- Ojo -->
+    <circle cx="196" cy="316" r="32" fill="#FFFFFF"/>
+    <circle cx="203" cy="318" r="16" fill="#6E1F2E" stroke="none"/>
+    <circle cx="208" cy="311" r="5.5" fill="#FFFFFF" stroke="none"/>
+    <!-- Moflete -->
+    <ellipse cx="150" cy="350" rx="15" ry="9" fill="#F3A6B7" stroke="none"/>
+  </g>
+</svg>
