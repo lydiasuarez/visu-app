@@ -1,0 +1,50 @@
+import { Fredoka_600SemiBold, Fredoka_700Bold } from '@expo-google-fonts/fredoka';
+import {
+  Nunito_600SemiBold,
+  Nunito_700Bold_Italic,
+  Nunito_800ExtraBold,
+  Nunito_900Black,
+} from '@expo-google-fonts/nunito';
+import { useFonts } from 'expo-font';
+import { Stack } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+
+import { PhoneFrame } from '@/components/PhoneFrame';
+import { colors } from '@/theme';
+
+/** Navegación raíz: una pila sin cabecera nativa (cada pantalla dibuja la suya). */
+export default function RootLayout() {
+  const [fontsLoaded, fontError] = useFonts({
+    Fredoka_600SemiBold,
+    Fredoka_700Bold,
+    Nunito_600SemiBold,
+    Nunito_700Bold_Italic,
+    Nunito_800ExtraBold,
+    Nunito_900Black,
+  });
+
+  // Sin esto, el texto aparecería un instante con la fuente del sistema.
+  if (!fontsLoaded && !fontError) return null;
+
+  return (
+    <SafeAreaProvider>
+      <PhoneFrame>
+        <StatusBar style="dark" />
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            contentStyle: { backgroundColor: colors.background },
+          }}
+        >
+          <Stack.Screen name="index" />
+          <Stack.Screen name="topics" />
+          <Stack.Screen name="level" options={{ presentation: 'modal' }} />
+          <Stack.Screen name="quiz" options={{ gestureEnabled: false }} />
+          <Stack.Screen name="results" options={{ gestureEnabled: false }} />
+          <Stack.Screen name="design" />
+        </Stack>
+      </PhoneFrame>
+    </SafeAreaProvider>
+  );
+}

@@ -1,0 +1,36 @@
+import { Redirect, router } from 'expo-router';
+import { useMemo } from 'react';
+import { StyleSheet, Text } from 'react-native';
+
+import { Screen } from '@/components/Screen';
+import { TopicTreeList } from '@/components/TopicTreeList';
+import { getCatalog, topicTree } from '@/core';
+import { useStudy } from '@/session/store';
+import { colors, font } from '@/theme';
+
+/** Temas: árbol completo; cualquier nodo abre el selector de nivel. */
+export default function TopicsScreen() {
+  const { regionId } = useStudy();
+  const tree = useMemo(() => topicTree(getCatalog()), []);
+
+  if (!regionId) return <Redirect href="/" />;
+
+  return (
+    <Screen title="Temas" onBack={() => (router.canGoBack() ? router.back() : router.replace('/'))}>
+      <Text style={styles.hint}>Elige un tema o estudia un bloque entero.</Text>
+      <TopicTreeList
+        nodes={tree}
+        onSelect={(node) =>
+          router.push({
+            pathname: '/level',
+            params: { topicId: node.topic.id, topicName: node.topic.name },
+          })
+        }
+      />
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  hint: { fontSize: font.body, color: colors.textMuted },
+});

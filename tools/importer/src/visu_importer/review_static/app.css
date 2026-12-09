@@ -1,0 +1,38 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.4 system-ui, sans-serif; color: #222; }
+header { display: flex; gap: 1em; align-items: center; padding: .5em 1em; background: #eef; border-bottom: 1px solid #ccd; }
+header .rule { flex: 1; font-size: 12px; color: #633; }
+main { display: flex; height: calc(100vh - 46px); }
+#sidebar { width: 360px; border-right: 1px solid #ccc; display: flex; flex-direction: column; }
+#filters { display: flex; gap: .3em; padding: .4em; }
+#filters input { flex: 1; }
+#list { flex: 1; overflow-y: auto; }
+#list h4 { margin: 0; padding: .3em .5em; background: #f4f4f4; font-size: 12px; position: sticky; top: 0; }
+.row { padding: .3em .5em; cursor: pointer; display: flex; gap: .4em; align-items: center; border-bottom: 1px solid #f0f0f0; }
+.row:hover { background: #f8f8ff; }
+.row.sel { background: #dde4ff; }
+.row .name { flex: 1; font-style: italic; }
+.help { padding: .3em .5em; font-size: 11px; color: #666; border-top: 1px solid #ddd; }
+.badge { font-size: 11px; padding: 1px 6px; border-radius: 8px; color: #fff; font-style: normal; }
+.badge.exam { background: #2a7d2a; }
+.badge.problem { background: #c77800; }
+.badge.discarded { background: #777; }
+.mark { width: 1em; text-align: center; color: #2a7d2a; }
+#detail { flex: 1; overflow-y: auto; padding: 1em; }
+.photos { display: flex; flex-wrap: wrap; gap: 1em; }
+.photo { border: 2px solid #ccc; padding: 4px; }
+.photo img { max-width: 560px; max-height: 420px; display: block; }
+.photo.discard { border-color: #c00; opacity: .45; }
+.cols { display: flex; gap: 2em; flex-wrap: wrap; margin-top: 1em; }
+.cols > div { min-width: 300px; }
+table.kv td { padding: 1px 6px; vertical-align: top; }
+table.kv td:first-child { color: #666; }
+.warn { color: #a40; }
+.problems li { margin-bottom: .2em; }
+fieldset { margin-top: 1em; }
+label { display: block; margin: .3em 0; }
+input[type=text], textarea { width: 100%; max-width: 600px; }
+textarea { height: 4em; }
+#save-msg { margin-left: 1em; }
+pre { white-space: pre-wrap; max-height: 60vh; overflow: auto; background: #f6f6f6; padding: .5em; }
+dialog { width: 80vw; }

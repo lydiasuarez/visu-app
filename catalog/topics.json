@@ -1,0 +1,65 @@
+[
+  {
+    "id": "animales",
+    "name": "Animales",
+    "block": "animales",
+    "parent_id": null,
+    "order": 0
+  },
+  {
+    "id": "animales-i",
+    "name": "Animales I: Poríferos y Cnidarios",
+    "block": "animales",
+    "parent_id": "animales",
+    "order": 1
+  },
+  {
+    "id": "animales-i-cnidarios",
+    "name": "Cnidarios",
+    "block": "animales",
+    "parent_id": "animales-i",
+    "order": 2
+  },
+  {
+    "id": "animales-i-porifera",
+    "name": "Porifera",
+    "block": "animales",
+    "parent_id": "animales-i",
+    "order": 1
+  },
+  {
+    "id": "animales-ii",
+    "name": "Animales II: Ctenóforos, Platelmintos, Nematodos y Anélidos",
+    "block": "animales",
+    "parent_id": "animales",
+    "order": 2
+  },
+  {
+    "id": "animales-ii-anelidos",
+    "name": "Anélidos",
+    "block": "animales",
+    "parent_id": "animales-ii",
+    "order": 4
+  },
+  {
+    "id": "animales-ii-ctenoforos",
+    "name": "Ctenóforos",
+    "block": "animales",
+    "parent_id": "animales-ii",
+    "order": 1
+  },
+  {
+    "id": "animales-ii-nematodos",
+    "name": "Nematodos",
+    "block": "animales",
+    "parent_id": "animales-ii",
+    "order": 3
+  },
+  {
+    "id": "animales-ii-platelmintos",
+    "name": "Platelmintos",
+    "block": "animales",
+    "parent_id": "animales-ii",
+    "order": 2
+  }
+]

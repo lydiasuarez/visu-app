@@ -1,0 +1,2955 @@
+[
+  {
+    "id": "acropora-palmata",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Acropora palmata",
+      "genus": "Acropora",
+      "epithet": "palmata"
+    },
+    "name_in_source": "Acropora palmata",
+    "common_names_es": [
+      "Corales en cuernos"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Cnidaria",
+      "class": "Anthozoa",
+      "order": "Scleractinia",
+      "family": "Acroporidae",
+      "genus": "Acropora"
+    },
+    "taxonomy_es": {
+      "phylum": "Cnidarios",
+      "class": "Antozoos",
+      "order": "Escleroactinios",
+      "family": "Acropóridos"
+    },
+    "gbif_key": 5184657,
+    "topic_ids": [
+      "animales-i-cnidarios"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-2f3930e1a8a0"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+        "page": 62
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "actinia-equina",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Actinia equina",
+      "genus": "Actinia",
+      "epithet": "equina"
+    },
+    "name_in_source": "Actinia equina",
+    "common_names_es": [
+      "Actinia roja o tomate de mar"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Cnidaria",
+      "class": "Anthozoa",
+      "order": "Actiniaria",
+      "family": "Actiniidae",
+      "genus": "Actinia"
+    },
+    "taxonomy_es": {
+      "phylum": "Cnidarios",
+      "class": "Antozoos",
+      "order": "Actinarios",
+      "family": "Actinidos"
+    },
+    "gbif_key": 2256559,
+    "topic_ids": [
+      "animales-i-cnidarios"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-3a7d04ec9248",
+      "img-b7c7d04cd155"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+        "page": 58
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "alcyonium-palmatum",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Alcyonium palmatum",
+      "genus": "Alcyonium",
+      "epithet": "palmatum"
+    },
+    "name_in_source": "Alcyonium palmatum",
+    "common_names_es": [
+      "Mano de muerto"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Cnidaria",
+      "class": "Anthozoa",
+      "order": "Malacalcyonacea",
+      "family": "Alcyoniidae",
+      "genus": "Alcyonium"
+    },
+    "taxonomy_es": {
+      "phylum": "Cnidarios",
+      "class": "Antozoos",
+      "order": "Alcionáceos",
+      "family": "Alciónidos"
+    },
+    "gbif_key": 5185161,
+    "topic_ids": [
+      "animales-i-cnidarios"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-a4525b8c67d1",
+      "img-39095d591d32"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+        "page": 42
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "anemonia-sulcata",
+    "kind": "species",
+    "status": "problem",
+    "answer": {
+      "name": "Anemonia sulcata",
+      "genus": "Anemonia",
+      "epithet": "sulcata"
+    },
+    "name_in_source": "Anemonia sulcata",
+    "common_names_es": [
+      "Anémona de mar común"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Cnidaria",
+      "class": "Anthozoa",
+      "order": "Actiniaria",
+      "family": "Actiniidae",
+      "genus": "Anemonia"
+    },
+    "taxonomy_es": {
+      "phylum": "Cnidarios",
+      "class": "Antozoos",
+      "order": "Actinarios",
+      "family": "Actinidos"
+    },
+    "gbif_key": 2256631,
+    "topic_ids": [
+      "animales-i-cnidarios"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-3a7c17ddfc64"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+        "page": 59
+      }
+    ],
+    "problems": [
+      {
+        "type": "disputed",
+        "detail": "GBIF la acepta, pero WoRMS la considera sinónimo de Anemonia viridis",
+        "proposed_name": "Anemonia viridis"
+      }
+    ],
+    "notes": []
+  },
+  {
+    "id": "antipathes-subpinnata",
+    "kind": "species",
+    "status": "problem",
+    "answer": {
+      "name": "Antipathes subpinnata",
+      "genus": "Antipathes",
+      "epithet": "subpinnata"
+    },
+    "name_in_source": "Antipathes subpinnata",
+    "common_names_es": [
+      "Coral negro"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Cnidaria",
+      "class": "Anthozoa",
+      "order": "Antipatharia",
+      "family": "Myriopathidae",
+      "genus": "Antipathella"
+    },
+    "taxonomy_es": {
+      "phylum": "Cnidarios",
+      "class": "Antozoos",
+      "order": "Antipatarios",
+      "family": "Antipátidos"
+    },
+    "gbif_key": 2258434,
+    "topic_ids": [
+      "animales-i-cnidarios"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-61b1d5a3f16e"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+        "page": 54
+      }
+    ],
+    "problems": [
+      {
+        "type": "synonym",
+        "detail": "'Antipathes subpinnata' es sinónimo en GBIF; nombre aceptado propuesto: 'Antipathella subpinnata'",
+        "proposed_name": "Antipathella subpinnata"
+      }
+    ],
+    "notes": [
+      "GBIF: 'Antipathes subpinnata' es sinónimo en GBIF; nombre aceptado propuesto: 'Antipathella subpinnata'"
+    ]
+  },
+  {
+    "id": "aphrodita-aculeata",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Aphrodita aculeata",
+      "genus": "Aphrodita",
+      "epithet": "aculeata"
+    },
+    "name_in_source": "Aphrodita aculeata",
+    "common_names_es": [
+      "Ratón de mar"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Annelida",
+      "class": "Polychaeta",
+      "order": "Phyllodocida",
+      "family": "Aphroditidae",
+      "genus": "Aphrodita"
+    },
+    "taxonomy_es": {
+      "phylum": "Anélidos",
+      "class": "Poliquetos",
+      "order": "Filodócidos",
+      "family": "Afrodítidos"
+    },
+    "gbif_key": 5194803,
+    "topic_ids": [
+      "animales-ii-anelidos"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-4b92c16d91ca"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+        "page": 28
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "aplysina-aerophoba",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Aplysina aerophoba",
+      "genus": "Aplysina",
+      "epithet": "aerophoba"
+    },
+    "name_in_source": "Aplysina aerophoba",
+    "common_names_es": [
+      "Esponja de baño"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Porifera",
+      "class": "Demospongiae",
+      "order": "Verongiida",
+      "family": "Aplysinidae",
+      "genus": "Aplysina"
+    },
+    "taxonomy_es": {
+      "phylum": "Porifera",
+      "class": "Demosponjas",
+      "order": "Veróngidos",
+      "family": "Aplysinidae"
+    },
+    "gbif_key": 2239334,
+    "topic_ids": [
+      "animales-i-porifera"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-76827ceb5958"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+        "page": 22
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "arenicola-marina",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Arenicola marina",
+      "genus": "Arenicola",
+      "epithet": "marina"
+    },
+    "name_in_source": "Arenicola marina",
+    "common_names_es": [],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Annelida",
+      "class": "Polychaeta",
+      "order": null,
+      "family": "Arenicolidae",
+      "genus": "Arenicola"
+    },
+    "taxonomy_es": {
+      "phylum": "Anélidos",
+      "class": "Poliquetos",
+      "order": "Capitéllidos",
+      "family": "Arenicólidos"
+    },
+    "gbif_key": 5197443,
+    "topic_ids": [
+      "animales-ii-anelidos"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-ec2aef5df669"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+        "page": 31
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "ascaris-lumbricoides",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Ascaris lumbricoides",
+      "genus": "Ascaris",
+      "epithet": "lumbricoides"
+    },
+    "name_in_source": "Ascaris lumbricoides",
+    "common_names_es": [
+      "Lombriz intestinal"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Nematoda",
+      "class": "Chromadorea",
+      "order": "Rhabditida",
+      "family": "Ascarididae",
+      "genus": "Ascaris"
+    },
+    "taxonomy_es": {
+      "phylum": "Nematodos",
+      "class": "Secernenteos",
+      "order": "Ascaroideos",
+      "family": "Ascarídidos"
+    },
+    "gbif_key": 4558786,
+    "topic_ids": [
+      "animales-ii-nematodos"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-61bccb753422"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+        "page": 26
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "aurelia-aurita",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Aurelia aurita",
+      "genus": "Aurelia",
+      "epithet": "aurita"
+    },
+    "name_in_source": "Aurelia aurita",
+    "common_names_es": [
+      "Medusa común"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Cnidaria",
+      "class": "Scyphozoa",
+      "order": "Semaeostomeae",
+      "family": "Ulmaridae",
+      "genus": "Aurelia"
+    },
+    "taxonomy_es": {
+      "phylum": "Cnidarios",
+      "class": "Escifozoos",
+      "order": "Semeostomas",
+      "family": "Ulmáridos"
+    },
+    "gbif_key": 2264442,
+    "topic_ids": [
+      "animales-i-cnidarios"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-16fd46c083c7",
+      "img-effcedd32fd2"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+        "page": 33
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "beroe-ovata",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Beroe ovata",
+      "genus": "Beroe",
+      "epithet": "ovata"
+    },
+    "name_in_source": "Beroe ovata",
+    "common_names_es": [
+      "Dedal"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Ctenophora",
+      "class": "Nuda",
+      "order": "Beroida",
+      "family": "Beroidae",
+      "genus": "Beroe"
+    },
+    "taxonomy_es": {
+      "phylum": "Ctenóforos",
+      "class": "Nuda",
+      "order": "Beroides",
+      "family": "Béridos"
+    },
+    "gbif_key": 5233152,
+    "topic_ids": [
+      "animales-ii-ctenoforos"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-3379d5e1dcfa"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+        "page": 9
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "carybdea-marsupialis",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Carybdea marsupialis",
+      "genus": "Carybdea",
+      "epithet": "marsupialis"
+    },
+    "name_in_source": "Carybdea marsupialis",
+    "common_names_es": [],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Cnidaria",
+      "class": "Cubozoa",
+      "order": "Carybdeida",
+      "family": "Carybdeidae",
+      "genus": "Carybdea"
+    },
+    "taxonomy_es": {
+      "phylum": "Cnidarios",
+      "class": "Cubozoos",
+      "order": "Caribdeidos",
+      "family": "Carybdeidae"
+    },
+    "gbif_key": 2264711,
+    "topic_ids": [
+      "animales-i-cnidarios"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-ec3a7ca4e253"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+        "page": 31
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "cerianthus-membranaceus",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Cerianthus membranaceus",
+      "genus": "Cerianthus",
+      "epithet": "membranaceus"
+    },
+    "name_in_source": "Cerianthus membranaceus",
+    "common_names_es": [
+      "Cerianteo membranoso"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Cnidaria",
+      "class": "Anthozoa",
+      "order": null,
+      "family": "Cerianthidae",
+      "genus": "Cerianthus"
+    },
+    "taxonomy_es": {
+      "phylum": "Cnidarios",
+      "class": "Antozoos",
+      "order": "Espirularios",
+      "family": "Ceriantáceos"
+    },
+    "gbif_key": 5841862,
+    "topic_ids": [
+      "animales-i-cnidarios"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-58d7b24becd1"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+        "page": 52
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "cestum-veneris",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Cestum veneris",
+      "genus": "Cestum",
+      "epithet": "veneris"
+    },
+    "name_in_source": "Cestum veneris",
+    "common_names_es": [
+      "Cinturón de Venus"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Ctenophora",
+      "class": "Tentaculata",
+      "order": "Cestida",
+      "family": "Cestidae",
+      "genus": "Cestum"
+    },
+    "taxonomy_es": {
+      "phylum": "Ctenóforos",
+      "class": "Tentaculados",
+      "order": "Cestídeos",
+      "family": "Céstidos"
+    },
+    "gbif_key": 2501198,
+    "topic_ids": [
+      "animales-ii-ctenoforos"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-498bd7ccfc1c"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+        "page": 7
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "chrysaora-hysoscella",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Chrysaora hysoscella",
+      "genus": "Chrysaora",
+      "epithet": "hysoscella"
+    },
+    "name_in_source": "Chrysaora hysoscella",
+    "common_names_es": [
+      "Aguamar o acalefo radiado"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Cnidaria",
+      "class": "Scyphozoa",
+      "order": "Semaeostomeae",
+      "family": "Pelagiidae",
+      "genus": "Chrysaora"
+    },
+    "taxonomy_es": {
+      "phylum": "Cnidarios",
+      "class": "Escifozoos",
+      "order": "Semeostomas",
+      "family": "Pelágidos"
+    },
+    "gbif_key": 5185425,
+    "topic_ids": [
+      "animales-i-cnidarios"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-0e36bd09854c"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+        "page": 35
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "cladocora-caespitosa",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Cladocora caespitosa",
+      "genus": "Cladocora",
+      "epithet": "caespitosa"
+    },
+    "name_in_source": "Cladocora caespitosa",
+    "common_names_es": [
+      "Madrépora mediterránea"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Cnidaria",
+      "class": "Anthozoa",
+      "order": "Scleractinia",
+      "family": "Cladocoridae",
+      "genus": "Cladocora"
+    },
+    "taxonomy_es": {
+      "phylum": "Cnidarios",
+      "class": "Antozoos",
+      "order": "Escleroactinios",
+      "family": "Escleroactínidos"
+    },
+    "gbif_key": 2258965,
+    "topic_ids": [
+      "animales-i-cnidarios"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-3114825b1ce8"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+        "page": 61
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "clathrina-coriacea",
+    "kind": "species",
+    "status": "problem",
+    "answer": {
+      "name": "Clathrina coriacea",
+      "genus": "Clathrina",
+      "epithet": "coriacea"
+    },
+    "name_in_source": "Clathrina (Leucoselenia) coriacea",
+    "common_names_es": [],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Porifera",
+      "class": "Calcarea",
+      "order": "Clathrinida",
+      "family": "Clathrinidae",
+      "genus": "Clathrina"
+    },
+    "taxonomy_es": {
+      "phylum": "Porifera",
+      "class": "Calcárea",
+      "order": "Clatrinidos",
+      "family": "Clathrinidaes"
+    },
+    "gbif_key": 5180465,
+    "topic_ids": [
+      "animales-i-porifera"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-a1ec814bf3f9"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+        "page": 5
+      }
+    ],
+    "problems": [
+      {
+        "type": "name_modified",
+        "detail": "El nombre del temario 'Clathrina (Leucoselenia) coriacea' no es un binomio limpio; limpio: 'Clathrina coriacea'",
+        "proposed_name": "Clathrina coriacea"
+      }
+    ],
+    "notes": [
+      "GBIF: Eliminado texto entre paréntesis (subgénero/autoría): (Leucoselenia)",
+      "Extractor: nombre con paréntesis"
+    ]
+  },
+  {
+    "id": "cliona-celata",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Cliona celata",
+      "genus": "Cliona",
+      "epithet": "celata"
+    },
+    "name_in_source": "Cliona celata",
+    "common_names_es": [
+      "Esponja perforante"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Porifera",
+      "class": "Demospongiae",
+      "order": "Clionaida",
+      "family": "Clionaidae",
+      "genus": "Cliona"
+    },
+    "taxonomy_es": {
+      "phylum": "Porifera",
+      "class": "Demosponjas",
+      "order": "Adroméridos",
+      "family": "Clionaidae"
+    },
+    "gbif_key": 5183631,
+    "topic_ids": [
+      "animales-i-porifera"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-46fce135eed6"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+        "page": 15
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "corallium-rubrum",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Corallium rubrum",
+      "genus": "Corallium",
+      "epithet": "rubrum"
+    },
+    "name_in_source": "Corallium rubrum",
+    "common_names_es": [
+      "Coral rojo"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Cnidaria",
+      "class": "Anthozoa",
+      "order": "Scleralcyonacea",
+      "family": "Coralliidae",
+      "genus": "Corallium"
+    },
+    "taxonomy_es": {
+      "phylum": "Cnidarios",
+      "class": "Antozoos",
+      "order": "Alcionáceos",
+      "family": "Corálidos"
+    },
+    "gbif_key": 5185014,
+    "topic_ids": [
+      "animales-i-cnidarios"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-c04e47d4f12d",
+      "img-73dea8068dc5"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+        "page": 44
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "cotylorhiza-tuberculata",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Cotylorhiza tuberculata",
+      "genus": "Cotylorhiza",
+      "epithet": "tuberculata"
+    },
+    "name_in_source": "Cotylorhiza tuberculata",
+    "common_names_es": [
+      "Aguacuajada"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Cnidaria",
+      "class": "Scyphozoa",
+      "order": "Rhizostomeae",
+      "family": "Cepheidae",
+      "genus": "Cotylorhiza"
+    },
+    "taxonomy_es": {
+      "phylum": "Cnidarios",
+      "class": "Escifozoos",
+      "order": "Rizostomas",
+      "family": "Rhizostómidos"
+    },
+    "gbif_key": 2264578,
+    "topic_ids": [
+      "animales-i-cnidarios"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-f221372c94fc"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+        "page": 40
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "cyanea-capillata",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Cyanea capillata",
+      "genus": "Cyanea",
+      "epithet": "capillata"
+    },
+    "name_in_source": "Cyanea capillata",
+    "common_names_es": [
+      "Cianea cabelluda"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Cnidaria",
+      "class": "Scyphozoa",
+      "order": "Semaeostomeae",
+      "family": "Cyaneidae",
+      "genus": "Cyanea"
+    },
+    "taxonomy_es": {
+      "phylum": "Cnidarios",
+      "class": "Escifozoos",
+      "order": "Semeostomas",
+      "family": "Cianeidos"
+    },
+    "gbif_key": 2264478,
+    "topic_ids": [
+      "animales-i-cnidarios"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-86cad6bcd959",
+      "img-07be8f0d813e"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+        "page": 37
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "cyanea-lamarckii",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Cyanea lamarckii",
+      "genus": "Cyanea",
+      "epithet": "lamarckii"
+    },
+    "name_in_source": "Cyanea lamarckii",
+    "common_names_es": [
+      "Cianea de lamarck"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Cnidaria",
+      "class": "Scyphozoa",
+      "order": "Semaeostomeae",
+      "family": "Cyaneidae",
+      "genus": "Cyanea"
+    },
+    "taxonomy_es": {
+      "phylum": "Cnidarios",
+      "class": "Escifozoos",
+      "order": "Semeostomas",
+      "family": "Cianeidos"
+    },
+    "gbif_key": 5720764,
+    "topic_ids": [
+      "animales-i-cnidarios"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-c36ab2ff1a47"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+        "page": 36
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "dugesia-subtentaculata",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Dugesia subtentaculata",
+      "genus": "Dugesia",
+      "epithet": "subtentaculata"
+    },
+    "name_in_source": "Dugesia subtentaculata",
+    "common_names_es": [],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Platyhelminthes",
+      "class": null,
+      "order": "Tricladida",
+      "family": "Dugesiidae",
+      "genus": "Dugesia"
+    },
+    "taxonomy_es": {
+      "phylum": "Platelmintos",
+      "class": "Turbelarios",
+      "order": "Tricládidos",
+      "family": "Dugésidos"
+    },
+    "gbif_key": 5741485,
+    "topic_ids": [
+      "animales-ii-platelmintos"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-8c026e6484ea"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+        "page": 11
+      }
+    ],
+    "problems": [],
+    "notes": [
+      "Extractor: clase no figura en el índice: Turbelarios"
+    ]
+  },
+  {
+    "id": "echinococcus-granulosus",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Echinococcus granulosus",
+      "genus": "Echinococcus",
+      "epithet": "granulosus"
+    },
+    "name_in_source": "Echinococcus granulosus",
+    "common_names_es": [
+      "Equinococo"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Platyhelminthes",
+      "class": "Cestoda",
+      "order": "Cyclophyllidea",
+      "family": "Taeniidae",
+      "genus": "Echinococcus"
+    },
+    "taxonomy_es": {
+      "phylum": "Platelmintos",
+      "class": "Cestodos",
+      "order": "Ciclofilídeos",
+      "family": "Ténidos"
+    },
+    "gbif_key": 5817851,
+    "topic_ids": [
+      "animales-ii-platelmintos"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-8da70c339bd5"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+        "page": 20
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "ectopleura-crocea",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Ectopleura crocea",
+      "genus": "Ectopleura",
+      "epithet": "crocea"
+    },
+    "name_in_source": "Ectopleura crocea",
+    "common_names_es": [],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Cnidaria",
+      "class": "Hydrozoa",
+      "order": "Anthoathecata",
+      "family": "Tubulariidae",
+      "genus": "Ectopleura"
+    },
+    "taxonomy_es": {
+      "phylum": "Cnidarios",
+      "class": "Hidrozoos",
+      "order": "Hidroideo",
+      "family": "Tubuláridos"
+    },
+    "gbif_key": 2265658,
+    "topic_ids": [
+      "animales-i-cnidarios"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-261afc203297"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+        "page": 25
+      }
+    ],
+    "problems": [],
+    "notes": [
+      "Extractor: orden no figura en el índice bajo la clase Hidrozoos: Hidroideo"
+    ]
+  },
+  {
+    "id": "eunicella-verrucosa",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Eunicella verrucosa",
+      "genus": "Eunicella",
+      "epithet": "verrucosa"
+    },
+    "name_in_source": "Eunicella verrucosa",
+    "common_names_es": [
+      "Gorgonia blanca"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Cnidaria",
+      "class": "Anthozoa",
+      "order": "Malacalcyonacea",
+      "family": "Eunicellidae",
+      "genus": "Eunicella"
+    },
+    "taxonomy_es": {
+      "phylum": "Cnidarios",
+      "class": "Antozoos",
+      "order": "Alcionáceos",
+      "family": "Gorgónidos"
+    },
+    "gbif_key": 2263967,
+    "topic_ids": [
+      "animales-i-cnidarios"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-199d810f6c9b",
+      "img-d5ee0edc6f26"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+        "page": 45
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "euplectella-aspergillum",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Euplectella aspergillum",
+      "genus": "Euplectella",
+      "epithet": "aspergillum"
+    },
+    "name_in_source": "Euplectella aspergillum",
+    "common_names_es": [
+      "Regadera de Filipinas"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Porifera",
+      "class": "Hexactinellida",
+      "order": "Lyssacinosida",
+      "family": "Euplectellidae",
+      "genus": "Euplectella"
+    },
+    "taxonomy_es": {
+      "phylum": "Porifera",
+      "class": "Hexactinélidos",
+      "order": "Lisacinósidos",
+      "family": "Euplectellidae"
+    },
+    "gbif_key": 5180237,
+    "topic_ids": [
+      "animales-i-porifera"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-1647fe524f9e"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+        "page": 9
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "fasciola-hepatica",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Fasciola hepatica",
+      "genus": "Fasciola",
+      "epithet": "hepatica"
+    },
+    "name_in_source": "Fasciola hepatica",
+    "common_names_es": [
+      "Duela del hígado"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Platyhelminthes",
+      "class": "Trematoda",
+      "order": "Plagiorchiida",
+      "family": "Fasciolidae",
+      "genus": "Fasciola"
+    },
+    "taxonomy_es": {
+      "phylum": "Platelmintos",
+      "class": "Trematodos",
+      "order": "Equinostómidos",
+      "family": "Fasciólidos"
+    },
+    "gbif_key": 6475141,
+    "topic_ids": [
+      "animales-ii-platelmintos"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-717af50283f7"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+        "page": 15
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "fungia-fugites",
+    "kind": "species",
+    "status": "problem",
+    "answer": {
+      "name": "Fungia fugites",
+      "genus": "Fungia",
+      "epithet": "fugites"
+    },
+    "name_in_source": "Fungia fugites",
+    "common_names_es": [
+      "Corales hongos"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Cnidaria",
+      "class": "Anthozoa",
+      "order": "Scleractinia",
+      "family": "Fungiidae",
+      "genus": "Fungia"
+    },
+    "taxonomy_es": {
+      "phylum": "Cnidarios",
+      "class": "Antozoos",
+      "order": "Escleroactinios",
+      "family": "Fúngidos"
+    },
+    "gbif_key": 2260627,
+    "topic_ids": [
+      "animales-i-cnidarios"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-aa2be3828664"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+        "page": 64
+      }
+    ],
+    "problems": [
+      {
+        "type": "typo_corrected",
+        "detail": "Errata probable: 'fugites' → 'fungites'",
+        "proposed_name": "Fungia fungites"
+      }
+    ],
+    "notes": [
+      "GBIF: Errata probable: 'fugites' → 'fungites'"
+    ]
+  },
+  {
+    "id": "halichondria-panicea",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Halichondria panicea",
+      "genus": "Halichondria",
+      "epithet": "panicea"
+    },
+    "name_in_source": "Halichondria panicea",
+    "common_names_es": [
+      "Pan de gaviota"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Porifera",
+      "class": "Demospongiae",
+      "order": "Suberitida",
+      "family": "Halichondriidae",
+      "genus": "Halichondria"
+    },
+    "taxonomy_es": {
+      "phylum": "Porifera",
+      "class": "Demosponjas",
+      "order": "Halicóndridos",
+      "family": "Halichondriidae"
+    },
+    "gbif_key": 2249942,
+    "topic_ids": [
+      "animales-i-porifera"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-84ad23e87efd",
+      "img-8049bc2cc761"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+        "page": 17
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "hediste-diversicolor",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Hediste diversicolor",
+      "genus": "Hediste",
+      "epithet": "diversicolor"
+    },
+    "name_in_source": "Hediste diversicolor",
+    "common_names_es": [
+      "Gusana común"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Annelida",
+      "class": "Polychaeta",
+      "order": "Phyllodocida",
+      "family": "Nereididae",
+      "genus": "Hediste"
+    },
+    "taxonomy_es": {
+      "phylum": "Anélidos",
+      "class": "Poliquetos",
+      "order": "Filodócidos",
+      "family": "Nereidos"
+    },
+    "gbif_key": 2316416,
+    "topic_ids": [
+      "animales-ii-anelidos"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-0c379e6e3a3f"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+        "page": 29
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "heliopora-coerulea",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Heliopora coerulea",
+      "genus": "Heliopora",
+      "epithet": "coerulea"
+    },
+    "name_in_source": "Heliopora coerulea",
+    "common_names_es": [
+      "Coral azul"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Cnidaria",
+      "class": "Anthozoa",
+      "order": "Scleralcyonacea",
+      "family": "Helioporidae",
+      "genus": "Heliopora"
+    },
+    "taxonomy_es": {
+      "phylum": "Cnidarios",
+      "class": "Antozoos",
+      "order": "Heliporáceos",
+      "family": "Helipóridos"
+    },
+    "gbif_key": 2264328,
+    "topic_ids": [
+      "animales-i-cnidarios"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-bf9e52ba6987",
+      "img-3c0751652984"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+        "page": 48
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "hippospongia-communis",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Hippospongia communis",
+      "genus": "Hippospongia",
+      "epithet": "communis"
+    },
+    "name_in_source": "Hippospongia communis",
+    "common_names_es": [
+      "Esponja de caballo"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Porifera",
+      "class": "Demospongiae",
+      "order": "Dictyoceratida",
+      "family": "Spongiidae",
+      "genus": "Hippospongia"
+    },
+    "taxonomy_es": {
+      "phylum": "Porifera",
+      "class": "Demosponjas",
+      "order": "Dictiocerátidos",
+      "family": "Spongiidae"
+    },
+    "gbif_key": 2238339,
+    "topic_ids": [
+      "animales-i-porifera"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-d4ae9c5ced69"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+        "page": 20
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "hirudo-medicinalis",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Hirudo medicinalis",
+      "genus": "Hirudo",
+      "epithet": "medicinalis"
+    },
+    "name_in_source": "Hirudo medicinalis",
+    "common_names_es": [
+      "Sanguijuela común"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Annelida",
+      "class": "Clitellata",
+      "order": "Arhynchobdellida",
+      "family": "Hirudinidae",
+      "genus": "Hirudo"
+    },
+    "taxonomy_es": {
+      "phylum": "Anélidos",
+      "class": "Clitelados",
+      "order": "Arincobdelidos",
+      "family": "Hirudinideos"
+    },
+    "gbif_key": 2308887,
+    "topic_ids": [
+      "animales-ii-anelidos"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-549810572698"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+        "page": 40
+      }
+    ],
+    "problems": [],
+    "notes": [
+      "Extractor: orden no figura en el índice bajo la clase Clitelados: Arincobdelidos"
+    ]
+  },
+  {
+    "id": "hydra-viridissima",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Hydra viridissima",
+      "genus": "Hydra",
+      "epithet": "viridissima"
+    },
+    "name_in_source": "Hydra viridissima",
+    "common_names_es": [
+      "Hidra verde común"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Cnidaria",
+      "class": "Hydrozoa",
+      "order": "Anthoathecata",
+      "family": "Hydridae",
+      "genus": "Hydra"
+    },
+    "taxonomy_es": {
+      "phylum": "Cnidarios",
+      "class": "Hidrozoos",
+      "order": "Hidroideo",
+      "family": "Hídridos"
+    },
+    "gbif_key": 5185758,
+    "topic_ids": [
+      "animales-i-cnidarios"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-0da34683ee86"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+        "page": 24
+      }
+    ],
+    "problems": [],
+    "notes": [
+      "Extractor: orden no figura en el índice bajo la clase Hidrozoos: Hidroideo"
+    ]
+  },
+  {
+    "id": "lumbricus-terrestris",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Lumbricus terrestris",
+      "genus": "Lumbricus",
+      "epithet": "terrestris"
+    },
+    "name_in_source": "Lumbricus terrestris",
+    "common_names_es": [
+      "Lombriz de Tierra"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Annelida",
+      "class": "Clitellata",
+      "order": "Crassiclitellata",
+      "family": "Lumbricidae",
+      "genus": "Lumbricus"
+    },
+    "taxonomy_es": {
+      "phylum": "Anélidos",
+      "class": "Clitelados",
+      "order": "Sabélidos",
+      "family": "Lumbricidae"
+    },
+    "gbif_key": 4410657,
+    "topic_ids": [
+      "animales-ii-anelidos"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-1e4c1271becf"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+        "page": 38
+      }
+    ],
+    "problems": [
+      {
+        "type": "taxonomy_error",
+        "detail": "El temario lo clasifica en el orden 'Sabélidos' (también en el índice); debería ser Haplotáxidos (Crassiclitellata según GBIF). El nombre científico es correcto.",
+        "proposed_name": null
+      }
+    ],
+    "notes": []
+  },
+  {
+    "id": "meandrina-sp",
+    "kind": "species",
+    "status": "problem",
+    "answer": {
+      "name": "Meandrina sp.",
+      "genus": "Meandrina",
+      "epithet": null
+    },
+    "name_in_source": "Meandrina sp.",
+    "common_names_es": [
+      "Corales cerebroides"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Cnidaria",
+      "class": "Anthozoa",
+      "order": "Scleractinia",
+      "family": "Meandrinidae",
+      "genus": "Meandrina"
+    },
+    "taxonomy_es": {
+      "phylum": "Cnidarios",
+      "class": "Antozoos",
+      "order": "Escleroactinios",
+      "family": "Meandrínidos"
+    },
+    "gbif_key": 2259751,
+    "topic_ids": [
+      "animales-i-cnidarios"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-72ce355f6a4d"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+        "page": 63
+      }
+    ],
+    "problems": [
+      {
+        "type": "genus_only",
+        "detail": "Indicado sólo el género ('sp.'); Género válido en GBIF; falta el epíteto específico",
+        "proposed_name": null
+      }
+    ],
+    "notes": [
+      "GBIF: Indicado sólo el género ('sp.')",
+      "GBIF: Género válido en GBIF; falta el epíteto específico",
+      "Extractor: nombre con 'sp.'"
+    ]
+  },
+  {
+    "id": "millepora-alcicornis",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Millepora alcicornis",
+      "genus": "Millepora",
+      "epithet": "alcicornis"
+    },
+    "name_in_source": "Millepora alcicornis",
+    "common_names_es": [
+      "Formaciones coralinas"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Cnidaria",
+      "class": "Hydrozoa",
+      "order": "Anthoathecata",
+      "family": "Milleporidae",
+      "genus": "Millepora"
+    },
+    "taxonomy_es": {
+      "phylum": "Cnidarios",
+      "class": "Hidrozoos",
+      "order": "Hidroideo",
+      "family": "Millepóridos"
+    },
+    "gbif_key": 2265089,
+    "topic_ids": [
+      "animales-i-cnidarios"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-faf5149d508d",
+      "img-7c004ee27e25"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+        "page": 26
+      }
+    ],
+    "problems": [],
+    "notes": [
+      "Extractor: orden no figura en el índice bajo la clase Hidrozoos: Hidroideo"
+    ]
+  },
+  {
+    "id": "oscarella-lobularis",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Oscarella lobularis",
+      "genus": "Oscarella",
+      "epithet": "lobularis"
+    },
+    "name_in_source": "Oscarella lobularis",
+    "common_names_es": [],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Porifera",
+      "class": "Homoscleromorpha",
+      "order": "Homosclerophorida",
+      "family": "Oscarellidae",
+      "genus": "Oscarella"
+    },
+    "taxonomy_es": {
+      "phylum": "Porifera",
+      "class": "Demosponjas",
+      "order": "Homosclerofóridas",
+      "family": "Oscarellidae"
+    },
+    "gbif_key": 2244594,
+    "topic_ids": [
+      "animales-i-porifera"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-3604b03bf3e1"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+        "page": 11
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "paramuricea-clavata",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Paramuricea clavata",
+      "genus": "Paramuricea",
+      "epithet": "clavata"
+    },
+    "name_in_source": "Paramuricea clavata",
+    "common_names_es": [
+      "Gorgonia"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Cnidaria",
+      "class": "Anthozoa",
+      "order": "Malacalcyonacea",
+      "family": "Paramuriceidae",
+      "genus": "Paramuricea"
+    },
+    "taxonomy_es": {
+      "phylum": "Cnidarios",
+      "class": "Antozoos",
+      "order": "Alcionáceos",
+      "family": "Plexaúridos"
+    },
+    "gbif_key": 2261251,
+    "topic_ids": [
+      "animales-i-cnidarios"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-110d9b3ae797",
+      "img-25994ad0b002"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+        "page": 46
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "pelagia-noctiluca",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Pelagia noctiluca",
+      "genus": "Pelagia",
+      "epithet": "noctiluca"
+    },
+    "name_in_source": "Pelagia noctiluca",
+    "common_names_es": [
+      "Acalefo luminiscente"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Cnidaria",
+      "class": "Scyphozoa",
+      "order": "Semaeostomeae",
+      "family": "Pelagiidae",
+      "genus": "Pelagia"
+    },
+    "taxonomy_es": {
+      "phylum": "Cnidarios",
+      "class": "Escifozoos",
+      "order": "Semeostomas",
+      "family": "Pelágidos"
+    },
+    "gbif_key": 2264423,
+    "topic_ids": [
+      "animales-i-cnidarios"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-6580b33fff28"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+        "page": 34
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "physalia-physalis",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Physalia physalis",
+      "genus": "Physalia",
+      "epithet": "physalis"
+    },
+    "name_in_source": "Physalia physalis",
+    "common_names_es": [
+      "Carabela portuguesa"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Cnidaria",
+      "class": "Hydrozoa",
+      "order": "Siphonophorae",
+      "family": "Physaliidae",
+      "genus": "Physalia"
+    },
+    "taxonomy_es": {
+      "phylum": "Cnidarios",
+      "class": "Hidrozoos",
+      "order": "Sifonóforos",
+      "family": "Fisálidos"
+    },
+    "gbif_key": 2264734,
+    "topic_ids": [
+      "animales-i-cnidarios"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-0c2073ddf5f4",
+      "img-aa2adc0a77f8"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+        "page": 29
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "pleurobrachia-pileus",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Pleurobrachia pileus",
+      "genus": "Pleurobrachia",
+      "epithet": "pileus"
+    },
+    "name_in_source": "Pleurobrachia pileus",
+    "common_names_es": [],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Ctenophora",
+      "class": "Tentaculata",
+      "order": "Cydippida",
+      "family": "Pleurobrachiidae",
+      "genus": "Pleurobrachia"
+    },
+    "taxonomy_es": {
+      "phylum": "Ctenóforos",
+      "class": "Tentaculados",
+      "order": "Cidípedos",
+      "family": "Pleurobránquidos"
+    },
+    "gbif_key": 2501136,
+    "topic_ids": [
+      "animales-ii-ctenoforos"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-89d921981b97"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+        "page": 5
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "pomatoceros-triqueter",
+    "kind": "species",
+    "status": "problem",
+    "answer": {
+      "name": "Pomatoceros triqueter",
+      "genus": "Pomatoceros",
+      "epithet": "triqueter"
+    },
+    "name_in_source": "Pomatoceros triqueter",
+    "common_names_es": [
+      "Gusano incrustante"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Annelida",
+      "class": "Polychaeta",
+      "order": "Sabellida",
+      "family": "Serpulidae",
+      "genus": "Spirobranchus"
+    },
+    "taxonomy_es": {
+      "phylum": "Anélidos",
+      "class": "Poliquetos",
+      "order": "Sabélidos",
+      "family": "Serpúlidos"
+    },
+    "gbif_key": 5959026,
+    "topic_ids": [
+      "animales-ii-anelidos"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-664d75672490",
+      "img-ac0561d28eb5"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+        "page": 36
+      }
+    ],
+    "problems": [
+      {
+        "type": "synonym",
+        "detail": "'Pomatoceros triqueter' es sinónimo en GBIF; nombre aceptado propuesto: 'Spirobranchus triqueter'",
+        "proposed_name": "Spirobranchus triqueter"
+      }
+    ],
+    "notes": [
+      "GBIF: 'Pomatoceros triqueter' es sinónimo en GBIF; nombre aceptado propuesto: 'Spirobranchus triqueter'"
+    ]
+  },
+  {
+    "id": "prostheceraeus-vittatus",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Prostheceraeus vittatus",
+      "genus": "Prostheceraeus",
+      "epithet": "vittatus"
+    },
+    "name_in_source": "Prostheceraeus vittatus",
+    "common_names_es": [],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Platyhelminthes",
+      "class": null,
+      "order": null,
+      "family": "Euryleptidae",
+      "genus": "Prostheceraeus"
+    },
+    "taxonomy_es": {
+      "phylum": "Platelmintos",
+      "class": "Turbelarios",
+      "order": "Policládidos",
+      "family": "Euriléptidos"
+    },
+    "gbif_key": 4344089,
+    "topic_ids": [
+      "animales-ii-platelmintos"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-ee20ac37b1c0"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+        "page": 13
+      }
+    ],
+    "problems": [],
+    "notes": [
+      "Extractor: clase no figura en el índice: Turbelarios"
+    ]
+  },
+  {
+    "id": "pteroeides-spinosum",
+    "kind": "species",
+    "status": "problem",
+    "answer": {
+      "name": "Pteroeides spinosum",
+      "genus": "Pteroeides",
+      "epithet": "spinosum"
+    },
+    "name_in_source": "Pteroeides spinosum",
+    "common_names_es": [
+      "Bulbo de mar"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Cnidaria",
+      "class": "Anthozoa",
+      "order": "Scleralcyonacea",
+      "family": "Pennatulidae",
+      "genus": "Pteroeides"
+    },
+    "taxonomy_es": {
+      "phylum": "Cnidarios",
+      "class": "Antozoos",
+      "order": "Pennatuláceos",
+      "family": "Pennatúlidos"
+    },
+    "gbif_key": 4339740,
+    "topic_ids": [
+      "animales-i-cnidarios"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-3a458282bdc3"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+        "page": 50
+      }
+    ],
+    "problems": [
+      {
+        "type": "synonym",
+        "detail": "'Pteroeides spinosum' es sinónimo en GBIF; nombre aceptado propuesto: 'Pteroeides griseum'",
+        "proposed_name": "Pteroeides griseum"
+      }
+    ],
+    "notes": [
+      "GBIF: 'Pteroeides spinosum' es sinónimo en GBIF; nombre aceptado propuesto: 'Pteroeides griseum'"
+    ]
+  },
+  {
+    "id": "rhizostoma-pulmo",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Rhizostoma pulmo",
+      "genus": "Rhizostoma",
+      "epithet": "pulmo"
+    },
+    "name_in_source": "Rhizostoma pulmo",
+    "common_names_es": [
+      "Acacéfalo azul o aguamala"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Cnidaria",
+      "class": "Scyphozoa",
+      "order": "Rhizostomeae",
+      "family": "Rhizostomatidae",
+      "genus": "Rhizostoma"
+    },
+    "taxonomy_es": {
+      "phylum": "Cnidarios",
+      "class": "Escifozoos",
+      "order": "Rizostomas",
+      "family": "Rhizostómidos"
+    },
+    "gbif_key": 5185453,
+    "topic_ids": [
+      "animales-i-cnidarios"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-7f3397d951d1"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+        "page": 39
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "sabella-pavonina",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Sabella pavonina",
+      "genus": "Sabella",
+      "epithet": "pavonina"
+    },
+    "name_in_source": "Sabella pavonina",
+    "common_names_es": [
+      "Gusano empenachado"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Annelida",
+      "class": "Polychaeta",
+      "order": "Sabellida",
+      "family": "Sabellidae",
+      "genus": "Sabella"
+    },
+    "taxonomy_es": {
+      "phylum": "Anélidos",
+      "class": "Poliquetos",
+      "order": "Sabélidos",
+      "family": "Sabelarideos"
+    },
+    "gbif_key": 2328559,
+    "topic_ids": [
+      "animales-ii-anelidos"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-c9a0ccfe0dd6"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+        "page": 33
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "sabella-spallanzanii",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Sabella spallanzanii",
+      "genus": "Sabella",
+      "epithet": "spallanzanii"
+    },
+    "name_in_source": "Sabella spallanzanii",
+    "common_names_es": [
+      "Espirógrafo",
+      "palmereta",
+      "plumero"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Annelida",
+      "class": "Polychaeta",
+      "order": "Sabellida",
+      "family": "Sabellidae",
+      "genus": "Sabella"
+    },
+    "taxonomy_es": {
+      "phylum": "Anélidos",
+      "class": "Poliquetos",
+      "order": "Sabélidos",
+      "family": "Sabelarideos"
+    },
+    "gbif_key": 2328603,
+    "topic_ids": [
+      "animales-ii-anelidos"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-ce835d48a867",
+      "img-b0b9186d8d2a"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+        "page": 34
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "savaglia-savaglia",
+    "kind": "species",
+    "status": "problem",
+    "answer": {
+      "name": "Savaglia savaglia",
+      "genus": "Savaglia",
+      "epithet": "savaglia"
+    },
+    "name_in_source": "Savaglia savaglia",
+    "common_names_es": [],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Cnidaria",
+      "class": "Anthozoa",
+      "order": "Zoantharia",
+      "family": "Parazoanthidae",
+      "genus": "Savalia"
+    },
+    "taxonomy_es": {
+      "phylum": "Cnidarios",
+      "class": "Antozoos",
+      "order": "Zoantarios",
+      "family": "Parazoántidos"
+    },
+    "gbif_key": 4339663,
+    "topic_ids": [
+      "animales-i-cnidarios"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-3db8f838c150"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+        "page": 56
+      }
+    ],
+    "problems": [
+      {
+        "type": "typo_corrected",
+        "detail": "Errata probable: 'Savaglia' → 'Savalia'",
+        "proposed_name": "Savalia savaglia"
+      }
+    ],
+    "notes": [
+      "GBIF: Errata probable: 'Savaglia' → 'Savalia'"
+    ]
+  },
+  {
+    "id": "serpula-vermicularis",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Serpula vermicularis",
+      "genus": "Serpula",
+      "epithet": "vermicularis"
+    },
+    "name_in_source": "Serpula vermicularis",
+    "common_names_es": [
+      "Gusano tubícula serpentino"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Annelida",
+      "class": "Polychaeta",
+      "order": "Sabellida",
+      "family": "Serpulidae",
+      "genus": "Serpula"
+    },
+    "taxonomy_es": {
+      "phylum": "Anélidos",
+      "class": "Poliquetos",
+      "order": "Sabélidos",
+      "family": "Serpúlidos"
+    },
+    "gbif_key": 8424445,
+    "topic_ids": [
+      "animales-ii-anelidos"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-266f80ec086b",
+      "img-3fc26c482421"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+        "page": 35
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "shistosoma-haematobium",
+    "kind": "species",
+    "status": "problem",
+    "answer": {
+      "name": "Shistosoma haematobium",
+      "genus": "Shistosoma",
+      "epithet": "haematobium"
+    },
+    "name_in_source": "Shistosoma haematobium",
+    "common_names_es": [
+      "Bilharzia de Egipto"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Platyhelminthes",
+      "class": "Trematoda",
+      "order": "Diplostomida",
+      "family": "Schistosomatidae",
+      "genus": "Schistosoma"
+    },
+    "taxonomy_es": {
+      "phylum": "Platelmintos",
+      "class": "Trematodos",
+      "order": "Prosostomados",
+      "family": "Esquistomidae"
+    },
+    "gbif_key": 6101583,
+    "topic_ids": [
+      "animales-ii-platelmintos"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-c47f0afd7f94"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+        "page": 17
+      }
+    ],
+    "problems": [
+      {
+        "type": "typo_corrected",
+        "detail": "GBIF no encontró coincidencia directa (HIGHERRANK); candidato obtenido de alternativas; Errata probable: 'Shistosoma' → 'Schistosoma'",
+        "proposed_name": "Schistosoma haematobium"
+      }
+    ],
+    "notes": [
+      "GBIF: GBIF no encontró coincidencia directa (HIGHERRANK); candidato obtenido de alternativas",
+      "GBIF: Errata probable: 'Shistosoma' → 'Schistosoma'"
+    ]
+  },
+  {
+    "id": "spongia-officinalis",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Spongia officinalis",
+      "genus": "Spongia",
+      "epithet": "officinalis"
+    },
+    "name_in_source": "Spongia officinalis",
+    "common_names_es": [
+      "Esponja de baño"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Porifera",
+      "class": "Demospongiae",
+      "order": "Dictyoceratida",
+      "family": "Spongiidae",
+      "genus": "Spongia"
+    },
+    "taxonomy_es": {
+      "phylum": "Porifera",
+      "class": "Demosponjas",
+      "order": "Dictiocerátidos",
+      "family": "Spongiidae"
+    },
+    "gbif_key": 8234398,
+    "topic_ids": [
+      "animales-i-porifera"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-1a296a608db6"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+        "page": 19
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "suberites-domuncula",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Suberites domuncula",
+      "genus": "Suberites",
+      "epithet": "domuncula"
+    },
+    "name_in_source": "Suberites domuncula",
+    "common_names_es": [
+      "Esponja de ermitaño"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Porifera",
+      "class": "Demospongiae",
+      "order": "Suberitida",
+      "family": "Suberitidae",
+      "genus": "Suberites"
+    },
+    "taxonomy_es": {
+      "phylum": "Porifera",
+      "class": "Demosponjas",
+      "order": "Adroméridos",
+      "family": "Suberitidae"
+    },
+    "gbif_key": 2251254,
+    "topic_ids": [
+      "animales-i-porifera"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-05ea8c371b0a"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+        "page": 14
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "sycon-raphanus",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Sycon raphanus",
+      "genus": "Sycon",
+      "epithet": "raphanus"
+    },
+    "name_in_source": "Sycon raphanus",
+    "common_names_es": [],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Porifera",
+      "class": "Calcarea",
+      "order": "Leucosolenida",
+      "family": "Syconidae",
+      "genus": "Sycon"
+    },
+    "taxonomy_es": {
+      "phylum": "Porifera",
+      "class": "Calcárea",
+      "order": "Leucosolénidos",
+      "family": "Sycettidae"
+    },
+    "gbif_key": 2237798,
+    "topic_ids": [
+      "animales-i-porifera"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-a89a41a2ac89"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+        "page": 7
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "taenia-saginata",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Taenia saginata",
+      "genus": "Taenia",
+      "epithet": "saginata"
+    },
+    "name_in_source": "Taenia saginata",
+    "common_names_es": [
+      "Solitaria inerme"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Platyhelminthes",
+      "class": "Cestoda",
+      "order": "Cyclophyllidea",
+      "family": "Taeniidae",
+      "genus": "Taenia"
+    },
+    "taxonomy_es": {
+      "phylum": "Platelmintos",
+      "class": "Cestodos",
+      "order": "Ciclofilídeos",
+      "family": "Ténidos"
+    },
+    "gbif_key": 6101574,
+    "topic_ids": [
+      "animales-ii-platelmintos"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-f37275acdb15"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+        "page": 21
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "taenia-solium",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Taenia solium",
+      "genus": "Taenia",
+      "epithet": "solium"
+    },
+    "name_in_source": "Taenia solium",
+    "common_names_es": [
+      "Solitaria"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Platyhelminthes",
+      "class": "Cestoda",
+      "order": "Cyclophyllidea",
+      "family": "Taeniidae",
+      "genus": "Taenia"
+    },
+    "taxonomy_es": {
+      "phylum": "Platelmintos",
+      "class": "Cestodos",
+      "order": "Ciclofilídeos",
+      "family": "Ténidos"
+    },
+    "gbif_key": 6101576,
+    "topic_ids": [
+      "animales-ii-platelmintos"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-f2f28a46f303"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+        "page": 19
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "tethya-aurantium",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Tethya aurantium",
+      "genus": "Tethya",
+      "epithet": "aurantium"
+    },
+    "name_in_source": "Tethya aurantium",
+    "common_names_es": [
+      "Naranja de mar"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Porifera",
+      "class": "Demospongiae",
+      "order": "Tethyida",
+      "family": "Tethyidae",
+      "genus": "Tethya"
+    },
+    "taxonomy_es": {
+      "phylum": "Porifera",
+      "class": "Demosponjas",
+      "order": "Adroméridos",
+      "family": "Tethydae"
+    },
+    "gbif_key": 5183451,
+    "topic_ids": [
+      "animales-i-porifera"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-4b0c63e05b79"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+        "page": 13
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "trichinela-spiralis",
+    "kind": "species",
+    "status": "problem",
+    "answer": {
+      "name": "Trichinela spiralis",
+      "genus": "Trichinela",
+      "epithet": "spiralis"
+    },
+    "name_in_source": "Trichinela spiralis",
+    "common_names_es": [
+      "Triquina"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Nematoda",
+      "class": null,
+      "order": "Trichinellida",
+      "family": "Trichinellidae",
+      "genus": "Trichinella"
+    },
+    "taxonomy_es": {
+      "phylum": "Nematodos",
+      "class": "Adenofóreos",
+      "order": "Tricocefaloideos",
+      "family": "Triquinélidos"
+    },
+    "gbif_key": 12176003,
+    "topic_ids": [
+      "animales-ii-nematodos"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-adef9f3237a9",
+      "img-c14e89c1b3cd"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+        "page": 24
+      }
+    ],
+    "problems": [
+      {
+        "type": "typo_corrected",
+        "detail": "Errata probable: 'Trichinela' → 'Trichinella'",
+        "proposed_name": "Trichinella spiralis"
+      }
+    ],
+    "notes": [
+      "GBIF: Errata probable: 'Trichinela' → 'Trichinella'"
+    ]
+  },
+  {
+    "id": "trichuris-trichiura",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Trichuris trichiura",
+      "genus": "Trichuris",
+      "epithet": "trichiura"
+    },
+    "name_in_source": "Trichuris trichiura",
+    "common_names_es": [
+      "Tricocéfalo"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Nematoda",
+      "class": null,
+      "order": "Trichinellida",
+      "family": "Trichuridae",
+      "genus": "Trichuris"
+    },
+    "taxonomy_es": {
+      "phylum": "Nematodos",
+      "class": "Adenofóreos",
+      "order": "Tricocefaloideos",
+      "family": "Trichúridos"
+    },
+    "gbif_key": 4554218,
+    "topic_ids": [
+      "animales-ii-nematodos"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-f9f1139a640e"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+        "page": 23
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "tubipora-musica",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Tubipora musica",
+      "genus": "Tubipora",
+      "epithet": "musica"
+    },
+    "name_in_source": "Tubipora musica",
+    "common_names_es": [
+      "Órgano de mar"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Cnidaria",
+      "class": "Anthozoa",
+      "order": "Malacalcyonacea",
+      "family": "Tubiporidae",
+      "genus": "Tubipora"
+    },
+    "taxonomy_es": {
+      "phylum": "Cnidarios",
+      "class": "Antozoos",
+      "order": "Alcionáceos",
+      "family": "Tubipóridos"
+    },
+    "gbif_key": 2263694,
+    "topic_ids": [
+      "animales-i-cnidarios"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-2d5a14e62c25"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+        "page": 43
+      }
+    ],
+    "problems": [],
+    "notes": []
+  },
+  {
+    "id": "velella-velella",
+    "kind": "species",
+    "status": "exam",
+    "answer": {
+      "name": "Velella velella",
+      "genus": "Velella",
+      "epithet": "velella"
+    },
+    "name_in_source": "Velella velella",
+    "common_names_es": [
+      "Velero",
+      "velilla"
+    ],
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Cnidaria",
+      "class": "Hydrozoa",
+      "order": "Anthoathecata",
+      "family": "Porpitidae",
+      "genus": "Velella"
+    },
+    "taxonomy_es": {
+      "phylum": "Cnidarios",
+      "class": "Hidrozoos",
+      "order": "Hidroideo",
+      "family": "Porpítidos"
+    },
+    "gbif_key": 2265793,
+    "topic_ids": [
+      "animales-i-cnidarios"
+    ],
+    "regions": [
+      "andalucia"
+    ],
+    "image_ids": [
+      "img-b2d0fc8c9478",
+      "img-f83729cba2ad"
+    ],
+    "sources": [
+      {
+        "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+        "page": 27
+      }
+    ],
+    "problems": [],
+    "notes": [
+      "Extractor: orden no figura en el índice bajo la clase Hidrozoos: Hidroideo"
+    ]
+  }
+]

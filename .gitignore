@@ -1,0 +1,12 @@
+# Material original (con derechos, muy pesado) y datos intermedios
+material/
+staging/
+tools/importer/cache/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/

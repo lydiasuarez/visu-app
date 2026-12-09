@@ -1,0 +1,152 @@
+{
+  "$defs": {
+    "FichaReview": {
+      "additionalProperties": false,
+      "description": "Decisión del revisor sobre una ficha de staging. Sobrevive a reimportaciones.\n\ndecision=\"auto\": se aplica la regla automática (GBIF ok y sin avisos → exam; si no → problem).",
+      "properties": {
+        "ficha_id": {
+          "title": "Ficha Id",
+          "type": "string"
+        },
+        "decision": {
+          "default": "auto",
+          "enum": [
+            "auto",
+            "exam",
+            "problem",
+            "discard"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "answer_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Answer Name"
+        },
+        "extra_problems": {
+          "items": {
+            "$ref": "#/$defs/Problem"
+          },
+          "title": "Extra Problems",
+          "type": "array"
+        },
+        "images": {
+          "items": {
+            "$ref": "#/$defs/ImageDecision"
+          },
+          "title": "Images",
+          "type": "array"
+        },
+        "comment": {
+          "default": "",
+          "title": "Comment",
+          "type": "string"
+        },
+        "reviewed_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewed At"
+        }
+      },
+      "required": [
+        "ficha_id"
+      ],
+      "title": "FichaReview",
+      "type": "object"
+    },
+    "ImageDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "title": "File",
+          "type": "string"
+        },
+        "discard": {
+          "default": false,
+          "title": "Discard",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "file"
+      ],
+      "title": "ImageDecision",
+      "type": "object"
+    },
+    "Problem": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "typo_corrected",
+            "synonym",
+            "genus_only",
+            "name_modified",
+            "disputed",
+            "not_found",
+            "ambiguous",
+            "taxonomy_error",
+            "other"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        },
+        "proposed_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Proposed Name"
+        }
+      },
+      "required": [
+        "type",
+        "detail"
+      ],
+      "title": "Problem",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "staging/review.json",
+  "properties": {
+    "schema_version": {
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "fichas": {
+      "additionalProperties": {
+        "$ref": "#/$defs/FichaReview"
+      },
+      "title": "Fichas",
+      "type": "object"
+    }
+  },
+  "title": "ReviewFile",
+  "type": "object"
+}

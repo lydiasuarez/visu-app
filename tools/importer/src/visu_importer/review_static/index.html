@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>VISU · Revisión de fichas</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <strong>VISU · Revisión</strong>
+  <span id="counters"></span>
+  <span class="rule">Regla: cualquier problema deja la ficha <b>fuera del examen</b> salvo que fuerces «examen». Las correcciones nunca se aplican solas.</span>
+  <button id="publish-btn">Publicar</button>
+</header>
+<main>
+  <aside id="sidebar">
+    <div id="filters">
+      <select id="filter">
+        <option value="all">Todas</option>
+        <option value="exam">Examen</option>
+        <option value="problem">Problema</option>
+        <option value="discarded">Descartadas</option>
+        <option value="warnings">Con avisos</option>
+        <option value="unreviewed">Sin revisar</option>
+      </select>
+      <input id="search" type="search" placeholder="Buscar nombre…">
+    </div>
+    <div id="list"></div>
+    <div class="help">Teclas: <kbd>j</kbd>/<kbd>k</kbd> siguiente/anterior · <kbd>s</kbd> guardar</div>
+  </aside>
+  <section id="detail"><p>Selecciona una ficha.</p></section>
+</main>
+<dialog id="publish-dialog">
+  <h3>Resultado de publicar</h3>
+  <pre id="publish-output"></pre>
+  <form method="dialog"><button>Cerrar</button></form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+[project]
+name = "visu-importer"
+version = "0.1.0"
+description = "Importador de material VISU (PDF -> catálogo)"
+requires-python = ">=3.11"
+dependencies = ["pymupdf>=1.24", "httpx>=0.27", "pydantic>=2.7", "fastapi>=0.110", "uvicorn>=0.29", "pillow>=10", "imagehash>=4.3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+visu_importer = ["review_static/*"]
+
+[tool.ruff]
+line-length = 100

@@ -1,0 +1,30 @@
+import type { Catalog, Item } from '@/core/types';
+
+/** "Cnidarios · Antozoos · Escleroactinios · Acropóridos" */
+export function taxonomySummary(item: Item): string {
+  const t = item.taxonomy_es;
+  if (!t) return '';
+  return [t.phylum, t.class, t.order, t.family].filter(Boolean).join(' · ');
+}
+
+export function commonNames(item: Item): string {
+  return item.common_names_es.join(', ');
+}
+
+/** Nombres legibles de las regiones de un item ("andalucia" → "Andalucía"). */
+export function regionNames(catalog: Catalog, item: Item): string[] {
+  return item.regions.map((id) => catalog.regions.find((r) => r.id === id)?.name ?? id);
+}
+
+const RANK_TEXT: Record<string, string> = {
+  genus: 'Comparten el mismo género',
+  family: 'Comparten la misma familia',
+  order: 'Comparten el mismo orden',
+  class: 'Comparten la misma clase',
+  phylum: 'Comparten el mismo filo',
+  kingdom: 'Solo comparten el reino',
+};
+
+export function sharedRankText(rank: string | null): string {
+  return rank ? (RANK_TEXT[rank] ?? '') : 'No comparten ningún grupo taxonómico';
+}

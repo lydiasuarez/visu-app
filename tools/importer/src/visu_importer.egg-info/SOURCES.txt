@@ -1,0 +1,13 @@
+pyproject.toml
+src/visu_importer/__init__.py
+src/visu_importer/extract_ecoem.py
+src/visu_importer/gbif.py
+src/visu_importer/models.py
+src/visu_importer/rules.py
+src/visu_importer.egg-info/PKG-INFO
+src/visu_importer.egg-info/SOURCES.txt
+src/visu_importer.egg-info/dependency_links.txt
+src/visu_importer.egg-info/requires.txt
+src/visu_importer.egg-info/top_level.txt
+tests/test_extract_ecoem.py
+tests/test_gbif.py

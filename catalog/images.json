@@ -1,0 +1,1016 @@
+[
+  {
+    "id": "img-2f3930e1a8a0",
+    "item_id": "acropora-palmata",
+    "file": "images/acropora-palmata/img-2f3930e1a8a0.jpg",
+    "width": 941,
+    "height": 705,
+    "sha256": "2f3930e1a8a0ce63ac1e544a6174d5916edde55f114a641d37326fdc84dcf0af",
+    "phash": "d54e38c2dc3f4b30",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 62
+    }
+  },
+  {
+    "id": "img-3a7d04ec9248",
+    "item_id": "actinia-equina",
+    "file": "images/actinia-equina/img-3a7d04ec9248.jpg",
+    "width": 640,
+    "height": 427,
+    "sha256": "3a7d04ec9248bd6a3ad8b025b46ddfcf94f5f0af2755a84e1de1fd0c8dbe57ad",
+    "phash": "ed8ad749d3119a70",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 58
+    }
+  },
+  {
+    "id": "img-b7c7d04cd155",
+    "item_id": "actinia-equina",
+    "file": "images/actinia-equina/img-b7c7d04cd155.jpg",
+    "width": 1024,
+    "height": 768,
+    "sha256": "b7c7d04cd155cc918343ad09f7afe697e5b4ec10f20f120c9bdf7bbc402eea00",
+    "phash": "839a3865cd4f9d61",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 58
+    }
+  },
+  {
+    "id": "img-a4525b8c67d1",
+    "item_id": "alcyonium-palmatum",
+    "file": "images/alcyonium-palmatum/img-a4525b8c67d1.jpg",
+    "width": 200,
+    "height": 200,
+    "sha256": "a4525b8c67d1329e7683630a59628f5734e952b7dc64d37df68e05104c664640",
+    "phash": "823e7d23d2c42dd9",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 42
+    }
+  },
+  {
+    "id": "img-39095d591d32",
+    "item_id": "alcyonium-palmatum",
+    "file": "images/alcyonium-palmatum/img-39095d591d32.jpg",
+    "width": 800,
+    "height": 814,
+    "sha256": "39095d591d32465c49100bdd733356d21e7a387ab29fae8d236d78a5009a5f23",
+    "phash": "90347b6fea52f01c",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 42
+    }
+  },
+  {
+    "id": "img-3a7c17ddfc64",
+    "item_id": "anemonia-sulcata",
+    "file": "images/anemonia-sulcata/img-3a7c17ddfc64.jpg",
+    "width": 1024,
+    "height": 752,
+    "sha256": "3a7c17ddfc64034b6797c2afa81750b77b9046dfd9ad7ce5859dfe54a1e00a22",
+    "phash": "d2d423969cdb0d3c",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 59
+    }
+  },
+  {
+    "id": "img-61b1d5a3f16e",
+    "item_id": "antipathes-subpinnata",
+    "file": "images/antipathes-subpinnata/img-61b1d5a3f16e.jpg",
+    "width": 664,
+    "height": 604,
+    "sha256": "61b1d5a3f16e048172f6f7989feee6bc664794ce74316f83deb067df323fc062",
+    "phash": "879f79ec803e24a6",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 54
+    }
+  },
+  {
+    "id": "img-4b92c16d91ca",
+    "item_id": "aphrodita-aculeata",
+    "file": "images/aphrodita-aculeata/img-4b92c16d91ca.jpg",
+    "width": 1280,
+    "height": 710,
+    "sha256": "4b92c16d91cae68b92cabce394f958b72c72c7fe1f4bbed3d99628443afb7df9",
+    "phash": "ecd5166817976a0d",
+    "source": {
+      "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+      "page": 28
+    }
+  },
+  {
+    "id": "img-76827ceb5958",
+    "item_id": "aplysina-aerophoba",
+    "file": "images/aplysina-aerophoba/img-76827ceb5958.jpg",
+    "width": 800,
+    "height": 600,
+    "sha256": "76827ceb5958a2a3e2bf5698c9b55c737ee0ec757380e779335a8594b29b315a",
+    "phash": "b5daf0071fe003f4",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 22
+    }
+  },
+  {
+    "id": "img-ec2aef5df669",
+    "item_id": "arenicola-marina",
+    "file": "images/arenicola-marina/img-ec2aef5df669.jpg",
+    "width": 1024,
+    "height": 768,
+    "sha256": "ec2aef5df6691af75a1accf15ca27d20484412325a998cf3168b0dd328d6f1c0",
+    "phash": "d4996a6b25253736",
+    "source": {
+      "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+      "page": 31
+    }
+  },
+  {
+    "id": "img-61bccb753422",
+    "item_id": "ascaris-lumbricoides",
+    "file": "images/ascaris-lumbricoides/img-61bccb753422.jpg",
+    "width": 300,
+    "height": 300,
+    "sha256": "61bccb7534223e967abdfb331a60e3442305430fabce4da9589005ded66e7e21",
+    "phash": "a995472d36363993",
+    "source": {
+      "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+      "page": 26
+    }
+  },
+  {
+    "id": "img-16fd46c083c7",
+    "item_id": "aurelia-aurita",
+    "file": "images/aurelia-aurita/img-16fd46c083c7.jpg",
+    "width": 800,
+    "height": 969,
+    "sha256": "16fd46c083c76a7efa77e91ee7bef383f4c2631bf273597f06583f29e7c6f54f",
+    "phash": "8d9539686161eecb",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 33
+    }
+  },
+  {
+    "id": "img-effcedd32fd2",
+    "item_id": "aurelia-aurita",
+    "file": "images/aurelia-aurita/img-effcedd32fd2.jpg",
+    "width": 1024,
+    "height": 768,
+    "sha256": "effcedd32fd233fe0151373135fc7d721edee31c1aefe247a83340a1e83cce5e",
+    "phash": "cf66309c3233cbcc",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 33
+    }
+  },
+  {
+    "id": "img-3379d5e1dcfa",
+    "item_id": "beroe-ovata",
+    "file": "images/beroe-ovata/img-3379d5e1dcfa.jpg",
+    "width": 1024,
+    "height": 768,
+    "sha256": "3379d5e1dcfa949f2b84e09d8dcb71e5dc4bc708fb6e8f76754ace93f7450217",
+    "phash": "978d6e635390acaa",
+    "source": {
+      "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+      "page": 9
+    }
+  },
+  {
+    "id": "img-ec3a7ca4e253",
+    "item_id": "carybdea-marsupialis",
+    "file": "images/carybdea-marsupialis/img-ec3a7ca4e253.jpg",
+    "width": 300,
+    "height": 200,
+    "sha256": "ec3a7ca4e2533e9a146b690f775dc382dd3aad267b4112cf5bf6267cb189173a",
+    "phash": "a70ca6345cb7cb1c",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 31
+    }
+  },
+  {
+    "id": "img-58d7b24becd1",
+    "item_id": "cerianthus-membranaceus",
+    "file": "images/cerianthus-membranaceus/img-58d7b24becd1.jpg",
+    "width": 708,
+    "height": 473,
+    "sha256": "58d7b24becd16b13afe611cf8aaa4acec9250c49595bb08e6b5158d243a614b9",
+    "phash": "8719f2768ce66166",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 52
+    }
+  },
+  {
+    "id": "img-498bd7ccfc1c",
+    "item_id": "cestum-veneris",
+    "file": "images/cestum-veneris/img-498bd7ccfc1c.jpg",
+    "width": 646,
+    "height": 595,
+    "sha256": "498bd7ccfc1ca4f10bd3776d68413e77d9fe8bc87812e73d255855999aa55311",
+    "phash": "c1e33b1f3c38f0e0",
+    "source": {
+      "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+      "page": 7
+    }
+  },
+  {
+    "id": "img-0e36bd09854c",
+    "item_id": "chrysaora-hysoscella",
+    "file": "images/chrysaora-hysoscella/img-0e36bd09854c.jpg",
+    "width": 1024,
+    "height": 681,
+    "sha256": "0e36bd09854c768859f471c08bf59cbb690aa617be13f8c12655fb6802232d33",
+    "phash": "866f3198ce3399cc",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 35
+    }
+  },
+  {
+    "id": "img-3114825b1ce8",
+    "item_id": "cladocora-caespitosa",
+    "file": "images/cladocora-caespitosa/img-3114825b1ce8.jpg",
+    "width": 1024,
+    "height": 768,
+    "sha256": "3114825b1ce80222100d3f823ad85a9f4dd814c0856e5d74c8bf03c645e50e64",
+    "phash": "d6c22ce434ba6d4b",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 61
+    }
+  },
+  {
+    "id": "img-a1ec814bf3f9",
+    "item_id": "clathrina-coriacea",
+    "file": "images/clathrina-coriacea/img-a1ec814bf3f9.jpg",
+    "width": 1280,
+    "height": 865,
+    "sha256": "a1ec814bf3f9e9e3df48327dc82647240f158e224edc9dfd7a02f7fd535504ed",
+    "phash": "980573e68cdde835",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 5
+    }
+  },
+  {
+    "id": "img-46fce135eed6",
+    "item_id": "cliona-celata",
+    "file": "images/cliona-celata/img-46fce135eed6.jpg",
+    "width": 1024,
+    "height": 768,
+    "sha256": "46fce135eed632460f7a53ec82a94d491ae60c8b354cc80b3adac9da5b9f3bbb",
+    "phash": "c0d03e3fe1c4d69a",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 15
+    }
+  },
+  {
+    "id": "img-c04e47d4f12d",
+    "item_id": "corallium-rubrum",
+    "file": "images/corallium-rubrum/img-c04e47d4f12d.jpg",
+    "width": 1024,
+    "height": 768,
+    "sha256": "c04e47d4f12d67bc575891d96e36d949f4a43c74de182f3eafe28c5062ad794e",
+    "phash": "d32dbed9621c83a1",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 44
+    }
+  },
+  {
+    "id": "img-73dea8068dc5",
+    "item_id": "corallium-rubrum",
+    "file": "images/corallium-rubrum/img-73dea8068dc5.jpg",
+    "width": 760,
+    "height": 570,
+    "sha256": "73dea8068dc5bb53f7cafc1258fb8321578fb966a511062276363e77cee12bbb",
+    "phash": "f5c36ea71aa608c9",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 44
+    }
+  },
+  {
+    "id": "img-f221372c94fc",
+    "item_id": "cotylorhiza-tuberculata",
+    "file": "images/cotylorhiza-tuberculata/img-f221372c94fc.jpg",
+    "width": 800,
+    "height": 800,
+    "sha256": "f221372c94fcaf58f7b13b856ebfd858037ba5156ec6a8a949c65406511f838b",
+    "phash": "919f7a61a07e9685",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 40
+    }
+  },
+  {
+    "id": "img-86cad6bcd959",
+    "item_id": "cyanea-capillata",
+    "file": "images/cyanea-capillata/img-86cad6bcd959.jpg",
+    "width": 1024,
+    "height": 790,
+    "sha256": "86cad6bcd95936a5779793339bd88fba5cf202d015a4d44a406e259ebcf0880d",
+    "phash": "93966a6b64649dc6",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 37
+    }
+  },
+  {
+    "id": "img-07be8f0d813e",
+    "item_id": "cyanea-capillata",
+    "file": "images/cyanea-capillata/img-07be8f0d813e.jpg",
+    "width": 450,
+    "height": 600,
+    "sha256": "07be8f0d813e4d1f211051590737c3c74cfb3ecb5399a8bfce1b423e309c1110",
+    "phash": "cb84342e3f6be1d0",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 37
+    }
+  },
+  {
+    "id": "img-c36ab2ff1a47",
+    "item_id": "cyanea-lamarckii",
+    "file": "images/cyanea-lamarckii/img-c36ab2ff1a47.jpg",
+    "width": 1280,
+    "height": 1024,
+    "sha256": "c36ab2ff1a4741ca101aa2354e8fc8f76e45f0b927631cd9e7c10a705b3e4457",
+    "phash": "e1e09e97ca3d1c92",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 36
+    }
+  },
+  {
+    "id": "img-8c026e6484ea",
+    "item_id": "dugesia-subtentaculata",
+    "file": "images/dugesia-subtentaculata/img-8c026e6484ea.jpg",
+    "width": 800,
+    "height": 664,
+    "sha256": "8c026e6484ea3bd2510943b83b8ae5f6ab32ebf034ea468540c89443991054b9",
+    "phash": "d1ca65361b8d463b",
+    "source": {
+      "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+      "page": 11
+    }
+  },
+  {
+    "id": "img-8da70c339bd5",
+    "item_id": "echinococcus-granulosus",
+    "file": "images/echinococcus-granulosus/img-8da70c339bd5.jpg",
+    "width": 1024,
+    "height": 768,
+    "sha256": "8da70c339bd585e055a699f97e48484845890b1c01a2ab77f3518fd5a61de624",
+    "phash": "c94a96256d3b66c9",
+    "source": {
+      "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+      "page": 20
+    }
+  },
+  {
+    "id": "img-261afc203297",
+    "item_id": "ectopleura-crocea",
+    "file": "images/ectopleura-crocea/img-261afc203297.jpg",
+    "width": 640,
+    "height": 428,
+    "sha256": "261afc2032973415d291fffd5a5828d3a34265d42194881ab5a2ac63b4904ff8",
+    "phash": "dde926da0c4722e5",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 25
+    }
+  },
+  {
+    "id": "img-199d810f6c9b",
+    "item_id": "eunicella-verrucosa",
+    "file": "images/eunicella-verrucosa/img-199d810f6c9b.jpg",
+    "width": 640,
+    "height": 480,
+    "sha256": "199d810f6c9bb5595081a2ffa229e83f977e97255ba7f76c863e12cf55b72c05",
+    "phash": "f47e0e0d5531bb24",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 45
+    }
+  },
+  {
+    "id": "img-d5ee0edc6f26",
+    "item_id": "eunicella-verrucosa",
+    "file": "images/eunicella-verrucosa/img-d5ee0edc6f26.jpg",
+    "width": 1024,
+    "height": 768,
+    "sha256": "d5ee0edc6f2669ba923b22926bed67703f6ae1713e82b75ce73e78fc70182fdf",
+    "phash": "dbcb303664c4678e",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 45
+    }
+  },
+  {
+    "id": "img-1647fe524f9e",
+    "item_id": "euplectella-aspergillum",
+    "file": "images/euplectella-aspergillum/img-1647fe524f9e.jpg",
+    "width": 584,
+    "height": 450,
+    "sha256": "1647fe524f9ee3be16c918272bf4ca3ef08c1f553cbc57e0c4da95d5964a52ae",
+    "phash": "cb33348cc3ccc72b",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 9
+    }
+  },
+  {
+    "id": "img-717af50283f7",
+    "item_id": "fasciola-hepatica",
+    "file": "images/fasciola-hepatica/img-717af50283f7.jpg",
+    "width": 448,
+    "height": 336,
+    "sha256": "717af50283f77c787717d5005321cd490905ae01783ea64f297ac4c06f612d03",
+    "phash": "c1c26a3d95cacb8d",
+    "source": {
+      "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+      "page": 15
+    }
+  },
+  {
+    "id": "img-aa2be3828664",
+    "item_id": "fungia-fugites",
+    "file": "images/fungia-fugites/img-aa2be3828664.jpg",
+    "width": 1024,
+    "height": 761,
+    "sha256": "aa2be3828664c37ff85b26ab4aa97712e3350574299f8ae7dcf55fff82209763",
+    "phash": "a984fc1f303f3079",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 64
+    }
+  },
+  {
+    "id": "img-84ad23e87efd",
+    "item_id": "halichondria-panicea",
+    "file": "images/halichondria-panicea/img-84ad23e87efd.jpg",
+    "width": 1280,
+    "height": 720,
+    "sha256": "84ad23e87efdf7ba6b44a7fc85b22d30942f833f887b4178e35542cc5a2374eb",
+    "phash": "afbc6e4a552da822",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 17
+    }
+  },
+  {
+    "id": "img-8049bc2cc761",
+    "item_id": "halichondria-panicea",
+    "file": "images/halichondria-panicea/img-8049bc2cc761.jpg",
+    "width": 1280,
+    "height": 850,
+    "sha256": "8049bc2cc7613a559b4d565dec25b3140813b8b9a152e898cd3e5188a0159086",
+    "phash": "c0cc1df9473c31e3",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 17
+    }
+  },
+  {
+    "id": "img-0c379e6e3a3f",
+    "item_id": "hediste-diversicolor",
+    "file": "images/hediste-diversicolor/img-0c379e6e3a3f.jpg",
+    "width": 792,
+    "height": 594,
+    "sha256": "0c379e6e3a3f9f1e3a7f2e814358dad6b1a5669eb45c4bc3a922f16dc79db877",
+    "phash": "dc7da4de6b609094",
+    "source": {
+      "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+      "page": 29
+    }
+  },
+  {
+    "id": "img-bf9e52ba6987",
+    "item_id": "heliopora-coerulea",
+    "file": "images/heliopora-coerulea/img-bf9e52ba6987.jpg",
+    "width": 800,
+    "height": 600,
+    "sha256": "bf9e52ba698717bcdcbffff85daf5b7e0ebfb9012b8d9259736176ccb38dcab6",
+    "phash": "89e4217daa1e2d7a",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 48
+    }
+  },
+  {
+    "id": "img-3c0751652984",
+    "item_id": "heliopora-coerulea",
+    "file": "images/heliopora-coerulea/img-3c0751652984.jpg",
+    "width": 800,
+    "height": 600,
+    "sha256": "3c075165298442494314e38866998c67173fa8386132ecf802a401483879356d",
+    "phash": "af8007d534ef384d",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 48
+    }
+  },
+  {
+    "id": "img-d4ae9c5ced69",
+    "item_id": "hippospongia-communis",
+    "file": "images/hippospongia-communis/img-d4ae9c5ced69.jpg",
+    "width": 800,
+    "height": 600,
+    "sha256": "d4ae9c5ced6995af8df262022105fa6844434f8a71fb77c0b319542d04bf4643",
+    "phash": "b266ce92b4cd49d8",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 20
+    }
+  },
+  {
+    "id": "img-549810572698",
+    "item_id": "hirudo-medicinalis",
+    "file": "images/hirudo-medicinalis/img-549810572698.jpg",
+    "width": 800,
+    "height": 730,
+    "sha256": "549810572698b6f7227b9cf2ece8609ad6de1bb158a53fc7b21ba1d55e22c09c",
+    "phash": "be8fc160cbb02ccb",
+    "source": {
+      "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+      "page": 40
+    }
+  },
+  {
+    "id": "img-0da34683ee86",
+    "item_id": "hydra-viridissima",
+    "file": "images/hydra-viridissima/img-0da34683ee86.jpg",
+    "width": 1000,
+    "height": 667,
+    "sha256": "0da34683ee860e9e61d66674c5ec8124e001fbae5368061ac15ce8339397652f",
+    "phash": "c11f6037c7d807e6",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 24
+    }
+  },
+  {
+    "id": "img-1e4c1271becf",
+    "item_id": "lumbricus-terrestris",
+    "file": "images/lumbricus-terrestris/img-1e4c1271becf.jpg",
+    "width": 660,
+    "height": 663,
+    "sha256": "1e4c1271becf961451f526680012b0afa27fb3504d1073eed0af9d6c1501af50",
+    "phash": "aa14552add3b5936",
+    "source": {
+      "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+      "page": 38
+    }
+  },
+  {
+    "id": "img-72ce355f6a4d",
+    "item_id": "meandrina-sp",
+    "file": "images/meandrina-sp/img-72ce355f6a4d.jpg",
+    "width": 1024,
+    "height": 768,
+    "sha256": "72ce355f6a4d07ed4035dda497f2ee0135fbd336669939a82b3852a9cb1a2727",
+    "phash": "c0c06e5e6f2e3965",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 63
+    }
+  },
+  {
+    "id": "img-faf5149d508d",
+    "item_id": "millepora-alcicornis",
+    "file": "images/millepora-alcicornis/img-faf5149d508d.jpg",
+    "width": 640,
+    "height": 480,
+    "sha256": "faf5149d508d73dbbe24813cae8743f6dea2e14da399255ca2a905e7d4d9d661",
+    "phash": "c11a666d94e70b5b",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 26
+    }
+  },
+  {
+    "id": "img-7c004ee27e25",
+    "item_id": "millepora-alcicornis",
+    "file": "images/millepora-alcicornis/img-7c004ee27e25.jpg",
+    "width": 800,
+    "height": 1067,
+    "sha256": "7c004ee27e252b5000971244d96c0bb2d4436eeb7e92ea5fcadbad4183320ddc",
+    "phash": "df482d7d302361b6",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 26
+    }
+  },
+  {
+    "id": "img-3604b03bf3e1",
+    "item_id": "oscarella-lobularis",
+    "file": "images/oscarella-lobularis/img-3604b03bf3e1.jpg",
+    "width": 1280,
+    "height": 865,
+    "sha256": "3604b03bf3e168db2d95416f54a18e4bea15e2351b8421164534eb7f558b4943",
+    "phash": "c6213f0338fc3bcc",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 11
+    }
+  },
+  {
+    "id": "img-110d9b3ae797",
+    "item_id": "paramuricea-clavata",
+    "file": "images/paramuricea-clavata/img-110d9b3ae797.jpg",
+    "width": 640,
+    "height": 492,
+    "sha256": "110d9b3ae79728a4e2de31a753cdf24e005a0384d44aab0f9dbd8e688e9f43c7",
+    "phash": "c6c2f87e078f13c1",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 46
+    }
+  },
+  {
+    "id": "img-25994ad0b002",
+    "item_id": "paramuricea-clavata",
+    "file": "images/paramuricea-clavata/img-25994ad0b002.jpg",
+    "width": 1024,
+    "height": 695,
+    "sha256": "25994ad0b00233cd28971dc8cb42f966b0c48796c2274ec5731f628a15dbdfc0",
+    "phash": "cdb5665a5a08a799",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 46
+    }
+  },
+  {
+    "id": "img-6580b33fff28",
+    "item_id": "pelagia-noctiluca",
+    "file": "images/pelagia-noctiluca/img-6580b33fff28.jpg",
+    "width": 1024,
+    "height": 768,
+    "sha256": "6580b33fff281645eab41b1e71ef00f6b0036415290b544c63c331dfcd0179d9",
+    "phash": "d39cafa448876a55",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 34
+    }
+  },
+  {
+    "id": "img-0c2073ddf5f4",
+    "item_id": "physalia-physalis",
+    "file": "images/physalia-physalis/img-0c2073ddf5f4.jpg",
+    "width": 1280,
+    "height": 718,
+    "sha256": "0c2073ddf5f434e844064ae5d511eb239ec74fbe9d52dcab8af818142b38173b",
+    "phash": "bec1f03fc3f08328",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 29
+    }
+  },
+  {
+    "id": "img-aa2adc0a77f8",
+    "item_id": "physalia-physalis",
+    "file": "images/physalia-physalis/img-aa2adc0a77f8.jpg",
+    "width": 800,
+    "height": 1097,
+    "sha256": "aa2adc0a77f8c341d922d36ec847965fe459ca0d7abc11ec6fb7e40652a21d6f",
+    "phash": "b833c7c1913c333e",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 29
+    }
+  },
+  {
+    "id": "img-89d921981b97",
+    "item_id": "pleurobrachia-pileus",
+    "file": "images/pleurobrachia-pileus/img-89d921981b97.jpg",
+    "width": 1024,
+    "height": 768,
+    "sha256": "89d921981b97391a78f0a00070dc82f8b348f22f2d3f436b56788a306735eb37",
+    "phash": "9cc3338ecb30cd33",
+    "source": {
+      "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+      "page": 5
+    }
+  },
+  {
+    "id": "img-664d75672490",
+    "item_id": "pomatoceros-triqueter",
+    "file": "images/pomatoceros-triqueter/img-664d75672490.jpg",
+    "width": 640,
+    "height": 480,
+    "sha256": "664d756724904e322d9d6943a679be6675566e865152f510bdf8d72fcfb2e4c2",
+    "phash": "c1907ae59f1e6865",
+    "source": {
+      "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+      "page": 36
+    }
+  },
+  {
+    "id": "img-ac0561d28eb5",
+    "item_id": "pomatoceros-triqueter",
+    "file": "images/pomatoceros-triqueter/img-ac0561d28eb5.jpg",
+    "width": 1024,
+    "height": 768,
+    "sha256": "ac0561d28eb5e64f416de390a180bc3e9df516b0b29bdfd8b99b5ceaeb0bc1d9",
+    "phash": "d5524b290d1d4f2f",
+    "source": {
+      "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+      "page": 36
+    }
+  },
+  {
+    "id": "img-ee20ac37b1c0",
+    "item_id": "prostheceraeus-vittatus",
+    "file": "images/prostheceraeus-vittatus/img-ee20ac37b1c0.jpg",
+    "width": 1024,
+    "height": 769,
+    "sha256": "ee20ac37b1c00c210bfa0eecb555a56bb7d79ead7807007b3fd363f7c28a984d",
+    "phash": "c5d2223d97f26926",
+    "source": {
+      "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+      "page": 13
+    }
+  },
+  {
+    "id": "img-3a458282bdc3",
+    "item_id": "pteroeides-spinosum",
+    "file": "images/pteroeides-spinosum/img-3a458282bdc3.jpg",
+    "width": 300,
+    "height": 200,
+    "sha256": "3a458282bdc392b3b10662c8f57905929944cc40d3deecda3f9c99aed3f8be9b",
+    "phash": "ac37b064c699653e",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 50
+    }
+  },
+  {
+    "id": "img-7f3397d951d1",
+    "item_id": "rhizostoma-pulmo",
+    "file": "images/rhizostoma-pulmo/img-7f3397d951d1.jpg",
+    "width": 348,
+    "height": 547,
+    "sha256": "7f3397d951d12b13041070f85336e19aa046eec57eee5f6b6c49b1dea6f8a489",
+    "phash": "95b4624bcfb491d2",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 39
+    }
+  },
+  {
+    "id": "img-c9a0ccfe0dd6",
+    "item_id": "sabella-pavonina",
+    "file": "images/sabella-pavonina/img-c9a0ccfe0dd6.jpg",
+    "width": 1024,
+    "height": 768,
+    "sha256": "c9a0ccfe0dd6c951aba4b0b6ea9d055525289670b553d9764b1925a500648283",
+    "phash": "f5e10c3f51830737",
+    "source": {
+      "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+      "page": 33
+    }
+  },
+  {
+    "id": "img-ce835d48a867",
+    "item_id": "sabella-spallanzanii",
+    "file": "images/sabella-spallanzanii/img-ce835d48a867.jpg",
+    "width": 1280,
+    "height": 843,
+    "sha256": "ce835d48a867e99f8f661d1f094b38fe8a694150296f40ec83406a05ced78b57",
+    "phash": "92744ba592ed634e",
+    "source": {
+      "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+      "page": 34
+    }
+  },
+  {
+    "id": "img-b0b9186d8d2a",
+    "item_id": "sabella-spallanzanii",
+    "file": "images/sabella-spallanzanii/img-b0b9186d8d2a.jpg",
+    "width": 1024,
+    "height": 768,
+    "sha256": "b0b9186d8d2a1192f231d8f37f64ab7d83ff393d68e7404d12bd812d283f85dd",
+    "phash": "cfc9251eb4f3d801",
+    "source": {
+      "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+      "page": 34
+    }
+  },
+  {
+    "id": "img-3db8f838c150",
+    "item_id": "savaglia-savaglia",
+    "file": "images/savaglia-savaglia/img-3db8f838c150.jpg",
+    "width": 640,
+    "height": 480,
+    "sha256": "3db8f838c150380fec64b39dad08d956b8977b9828123c9cdb1a06e4b7247071",
+    "phash": "82f06eb2b19a8bb5",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 56
+    }
+  },
+  {
+    "id": "img-266f80ec086b",
+    "item_id": "serpula-vermicularis",
+    "file": "images/serpula-vermicularis/img-266f80ec086b.jpg",
+    "width": 1200,
+    "height": 800,
+    "sha256": "266f80ec086b633beb45eb57724911a2eea79122ce7d94aeb8fd5cf79d0ac3ed",
+    "phash": "c4d258b403f9b69b",
+    "source": {
+      "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+      "page": 35
+    }
+  },
+  {
+    "id": "img-3fc26c482421",
+    "item_id": "serpula-vermicularis",
+    "file": "images/serpula-vermicularis/img-3fc26c482421.jpg",
+    "width": 567,
+    "height": 464,
+    "sha256": "3fc26c4824217d41ce5d1e7213f6ae8f84e97314e098fe914a3a6b49491288b7",
+    "phash": "9cc37a1f639a03f0",
+    "source": {
+      "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+      "page": 35
+    }
+  },
+  {
+    "id": "img-c47f0afd7f94",
+    "item_id": "shistosoma-haematobium",
+    "file": "images/shistosoma-haematobium/img-c47f0afd7f94.jpg",
+    "width": 1024,
+    "height": 685,
+    "sha256": "c47f0afd7f941148778286a9191a01ab0440ca8a7aa9d7dcd17e2f22e67652bd",
+    "phash": "9e394732aeca31a3",
+    "source": {
+      "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+      "page": 17
+    }
+  },
+  {
+    "id": "img-1a296a608db6",
+    "item_id": "spongia-officinalis",
+    "file": "images/spongia-officinalis/img-1a296a608db6.jpg",
+    "width": 1024,
+    "height": 768,
+    "sha256": "1a296a608db6b7ab0d1e7649d493deb5330c2e3aec793c2a589f47c27c347fcb",
+    "phash": "911b7ae06167a74e",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 19
+    }
+  },
+  {
+    "id": "img-05ea8c371b0a",
+    "item_id": "suberites-domuncula",
+    "file": "images/suberites-domuncula/img-05ea8c371b0a.jpg",
+    "width": 300,
+    "height": 200,
+    "sha256": "05ea8c371b0a75b68a855b65eaf9d57864de16a14daa0eebf9023077888bd922",
+    "phash": "c23a36d3f16d1136",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 14
+    }
+  },
+  {
+    "id": "img-a89a41a2ac89",
+    "item_id": "sycon-raphanus",
+    "file": "images/sycon-raphanus/img-a89a41a2ac89.jpg",
+    "width": 1280,
+    "height": 864,
+    "sha256": "a89a41a2ac892f266c16025493fc5bdb91748195511819010dc19d399e45374f",
+    "phash": "ccd231384ccee733",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 7
+    }
+  },
+  {
+    "id": "img-f37275acdb15",
+    "item_id": "taenia-saginata",
+    "file": "images/taenia-saginata/img-f37275acdb15.jpg",
+    "width": 700,
+    "height": 463,
+    "sha256": "f37275acdb15f0eef8a67ede263eab097eb413c7d1885984a48642bba8094278",
+    "phash": "afc6c09cd08d9736",
+    "source": {
+      "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+      "page": 21
+    }
+  },
+  {
+    "id": "img-f2f28a46f303",
+    "item_id": "taenia-solium",
+    "file": "images/taenia-solium/img-f2f28a46f303.jpg",
+    "width": 1024,
+    "height": 768,
+    "sha256": "f2f28a46f303e59dc6bc5b28bf15c11b92456359366eca93814317864bc2ca9e",
+    "phash": "f693c39d8e78c422",
+    "source": {
+      "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+      "page": 19
+    }
+  },
+  {
+    "id": "img-4b0c63e05b79",
+    "item_id": "tethya-aurantium",
+    "file": "images/tethya-aurantium/img-4b0c63e05b79.jpg",
+    "width": 1024,
+    "height": 683,
+    "sha256": "4b0c63e05b7943c3770132ba00799f7f9a4337eaf086d7212a103b3688314e84",
+    "phash": "8df6ec43f0cd2189",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 13
+    }
+  },
+  {
+    "id": "img-adef9f3237a9",
+    "item_id": "trichinela-spiralis",
+    "file": "images/trichinela-spiralis/img-adef9f3237a9.jpg",
+    "width": 1024,
+    "height": 768,
+    "sha256": "adef9f3237a901807ac2c637cf59d06a6254d8cb1fbaa3caf4bb6181270d7011",
+    "phash": "c09b850ed991377d",
+    "source": {
+      "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+      "page": 24
+    }
+  },
+  {
+    "id": "img-c14e89c1b3cd",
+    "item_id": "trichinela-spiralis",
+    "file": "images/trichinela-spiralis/img-c14e89c1b3cd.jpg",
+    "width": 300,
+    "height": 300,
+    "sha256": "c14e89c1b3cdf5751895dad6ccb65bb527d6503705cbcbcbe81ef0be22233d0e",
+    "phash": "a9e1969ed11cce32",
+    "source": {
+      "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+      "page": 24
+    }
+  },
+  {
+    "id": "img-f9f1139a640e",
+    "item_id": "trichuris-trichiura",
+    "file": "images/trichuris-trichiura/img-f9f1139a640e.jpg",
+    "width": 1280,
+    "height": 416,
+    "sha256": "f9f1139a640e039a28b929f320adc2a81d188008ca375a9afd9210229f8ea100",
+    "phash": "a535555a4a5a5aad",
+    "source": {
+      "file": "Visu. Animales II. Ctenóforos, Platelmintos, Nematodos y Anélidos.pdf",
+      "page": 23
+    }
+  },
+  {
+    "id": "img-2d5a14e62c25",
+    "item_id": "tubipora-musica",
+    "file": "images/tubipora-musica/img-2d5a14e62c25.jpg",
+    "width": 640,
+    "height": 640,
+    "sha256": "2d5a14e62c2521b5b9af32aff5e126cda8aee814ac805c154874c95d04b24c1f",
+    "phash": "81873f3c38263bf2",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 43
+    }
+  },
+  {
+    "id": "img-b2d0fc8c9478",
+    "item_id": "velella-velella",
+    "file": "images/velella-velella/img-b2d0fc8c9478.jpg",
+    "width": 1024,
+    "height": 768,
+    "sha256": "b2d0fc8c9478846867f865d02d1f89a052f4d29eabccb457cb250d1186bf62ee",
+    "phash": "bf3ac061cb8e253a",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 27
+    }
+  },
+  {
+    "id": "img-f83729cba2ad",
+    "item_id": "velella-velella",
+    "file": "images/velella-velella/img-f83729cba2ad.jpg",
+    "width": 800,
+    "height": 869,
+    "sha256": "f83729cba2ad7d3bb488a607c35c55da3ba8e7fe7528adaae5c6a603943950ff",
+    "phash": "efc29a34453de0a9",
+    "source": {
+      "file": "Visu. Animales I. Poríferos y Cnidarios.pdf",
+      "page": 27
+    }
+  }
+]
