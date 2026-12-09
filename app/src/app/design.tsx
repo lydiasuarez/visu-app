@@ -3,8 +3,9 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { contrast, palettes, type Palette } from '@/design/palettes';
-import { fonts } from '@/theme';
+import { contrast } from '@/color';
+import { palettes, type Palette } from '@/design/palettes';
+import { fonts, solidShadow } from '@/theme';
 
 /**
  * Vista previa temporal del rediseño (ruta /design): permite comparar las dos
@@ -415,7 +416,6 @@ function Segmented({
 }
 
 function makeStyles(p: Palette) {
-  const solidShadow = (y: number, color: string) => ({ boxShadow: `0 ${y}px 0 ${color}` });
   return StyleSheet.create({
     safe: { flex: 1, backgroundColor: p.background },
     flex: { flex: 1 },

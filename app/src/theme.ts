@@ -1,31 +1,68 @@
-/** Colores, espaciados y tamaños compartidos por toda la interfaz (tema claro). */
+/**
+ * Colores, espaciados, radios, sombras y fuentes compartidos por toda la
+ * interfaz. Paleta "Verde C + rosa bebé": verde como color principal, rosa
+ * bebé para lo destacado y amarillo mantequilla para rachas y logros.
+ *
+ * Los colores `*Ink` son las versiones oscuras para usar como texto (cumplen
+ * WCAG AA, 4,5:1, sobre su fondo; ver src/__tests__/theme.test.ts).
+ */
+const primaryInk = '#3F7458';
+
 export const colors = {
-  background: '#F4F6F8',
+  background: '#F6F7F6',
   surface: '#FFFFFF',
-  text: '#14202B',
-  textMuted: '#5B6773',
-  border: '#D9DEE3',
-  primary: '#1F6F4A',
+  text: '#35443C',
+  textMuted: '#5F6D66',
+  border: '#E1E5E2',
+  /** Sombra sólida bajo tarjetas y opciones. */
+  shadow: '#DADFDB',
+
+  primary: '#477B61',
+  /** Texto sobre `primary`. */
   primaryText: '#FFFFFF',
-  primarySoft: '#E3F1EA',
-  correct: '#1E8A4C',
-  correctSoft: '#E2F5EA',
-  wrong: '#C62828',
-  wrongSoft: '#FDE7E7',
-  disabled: '#A3ACB5',
-  disabledSoft: '#EDF0F2',
+  primaryShadow: '#2F5A44',
+  primaryInk,
+  primarySoft: '#E7F5EB',
+  primaryBorder: '#A9CBB8',
+
+  correct: primaryInk,
+  correctSoft: '#E4F5E9',
+  correctBorder: '#69A885',
+  wrong: '#B04A4E',
+  wrongSoft: '#FFF0EF',
+  wrongBorder: '#D46A6D',
+
+  /** Rosa bebé: reto del día, región, destacados. */
+  accent: '#F4B8CB',
+  accentInk: '#A8476D',
+  accentSoft: '#FDEEF3',
+  /** Amarillo mantequilla: rachas, XP y logros. */
+  warm: '#F8E7A8',
+  warmInk: '#7D5F00',
+  warmSoft: '#FDF7DF',
+  warmBorder: '#EFD98A',
+
+  /** Solo para controles desactivados (WCAG los exime del contraste). */
+  disabled: '#9AA39E',
+  disabledSoft: '#EEF1EF',
   photoBackground: '#0E1114',
+  /** Fondo translúcido de los chips encima de la foto, y su texto. */
+  photoOverlay: 'rgba(0, 0, 0, 0.6)',
+  onPhoto: '#FFFFFF',
   outside: '#DCE1E6', // fondo alrededor del "móvil" en la web
 } as const;
 
 export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as const;
 
-export const radius = { sm: 8, md: 12, lg: 16, pill: 999 } as const;
+export const radius = { sm: 8, md: 12, lg: 16, xl: 20, pill: 999 } as const;
 
 export const font = { small: 13, body: 16, large: 18, title: 24, hero: 30 } as const;
 
 /** Altura mínima de cualquier elemento táctil. */
 export const touchMin = 48;
+
+/** Altura de los botones grandes de acción. */
+export const buttonHeight = touchMin + 8;
 
 /**
  * Familias tipográficas (cargadas en `_layout.tsx`). En React Native cada peso
@@ -39,3 +76,8 @@ export const fonts = {
   black: 'Nunito_900Black',
   italic: 'Nunito_700Bold_Italic',
 } as const;
+
+/** Sombra sólida inferior (efecto "botón físico") del diseño. */
+export function solidShadow(offset: number, color: string = colors.shadow) {
+  return { boxShadow: `0 ${offset}px 0 ${color}` };
+}

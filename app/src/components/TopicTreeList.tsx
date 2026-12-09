@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { topicTree } from '@/core';
-import { colors, font, radius, spacing, touchMin } from '@/theme';
+import { colors, font, fonts, radius, spacing, touchMin } from '@/theme';
 
 export type TopicNode = ReturnType<typeof topicTree>[number];
 
@@ -40,7 +40,6 @@ export function TopicTreeList({ nodes, onSelect }: Props) {
               styles.row,
               { marginLeft: depth * spacing.lg },
               isRoot && styles.rowRoot,
-              empty && styles.rowEmpty,
               pressed && styles.pressed,
             ]}
           >
@@ -79,12 +78,11 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
   },
   rowRoot: { backgroundColor: colors.primary, borderColor: colors.primary },
-  rowEmpty: { opacity: 0.5 },
   pressed: { opacity: 0.7 },
-  name: { flex: 1, fontSize: font.body, color: colors.text },
-  nameRoot: { color: colors.primaryText, fontWeight: '700', fontSize: font.large },
-  nameBlock: { fontWeight: '700' },
+  name: { flex: 1, fontFamily: fonts.body, fontSize: font.body, color: colors.text },
+  nameRoot: { color: colors.primaryText, fontFamily: fonts.bodyBold, fontSize: font.large },
+  nameBlock: { fontFamily: fonts.bodyBold },
   nameEmpty: { color: colors.disabled },
-  count: { fontSize: font.small, color: colors.textMuted },
+  count: { fontFamily: fonts.body, fontSize: font.small, color: colors.textMuted },
   countRoot: { color: colors.primaryText },
 });

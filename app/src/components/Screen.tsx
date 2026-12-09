@@ -2,13 +2,18 @@ import type { ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { colors, font, spacing, touchMin } from '@/theme';
+import { buttonHeight, colors, font, fonts, solidShadow, spacing, touchMin } from '@/theme';
+
+import { Icon, type IconName } from './Icon';
 
 interface Props {
   title?: string;
-  /** Texto y acción del botón de la izquierda (p. ej. "‹ Atrás"). */
-  backLabel?: string;
+  /** Acción del botón redondo de la izquierda. */
   onBack?: () => void;
+  /** Etiqueta accesible del botón (por defecto "Atrás"). */
+  backLabel?: string;
+  /** Flecha para volver o aspa para salir/cancelar. */
+  backIcon?: Extract<IconName, 'back' | 'close'>;
   /** Elemento opcional a la derecha de la cabecera. */
   right?: ReactNode;
   /** Si es false, el contenido no va dentro de un ScrollView. */
@@ -18,8 +23,20 @@ interface Props {
   children: ReactNode;
 }
 
+const BACK_SHADOW = 3;
+const BACK_SHADOW_PRESSED = 1;
+
 /** Contenedor común de pantalla: zona segura, cabecera propia y contenido. */
-export function Screen({ title, backLabel, onBack, right, scroll = true, footer, children }: Props) {
+export function Screen({
+  title,
+  onBack,
+  backLabel = 'Atrás',
+  backIcon = 'back',
+  right,
+  scroll = true,
+  footer,
+  children,
+}: Props) {
   const hasHeader = Boolean(title || onBack || right);
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'bottom', 'left', 'right']}>
@@ -30,10 +47,10 @@ export function Screen({ title, backLabel, onBack, right, scroll = true, footer,
               <Pressable
                 onPress={onBack}
                 accessibilityRole="button"
-                hitSlop={8}
-                style={({ pressed }) => [styles.back, pressed && styles.pressed]}
+                accessibilityLabel={backLabel}
+                style={({ pressed }) => [styles.back, pressed && styles.backPressed]}
               >
-                <Text style={styles.backText}>{backLabel ?? '‹ Atrás'}</Text>
+                <Icon name={backIcon} />
               </Pressable>
             )}
           </View>
@@ -59,24 +76,35 @@ const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.background },
   flex: { flex: 1 },
   header: {
-    minHeight: 56,
+    minHeight: buttonHeight,
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: spacing.sm,
-    backgroundColor: colors.surface,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: colors.border,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.xs,
+    backgroundColor: colors.background,
   },
   side: { width: 96, justifyContent: 'center' },
   sideRight: { alignItems: 'flex-end' },
-  back: { minHeight: touchMin, justifyContent: 'center', paddingHorizontal: spacing.sm },
-  backText: { fontSize: font.body, color: colors.primary, fontWeight: '600' },
-  pressed: { opacity: 0.6 },
+  back: {
+    width: touchMin,
+    height: touchMin,
+    borderRadius: touchMin / 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: colors.surface,
+    borderWidth: 2,
+    borderColor: colors.border,
+    ...solidShadow(BACK_SHADOW),
+  },
+  backPressed: {
+    transform: [{ translateY: BACK_SHADOW - BACK_SHADOW_PRESSED }],
+    ...solidShadow(BACK_SHADOW_PRESSED),
+  },
   title: {
     flex: 1,
     textAlign: 'center',
     fontSize: font.large,
-    fontWeight: '700',
+    fontFamily: fonts.title,
     color: colors.text,
   },
   content: { padding: spacing.lg, gap: spacing.md },

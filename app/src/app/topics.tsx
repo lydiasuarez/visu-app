@@ -6,7 +6,7 @@ import { Screen } from '@/components/Screen';
 import { TopicTreeList } from '@/components/TopicTreeList';
 import { getCatalog, topicTree } from '@/core';
 import { useStudy } from '@/session/store';
-import { colors, font } from '@/theme';
+import { colors, font, fonts } from '@/theme';
 
 /** Temas: árbol completo; cualquier nodo abre el selector de nivel. */
 export default function TopicsScreen() {
@@ -32,5 +32,5 @@ export default function TopicsScreen() {
 }
 
 const styles = StyleSheet.create({
-  hint: { fontSize: font.body, color: colors.textMuted },
+  hint: { fontFamily: fonts.body, fontSize: font.body, color: colors.textMuted },
 });

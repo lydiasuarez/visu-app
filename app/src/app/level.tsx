@@ -7,7 +7,7 @@ import { showMessage } from '@/components/dialogs';
 import { Screen } from '@/components/Screen';
 import { examItems, getCatalog } from '@/core';
 import { startSession, useStudy, type ChoiceLevel } from '@/session/store';
-import { colors, font, radius, spacing, touchMin } from '@/theme';
+import { colors, font, fonts, radius, spacing, touchMin } from '@/theme';
 
 const LEVELS: { level: 1 | 2 | 3 | 4; name: string; detail: string; enabled: boolean }[] = [
   { level: 1, name: 'Fácil', detail: '4 opciones muy diferentes', enabled: true },
@@ -49,6 +49,7 @@ export default function LevelScreen() {
     <Screen
       title={topicName ?? 'Nivel'}
       backLabel="Cancelar"
+      backIcon="close"
       onBack={close}
       footer={<Button label="Empezar" onPress={start} disabled={available === 0} />}
     >
@@ -73,7 +74,7 @@ export default function LevelScreen() {
               <Text style={[styles.cardTitle, !l.enabled && styles.locked]}>
                 Nivel {l.level} · {l.name}
               </Text>
-              <Text style={[styles.cardDetail, !l.enabled && styles.locked]}>{l.detail}</Text>
+              <Text style={styles.cardDetail}>{l.detail}</Text>
             </View>
             <Text style={l.enabled ? styles.radio : styles.soon}>
               {l.enabled ? (selected ? '●' : '○') : '🔒 próximamente'}
@@ -114,7 +115,7 @@ export default function LevelScreen() {
 const styles = StyleSheet.create({
   section: {
     fontSize: font.small,
-    fontWeight: '700',
+    fontFamily: fonts.bodyBold,
     color: colors.textMuted,
     textTransform: 'uppercase',
     marginTop: spacing.sm,
@@ -134,11 +135,11 @@ const styles = StyleSheet.create({
   cardLocked: { backgroundColor: colors.disabledSoft, borderColor: colors.disabledSoft },
   pressed: { opacity: 0.75 },
   cardText: { flex: 1, gap: 2 },
-  cardTitle: { fontSize: font.large, fontWeight: '700', color: colors.text },
-  cardDetail: { fontSize: font.small, color: colors.textMuted },
+  cardTitle: { fontSize: font.large, fontFamily: fonts.bodyBold, color: colors.text },
+  cardDetail: { fontFamily: fonts.body, fontSize: font.small, color: colors.textMuted },
   locked: { color: colors.disabled },
-  radio: { fontSize: font.title, color: colors.primary },
-  soon: { fontSize: font.small, color: colors.disabled },
+  radio: { fontFamily: fonts.body, fontSize: font.title, color: colors.primary },
+  soon: { fontFamily: fonts.body, fontSize: font.small, color: colors.textMuted },
   sizes: { flexDirection: 'row', gap: spacing.sm },
   size: {
     flex: 1,
@@ -151,7 +152,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
   },
   sizeSelected: { borderColor: colors.primary, backgroundColor: colors.primary },
-  sizeText: { fontSize: font.body, fontWeight: '700', color: colors.text },
+  sizeText: { fontSize: font.body, fontFamily: fonts.bodyBold, color: colors.text },
   sizeTextSelected: { color: colors.primaryText },
-  note: { fontSize: font.small, color: colors.textMuted },
+  note: { fontFamily: fonts.body, fontSize: font.small, color: colors.textMuted },
 });

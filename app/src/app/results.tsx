@@ -9,7 +9,7 @@ import { photoSource } from '@/components/imageSource';
 import { Screen } from '@/components/Screen';
 import { getCatalog } from '@/core';
 import { repeatMistakes, useStudy } from '@/session/store';
-import { colors, font, radius, spacing, touchMin } from '@/theme';
+import { colors, font, fonts, radius, spacing, touchMin } from '@/theme';
 
 /** Resultados de la sesión: puntuación y lista de fallos. */
 export default function ResultsScreen() {
@@ -114,12 +114,12 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     gap: spacing.xs,
   },
-  score: { fontSize: 48, fontWeight: '800', color: colors.primary },
-  muted: { fontSize: font.small, color: colors.textMuted },
-  perfect: { fontSize: font.large, textAlign: 'center', color: colors.correct, fontWeight: '700' },
+  score: { fontSize: 48, fontFamily: fonts.titleBold, color: colors.primary },
+  muted: { fontFamily: fonts.body, fontSize: font.small, color: colors.textMuted },
+  perfect: { fontSize: font.large, textAlign: 'center', color: colors.correct, fontFamily: fonts.bodyBold },
   section: {
     fontSize: font.small,
-    fontWeight: '700',
+    fontFamily: fonts.bodyBold,
     color: colors.textMuted,
     textTransform: 'uppercase',
     marginTop: spacing.sm,
@@ -138,16 +138,16 @@ const styles = StyleSheet.create({
     padding: spacing.md,
     gap: spacing.sm,
   },
-  correctName: { fontSize: font.large, fontStyle: 'italic', fontWeight: '700', color: colors.text },
-  chosen: { fontSize: font.small, color: colors.wrong },
-  italic: { fontStyle: 'italic' },
-  chevron: { fontSize: font.large, color: colors.textMuted },
+  correctName: { fontSize: font.large, fontFamily: fonts.italic, color: colors.text },
+  chosen: { fontFamily: fonts.body, fontSize: font.small, color: colors.wrong },
+  italic: { fontFamily: fonts.italic },
+  chevron: { fontFamily: fonts.body, fontSize: font.large, color: colors.textMuted },
   detail: { gap: spacing.xs, paddingBottom: spacing.md },
   photo: { width: '100%', height: 240, backgroundColor: colors.photoBackground },
   pad: { paddingHorizontal: spacing.md },
   common: {
     fontSize: font.body,
-    fontWeight: '600',
+    fontFamily: fonts.body,
     color: colors.text,
     paddingHorizontal: spacing.md,
   },

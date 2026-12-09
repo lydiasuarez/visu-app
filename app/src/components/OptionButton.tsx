@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text } from 'react-native';
 
-import { colors, font, radius, spacing, touchMin } from '@/theme';
+import { colors, font, fonts, radius, spacing, touchMin } from '@/theme';
 
 export type OptionState = 'idle' | 'correct' | 'wrong' | 'dimmed';
 
@@ -52,11 +52,11 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     backgroundColor: colors.surface,
   },
-  correct: { borderColor: colors.correct, backgroundColor: colors.correctSoft },
-  wrong: { borderColor: colors.wrong, backgroundColor: colors.wrongSoft },
+  correct: { borderColor: colors.correctBorder, backgroundColor: colors.correctSoft },
+  wrong: { borderColor: colors.wrongBorder, backgroundColor: colors.wrongSoft },
   dimmed: { opacity: 0.55 },
   pressed: { backgroundColor: colors.primarySoft },
-  label: { fontSize: font.large, fontStyle: 'italic', color: colors.text },
-  labelCorrect: { color: colors.correct, fontWeight: '700' },
-  labelWrong: { color: colors.wrong, fontWeight: '700' },
+  label: { fontSize: font.large, fontFamily: fonts.italic, color: colors.text },
+  labelCorrect: { color: colors.correct },
+  labelWrong: { color: colors.wrong },
 });

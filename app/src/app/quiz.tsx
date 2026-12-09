@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
 import { Button } from '@/components/Button';
+import { Chip } from '@/components/Chip';
 import { askConfirm, showMessage } from '@/components/dialogs';
 import { FeedbackPanel } from '@/components/FeedbackPanel';
 import { regionNames } from '@/components/format';
@@ -11,7 +12,7 @@ import { QuizPhoto } from '@/components/QuizPhoto';
 import { Screen } from '@/components/Screen';
 import { checkChoice, explainMistake, getCatalog } from '@/core';
 import { recordResult, useStudy, type StudySession } from '@/session/store';
-import { colors, font, spacing } from '@/theme';
+import { colors, font, fonts, spacing } from '@/theme';
 
 /** Pregunta tras pregunta de la sesión actual. */
 export default function QuizScreen() {
@@ -99,9 +100,10 @@ function QuizRunner({ session }: { session: StudySession }) {
   return (
     <Screen
       title={`${index + 1}/${total}`}
-      backLabel="✕ Salir"
+      backLabel="Salir"
+      backIcon="close"
       onBack={quit}
-      right={<Text style={styles.level}>Nivel {session.level}</Text>}
+      right={<Chip label={`Nivel ${session.level}`} />}
       footer={
         answered ? (
           <Button label={index + 1 >= total ? 'Ver resultados' : 'Siguiente'} onPress={next} />
@@ -139,7 +141,6 @@ function QuizRunner({ session }: { session: StudySession }) {
 const styles = StyleSheet.create({
   // La foto ocupa todo el ancho (anula el padding del contenido).
   photoBleed: { marginHorizontal: -spacing.lg, marginTop: -spacing.lg },
-  prompt: { fontSize: font.body, color: colors.textMuted, marginTop: spacing.xs },
-  level: { fontSize: font.small, color: colors.textMuted, paddingRight: spacing.sm },
-  empty: { fontSize: font.body, color: colors.textMuted },
+  prompt: { fontFamily: fonts.body, fontSize: font.body, color: colors.textMuted, marginTop: spacing.xs },
+  empty: { fontFamily: fonts.body, fontSize: font.body, color: colors.textMuted },
 });

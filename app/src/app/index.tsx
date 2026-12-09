@@ -8,7 +8,7 @@ import { RegionPicker } from '@/components/RegionPicker';
 import { Screen } from '@/components/Screen';
 import { examItems, getCatalog } from '@/core';
 import { setRegion, useStudy } from '@/session/store';
-import { colors, font, spacing } from '@/theme';
+import { colors, font, fonts, spacing } from '@/theme';
 
 /** Inicio: elegir comunidad (si no hay) y empezar a estudiar. */
 export default function HomeScreen() {
@@ -38,7 +38,11 @@ export default function HomeScreen() {
         <Text style={styles.lead}>Identifica cada especie por su nombre científico.</Text>
         <View style={styles.regionRow}>
           <Chip label={region.name} />
-          <Chip label="Cambiar" onPress={() => setRegion(null)} />
+          <Chip
+            label="Cambiar"
+            accessibilityLabel="Cambiar comunidad"
+            onPress={() => setRegion(null)}
+          />
         </View>
         <Text style={styles.stats}>
           {total} {total === 1 ? 'especie' : 'especies'} de examen
@@ -50,8 +54,8 @@ export default function HomeScreen() {
 
 const styles = StyleSheet.create({
   hero: { paddingTop: spacing.xxl, gap: spacing.md },
-  appTitle: { fontSize: font.hero, fontWeight: '800', color: colors.text, marginTop: spacing.lg },
-  lead: { fontSize: font.large, color: colors.textMuted, marginBottom: spacing.sm },
+  appTitle: { fontSize: font.hero, fontFamily: fonts.titleBold, color: colors.text, marginTop: spacing.lg },
+  lead: { fontFamily: fonts.body, fontSize: font.large, color: colors.textMuted, marginBottom: spacing.sm },
   regionRow: { flexDirection: 'row', gap: spacing.sm, alignItems: 'center' },
-  stats: { fontSize: font.body, color: colors.textMuted },
+  stats: { fontFamily: fonts.body, fontSize: font.body, color: colors.textMuted },
 });

@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colors, font, radius, spacing, touchMin } from '@/theme';
+import { colors, font, fonts, radius, spacing, touchMin } from '@/theme';
 
 /** Comunidades autónomas, solo para mostrarlas. Las que no están en el catálogo salen desactivadas. */
 const ALL_REGIONS: { id: string; name: string }[] = [
@@ -75,8 +75,8 @@ const styles = StyleSheet.create({
   },
   rowDisabled: { backgroundColor: colors.disabledSoft, borderColor: colors.disabledSoft },
   pressed: { opacity: 0.7 },
-  name: { fontSize: font.body, fontWeight: '600', color: colors.text },
+  name: { fontSize: font.body, fontFamily: fonts.body, color: colors.text },
   nameDisabled: { color: colors.disabled },
-  go: { fontSize: font.title, color: colors.primary },
-  soon: { fontSize: font.small, color: colors.disabled, fontStyle: 'italic' },
+  go: { fontFamily: fonts.body, fontSize: font.title, color: colors.primary },
+  soon: { fontSize: font.small, color: colors.textMuted, fontFamily: fonts.body },
 });

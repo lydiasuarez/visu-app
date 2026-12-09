@@ -2,7 +2,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { explainMistake } from '@/core';
 import type { Item } from '@/core/types';
-import { colors, font, radius, spacing, touchMin } from '@/theme';
+import { colors, font, fonts, radius, spacing, touchMin } from '@/theme';
 
 import { commonNames, sharedRankText, taxonomySummary } from './format';
 
@@ -73,21 +73,21 @@ const styles = StyleSheet.create({
     gap: spacing.xs,
     borderWidth: 1.5,
   },
-  panelOk: { backgroundColor: colors.correctSoft, borderColor: colors.correct },
-  panelWrong: { backgroundColor: colors.wrongSoft, borderColor: colors.wrong },
-  heading: { fontSize: font.title, fontWeight: '800' },
+  panelOk: { backgroundColor: colors.correctSoft, borderColor: colors.correctBorder },
+  panelWrong: { backgroundColor: colors.wrongSoft, borderColor: colors.wrongBorder },
+  heading: { fontSize: font.title, fontFamily: fonts.titleBold },
   headingOk: { color: colors.correct },
   headingWrong: { color: colors.wrong },
-  italic: { fontStyle: 'italic' },
-  common: { fontSize: font.body, fontWeight: '600', color: colors.text },
-  taxonomy: { fontSize: font.small, color: colors.textMuted },
+  italic: { fontFamily: fonts.italic },
+  common: { fontSize: font.body, fontFamily: fonts.body, color: colors.text },
+  taxonomy: { fontFamily: fonts.body, fontSize: font.small, color: colors.textMuted },
   explain: { marginTop: spacing.sm, gap: spacing.xs },
-  body: { fontSize: font.body, color: colors.text, lineHeight: 22 },
-  rank: { fontSize: font.body, color: colors.text, fontWeight: '700' },
-  bullet: { fontSize: font.body, color: colors.text, lineHeight: 22, paddingLeft: spacing.xs },
+  body: { fontFamily: fonts.body, fontSize: font.body, color: colors.text, lineHeight: 22 },
+  rank: { fontSize: font.body, color: colors.text, fontFamily: fonts.bodyBold },
+  bullet: { fontFamily: fonts.body, fontSize: font.body, color: colors.text, lineHeight: 22, paddingLeft: spacing.xs },
   report: { alignSelf: 'flex-start', minHeight: touchMin - 8, justifyContent: 'center' },
   reportText: {
-    fontSize: font.small,
+    fontFamily: fonts.body, fontSize: font.small,
     color: colors.textMuted,
     textDecorationLine: 'underline',
   },

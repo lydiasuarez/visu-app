@@ -1,26 +1,33 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colors, font, radius, spacing } from '@/theme';
+import { colors, font, fonts, radius, spacing, touchMin } from '@/theme';
+
+type Tone = 'light' | 'accent' | 'warm' | 'dark';
 
 interface Props {
   label: string;
-  /** "dark" para ir encima de la foto. */
-  tone?: 'light' | 'dark';
+  /** light: verde suave; accent: rosa; warm: amarillo; dark: encima de la foto. */
+  tone?: Tone;
   onPress?: () => void;
+  /** Etiqueta accesible si el texto visible no basta (p. ej. "Cambiar"). */
+  accessibilityLabel?: string;
 }
 
-/** Etiqueta pequeña (región, estado…). Si recibe onPress, es pulsable. */
-export function Chip({ label, tone = 'light', onPress }: Props) {
+/** Etiqueta pequeña (región, nivel, estado…). Si recibe onPress, es pulsable. */
+export function Chip({ label, tone = 'light', onPress, accessibilityLabel }: Props) {
   const content = (
-    <View style={[styles.chip, tone === 'dark' ? styles.dark : styles.light]}>
-      <Text style={[styles.text, tone === 'dark' ? styles.darkText : styles.lightText]}>
-        {label}
-      </Text>
+    <View style={[styles.chip, toneStyles[tone]]}>
+      <Text style={[styles.text, textStyles[tone]]}>{label}</Text>
     </View>
   );
   if (!onPress) return content;
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" hitSlop={10}>
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
+      style={({ pressed }) => [styles.touch, pressed && styles.pressed]}
+    >
       {content}
     </Pressable>
   );
@@ -30,12 +37,33 @@ const styles = StyleSheet.create({
   chip: {
     alignSelf: 'flex-start',
     borderRadius: radius.pill,
+    borderWidth: 2,
     paddingHorizontal: spacing.md,
-    paddingVertical: 6,
+    paddingVertical: 5,
   },
-  light: { backgroundColor: colors.primarySoft },
-  dark: { backgroundColor: 'rgba(0, 0, 0, 0.6)' },
-  text: { fontSize: font.small, fontWeight: '700' },
-  lightText: { color: colors.primary },
-  darkText: { color: '#FFFFFF' },
+  text: { fontSize: font.small, fontFamily: fonts.black },
+  // Zona táctil de 48 px aunque el chip se vea más bajo (hitSlop no funciona en web).
+  touch: {
+    minHeight: touchMin,
+    justifyContent: 'center',
+    alignSelf: 'flex-start',
+  },
+  pressed: { opacity: 0.7 },
+});
+
+const toneStyles = StyleSheet.create({
+  light: {
+    backgroundColor: colors.primarySoft,
+    borderColor: colors.primaryBorder,
+  },
+  accent: { backgroundColor: colors.accentSoft, borderColor: colors.accent },
+  warm: { backgroundColor: colors.warmSoft, borderColor: colors.warmBorder },
+  dark: { backgroundColor: colors.photoOverlay, borderColor: 'transparent' },
+});
+
+const textStyles = StyleSheet.create({
+  light: { color: colors.primaryInk },
+  accent: { color: colors.accentInk },
+  warm: { color: colors.warmInk },
+  dark: { color: colors.onPhoto },
 });
