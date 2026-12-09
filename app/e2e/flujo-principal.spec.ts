@@ -13,17 +13,19 @@ test('elegir comunidad, tema y nivel, y responder una pregunta', async ({ page }
 
   // Temas: se puede estudiar un bloque entero.
   await expect(page.getByText('Elige un tema o estudia un bloque entero.')).toBeVisible();
-  await page.getByText(/^Todo /).first().click();
+  await page
+    .getByText(/^Todo /)
+    .first()
+    .click();
 
   // Nivel: el nivel 1 viene elegido por defecto.
   await page.getByText('Empezar', { exact: true }).click();
 
-  // Pregunta: foto, enunciado y 4 opciones.
+  // Pregunta: enunciado y 4 opciones; se elige y se comprueba.
   await expect(page.getByText('¿Qué especie es?')).toBeVisible();
-  const options = page.getByRole('button').filter({ hasText: /^[A-Z][a-z]+ [a-z]+$/ });
+  const options = page.getByRole('radio');
   await expect(options).toHaveCount(4);
-
-  // Al responder aparece el botón para continuar.
   await options.first().click();
-  await expect(page.getByText(/^(Siguiente|Ver resultados)$/)).toBeVisible();
+  await page.getByRole('button', { name: 'Comprobar respuesta' }).click();
+  await expect(page.getByText(/^(Siguiente pregunta|Ver resultados)$/)).toBeVisible();
 });

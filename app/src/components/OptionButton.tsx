@@ -1,62 +1,114 @@
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colors, font, fonts, radius, spacing, touchMin } from '@/theme';
+import type { OptionState } from '@/core';
+import { buttonHeight, colors, font, fonts, radius, solidShadow, spacing } from '@/theme';
 
-export type OptionState = 'idle' | 'correct' | 'wrong' | 'dimmed';
+import { Icon } from './Icon';
 
 interface Props {
+  /** Letra de la opción (A, B, C…). */
+  letter: string;
+  /** Nombre científico (se muestra en cursiva). */
   label: string;
   state: OptionState;
+  /** Si es la opción elegida (también tras comprobar). */
+  chosen: boolean;
   locked: boolean;
   onPress: () => void;
 }
 
-/** Opción de respuesta: nombre científico en cursiva. */
-export function OptionButton({ label, state, locked, onPress }: Props) {
+const SHADOW = 4;
+const SHADOW_PRESSED = 1;
+const BADGE_SIZE = 32;
+
+/** Lo que oye un lector de pantalla además del nombre. */
+const SPOKEN: Partial<Record<OptionState, string>> = {
+  correct: 'respuesta correcta',
+  wrong: 'tu respuesta, incorrecta',
+};
+
+/** Opción de respuesta: letra, nombre científico en cursiva y marca de estado. */
+export function OptionButton({ letter, label, state, chosen, locked, onPress }: Props) {
+  const spoken = SPOKEN[state];
   return (
     <Pressable
       onPress={onPress}
       disabled={locked}
-      accessibilityRole="button"
-      accessibilityState={{ disabled: locked, selected: state === 'correct' || state === 'wrong' }}
-      style={({ pressed }) => [
-        styles.base,
-        state === 'correct' && styles.correct,
-        state === 'wrong' && styles.wrong,
-        state === 'dimmed' && styles.dimmed,
-        pressed && !locked && styles.pressed,
-      ]}
+      // Opción de un grupo: se elige una y luego se comprueba.
+      accessibilityRole="radio"
+      accessibilityLabel={spoken ? `${label}, ${spoken}` : label}
+      aria-checked={chosen}
+      style={({ pressed }) => [styles.base, boxStyles[state], pressed && !locked && styles.pressed]}
     >
-      <Text
-        style={[
-          styles.label,
-          state === 'correct' && styles.labelCorrect,
-          state === 'wrong' && styles.labelWrong,
-        ]}
-      >
-        {state === 'correct' ? '✓ ' : state === 'wrong' ? '✗ ' : ''}
-        {label}
-      </Text>
+      <View style={[styles.badge, badgeStyles[state]]}>
+        {state === 'correct' ? (
+          <Icon name="check" size={18} color={colors.primaryText} />
+        ) : state === 'wrong' ? (
+          <Icon name="close" size={16} color={colors.primaryText} />
+        ) : (
+          <Text style={[styles.letter, state === 'selected' && styles.letterOn]}>{letter}</Text>
+        )}
+      </View>
+      <Text style={[styles.label, labelStyles[state]]}>{label}</Text>
+      {state === 'selected' && <Icon name="check" size={20} color={colors.primaryInk} />}
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   base: {
-    minHeight: touchMin + 8,
-    justifyContent: 'center',
-    paddingHorizontal: spacing.lg,
+    minHeight: buttonHeight,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
-    borderRadius: radius.md,
+    borderRadius: radius.xl,
     borderWidth: 2,
-    borderColor: colors.border,
     backgroundColor: colors.surface,
   },
-  correct: { borderColor: colors.correctBorder, backgroundColor: colors.correctSoft },
-  wrong: { borderColor: colors.wrongBorder, backgroundColor: colors.wrongSoft },
-  dimmed: { opacity: 0.55 },
-  pressed: { backgroundColor: colors.primarySoft },
-  label: { fontSize: font.large, fontFamily: fonts.italic, color: colors.text },
-  labelCorrect: { color: colors.correct },
-  labelWrong: { color: colors.wrong },
+  pressed: { transform: [{ translateY: SHADOW - SHADOW_PRESSED }], ...solidShadow(SHADOW_PRESSED) },
+  badge: {
+    width: BADGE_SIZE,
+    height: BADGE_SIZE,
+    borderRadius: radius.md,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  letter: { fontFamily: fonts.black, fontSize: font.small, color: colors.textMuted },
+  letterOn: { color: colors.primaryText },
+  label: { flex: 1, fontSize: font.large, fontFamily: fonts.italic, color: colors.text },
 });
+
+// Elegida: fondo blanco, solo el borde y la letra en verde. El relleno de
+// color llega al comprobar.
+const boxStyles = StyleSheet.create({
+  idle: { borderColor: colors.border, ...solidShadow(SHADOW) },
+  selected: { borderColor: colors.primaryInk, ...solidShadow(SHADOW, colors.primaryBorder) },
+  correct: {
+    borderColor: colors.correctBorder,
+    backgroundColor: colors.correctSoft,
+    ...solidShadow(SHADOW, colors.correctBorder),
+  },
+  wrong: {
+    borderColor: colors.wrongBorder,
+    backgroundColor: colors.wrongSoft,
+    ...solidShadow(SHADOW, colors.wrongBorder),
+  },
+  // Sin opacidad: los nombres descartados también se estudian y deben leerse bien.
+  dimmed: { borderColor: colors.border },
+});
+
+const badgeStyles = StyleSheet.create({
+  idle: { backgroundColor: colors.disabledSoft },
+  selected: { backgroundColor: colors.primaryInk },
+  correct: { backgroundColor: colors.correct },
+  wrong: { backgroundColor: colors.wrong },
+  dimmed: { backgroundColor: colors.disabledSoft },
+});
+
+const labelStyles: Partial<Record<OptionState, { color: string }>> = {
+  correct: { color: colors.correct },
+  wrong: { color: colors.wrong },
+  dimmed: { color: colors.textMuted },
+};

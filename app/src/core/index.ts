@@ -2,7 +2,15 @@
 export * from './types';
 export { getCatalog, getImageSource } from './bundled';
 export { examItems, getItem, topicTree, topicDescendants, type ExamFilter, type TopicNode } from './catalog';
-export { buildChoiceQuestion, buildSession, buildWriteQuestion, checkChoice, type SessionOptions } from './session';
+export {
+  buildChoiceQuestion,
+  buildSession,
+  buildWriteQuestion,
+  checkChoice,
+  choiceOptionState,
+  type OptionState,
+  type SessionOptions,
+} from './session';
 export { explainMistake, type Explanation } from './explain';
 export { RANKS, RANK_LABELS_ES, sharedDepth, type Rank } from './taxonomy';
 export { mulberry32, shuffle } from './rng';

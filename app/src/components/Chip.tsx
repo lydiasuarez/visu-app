@@ -2,22 +2,24 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { colors, font, fonts, radius, spacing, touchMin } from '@/theme';
 
-type Tone = 'light' | 'accent' | 'warm' | 'dark';
+type Tone = 'light' | 'accent' | 'warm';
 
 interface Props {
   label: string;
-  /** light: verde suave; accent: rosa; warm: amarillo; dark: encima de la foto. */
+  /** light: verde suave; accent: rosa; warm: amarillo. */
   tone?: Tone;
   onPress?: () => void;
+  /** Texto en mayúsculas (solo visual: el lector de pantalla lee el texto normal). */
+  uppercase?: boolean;
   /** Etiqueta accesible si el texto visible no basta (p. ej. "Cambiar"). */
   accessibilityLabel?: string;
 }
 
 /** Etiqueta pequeña (región, nivel, estado…). Si recibe onPress, es pulsable. */
-export function Chip({ label, tone = 'light', onPress, accessibilityLabel }: Props) {
+export function Chip({ label, tone = 'light', onPress, uppercase, accessibilityLabel }: Props) {
   const content = (
     <View style={[styles.chip, toneStyles[tone]]}>
-      <Text style={[styles.text, textStyles[tone]]}>{label}</Text>
+      <Text style={[styles.text, textStyles[tone], uppercase && styles.uppercase]}>{label}</Text>
     </View>
   );
   if (!onPress) return content;
@@ -49,6 +51,7 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
   },
   pressed: { opacity: 0.7 },
+  uppercase: { textTransform: 'uppercase', letterSpacing: 0.5 },
 });
 
 const toneStyles = StyleSheet.create({
@@ -58,12 +61,10 @@ const toneStyles = StyleSheet.create({
   },
   accent: { backgroundColor: colors.accentSoft, borderColor: colors.accent },
   warm: { backgroundColor: colors.warmSoft, borderColor: colors.warmBorder },
-  dark: { backgroundColor: colors.photoOverlay, borderColor: 'transparent' },
 });
 
 const textStyles = StyleSheet.create({
   light: { color: colors.primaryInk },
   accent: { color: colors.accentInk },
   warm: { color: colors.warmInk },
-  dark: { color: colors.onPhoto },
 });

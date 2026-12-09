@@ -8,6 +8,8 @@ import { Icon, type IconName } from './Icon';
 
 interface Props {
   title?: string;
+  /** Contenido propio en el centro de la cabecera, en lugar del título (p. ej. progreso). */
+  center?: ReactNode;
   /** Acción del botón redondo de la izquierda. */
   onBack?: () => void;
   /** Etiqueta accesible del botón (por defecto "Atrás"). */
@@ -29,6 +31,7 @@ const BACK_SHADOW_PRESSED = 1;
 /** Contenedor común de pantalla: zona segura, cabecera propia y contenido. */
 export function Screen({
   title,
+  center,
   onBack,
   backLabel = 'Atrás',
   backIcon = 'back',
@@ -37,12 +40,15 @@ export function Screen({
   footer,
   children,
 }: Props) {
-  const hasHeader = Boolean(title || onBack || right);
+  const hasHeader = Boolean(title || center || onBack || right);
+  // Con título, los lados miden lo mismo para que quede centrado; con contenido
+  // propio, los lados se ajustan y el centro ocupa el resto.
+  const side = center ? styles.sideFit : styles.side;
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'bottom', 'left', 'right']}>
       {hasHeader && (
         <View style={styles.header}>
-          <View style={styles.side}>
+          <View style={side}>
             {onBack && (
               <Pressable
                 onPress={onBack}
@@ -54,10 +60,14 @@ export function Screen({
               </Pressable>
             )}
           </View>
-          <Text style={styles.title} numberOfLines={1} accessibilityRole="header">
-            {title}
-          </Text>
-          <View style={[styles.side, styles.sideRight]}>{right}</View>
+          {center ? (
+            <View style={styles.center}>{center}</View>
+          ) : (
+            <Text style={styles.title} numberOfLines={1} accessibilityRole="header">
+              {title}
+            </Text>
+          )}
+          <View style={[side, styles.sideRight]}>{right}</View>
         </View>
       )}
       {scroll ? (
@@ -84,7 +94,9 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
   },
   side: { width: 96, justifyContent: 'center' },
+  sideFit: { justifyContent: 'center' },
   sideRight: { alignItems: 'flex-end' },
+  center: { flex: 1, paddingHorizontal: spacing.md, justifyContent: 'center' },
   back: {
     width: touchMin,
     height: touchMin,

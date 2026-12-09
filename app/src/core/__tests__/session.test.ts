@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { examItems } from '../catalog';
 import { mulberry32 } from '../rng';
-import { buildSession, checkChoice } from '../session';
+import { buildSession, checkChoice, choiceOptionState } from '../session';
 import type { ChoiceQuestion, WriteQuestion } from '../types';
 import { REGION, loadCatalog } from './fixtures';
 
@@ -45,5 +45,25 @@ describe('buildSession', () => {
     const [q] = buildSession(catalog, { regionId: REGION, level: 1, size: 1 }, mulberry32(4)) as ChoiceQuestion[];
     expect(checkChoice(q, q.itemId)).toBe(true);
     expect(checkChoice(q, q.options.find((o) => o !== q.itemId)!)).toBe(false);
+  });
+});
+
+describe('choiceOptionState (seleccionar + comprobar)', () => {
+  const q: ChoiceQuestion = { kind: 'choice', level: 1, itemId: 'ok', imageId: 'img', options: ['a', 'ok', 'b', 'c'] };
+  const states = (selected: string | null, checked: boolean) =>
+    q.options.map((o) => choiceOptionState(q, o, selected, checked));
+
+  it('antes de comprobar solo marca la elegida, sin revelar la correcta', () => {
+    expect(states(null, false)).toEqual(['idle', 'idle', 'idle', 'idle']);
+    expect(states('a', false)).toEqual(['selected', 'idle', 'idle', 'idle']);
+    expect(states('ok', false)).toEqual(['idle', 'selected', 'idle', 'idle']);
+  });
+
+  it('al comprobar un fallo marca la elegida como fallada y la correcta', () => {
+    expect(states('a', true)).toEqual(['wrong', 'correct', 'dimmed', 'dimmed']);
+  });
+
+  it('al comprobar un acierto solo marca la correcta', () => {
+    expect(states('ok', true)).toEqual(['dimmed', 'correct', 'dimmed', 'dimmed']);
   });
 });

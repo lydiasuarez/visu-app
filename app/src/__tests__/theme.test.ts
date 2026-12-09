@@ -11,19 +11,17 @@ describe('contrast', () => {
   });
 });
 
-// Cada pareja [texto, fondo] que la interfaz usa de verdad. Quedan fuera a
-// propósito: `disabled` (solo en controles desactivados, que WCAG exime) y el
-// texto blanco de los chips sobre la foto (fondo translúcido, no es un #hex).
+// Cada pareja [texto, fondo] que la interfaz usa de verdad. Queda fuera a
+// propósito `disabled` (solo en controles desactivados, que WCAG exime).
 const textPairs: [keyof typeof colors, keyof typeof colors][] = [
   ['text', 'background'],
   ['text', 'surface'],
   ['textMuted', 'background'],
   ['textMuted', 'surface'],
-  ['textMuted', 'disabledSoft'], // etiqueta de botón desactivado
+  ['textMuted', 'disabledSoft'], // botón desactivado y letra de las opciones
   ['textMuted', 'primarySoft'], // detalle de la tarjeta de nivel elegida
-  ['textMuted', 'correctSoft'], // taxonomía en el panel de acierto
-  ['textMuted', 'wrongSoft'], // taxonomía en el panel de fallo
   ['primaryText', 'primary'], // botón principal
+  ['primaryText', 'primaryInk'], // letra de la opción elegida
   ['primaryInk', 'surface'],
   ['primaryInk', 'primarySoft'], // chip y botón secundario pulsado
   ['correct', 'correctSoft'],

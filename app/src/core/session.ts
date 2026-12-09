@@ -71,3 +71,23 @@ export function buildSession(catalog: Catalog, options: SessionOptions, rng: Rng
 export function checkChoice(q: ChoiceQuestion, chosenItemId: string): boolean {
   return q.itemId === chosenItemId;
 }
+
+/** Estado visual de una opción de respuesta. */
+export type OptionState = 'idle' | 'selected' | 'correct' | 'wrong' | 'dimmed';
+
+/**
+ * Estado de cada opción en el modo "seleccionar + comprobar": antes de
+ * comprobar solo se marca la elegida (sin revelar la correcta); al comprobar
+ * se marca la correcta, la fallada (si la elegida no lo era) y el resto se apaga.
+ */
+export function choiceOptionState(
+  q: ChoiceQuestion,
+  optionId: string,
+  selectedId: string | null,
+  checked: boolean,
+): OptionState {
+  if (!checked) return optionId === selectedId ? 'selected' : 'idle';
+  if (optionId === q.itemId) return 'correct';
+  if (optionId === selectedId) return 'wrong';
+  return 'dimmed';
+}
