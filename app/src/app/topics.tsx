@@ -10,10 +10,10 @@ import { colors, font, fonts } from '@/theme';
 
 /** Temas: árbol completo; cualquier nodo abre el selector de nivel. */
 export default function TopicsScreen() {
-  const { regionId } = useStudy();
+  const { regionIds } = useStudy();
   const tree = useMemo(() => topicTree(getCatalog()), []);
 
-  if (!regionId) return <Redirect href="/" />;
+  if (regionIds.length === 0) return <Redirect href="/" />;
 
   return (
     <Screen title="Temas" onBack={() => (router.canGoBack() ? router.back() : router.replace('/'))}>

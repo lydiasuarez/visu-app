@@ -1,10 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
 
+import { chooseAndalucia } from './helpers';
+
 const TOPICS_HINT = 'Elige un tema o estudia un bloque entero.';
 
 async function openTopics(page: Page) {
-  await page.goto('/');
-  await page.getByText('Andalucía', { exact: true }).click();
+  await chooseAndalucia(page);
   await page.getByText('Estudiar', { exact: true }).click();
   await expect(page.getByText(TOPICS_HINT)).toBeVisible();
 }

@@ -1,11 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
 
+import { chooseAndalucia } from './helpers';
+
 type Correction = 'Al momento' | 'Al final';
 
 /** Abre la primera pregunta de una sesión de 10 (tamaño por defecto) del primer bloque. */
 async function openQuestion(page: Page, correction: Correction) {
-  await page.goto('/');
-  await page.getByText('Andalucía', { exact: true }).click();
+  await chooseAndalucia(page);
   await page.getByText('Estudiar', { exact: true }).click();
   await page
     .getByText(/^Todo /)

@@ -12,7 +12,7 @@ export type ChoiceLevel = 1 | 2;
 
 export interface StudySession {
   id: number;
-  regionId: string;
+  regionIds: string[];
   topicId?: string;
   level: ChoiceLevel;
   feedback: FeedbackMode;
@@ -21,11 +21,12 @@ export interface StudySession {
 }
 
 interface StudyState {
-  regionId: string | null;
+  /** Comunidades a las que se presenta (vacío = aún sin elegir). */
+  regionIds: string[];
   session: StudySession | null;
 }
 
-let state: StudyState = { regionId: null, session: null };
+let state: StudyState = { regionIds: [], session: null };
 let nextSessionId = 1;
 const listeners = new Set<() => void>();
 
@@ -48,8 +49,12 @@ export function useStudy(): StudyState {
   return useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
 }
 
-export function setRegion(regionId: string | null): void {
-  setState({ regionId });
+/** Cambia las comunidades. Si cambian, la sesión en curso deja de valer. */
+export function setRegions(regionIds: string[]): void {
+  const same =
+    regionIds.length === state.regionIds.length &&
+    regionIds.every((id) => state.regionIds.includes(id));
+  setState(same ? { regionIds } : { regionIds, session: null });
 }
 
 function onlyChoice(questions: ReturnType<typeof buildSession>): ChoiceQuestion[] {
@@ -58,7 +63,7 @@ function onlyChoice(questions: ReturnType<typeof buildSession>): ChoiceQuestion[
 
 /** Crea una sesión nueva. Devuelve el número de preguntas generadas. */
 export function startSession(params: {
-  regionId: string;
+  regionIds: string[];
   topicId?: string;
   level: ChoiceLevel;
   feedback: FeedbackMode;
@@ -69,7 +74,7 @@ export function startSession(params: {
   setState({
     session: {
       id: nextSessionId++,
-      regionId: params.regionId,
+      regionIds: params.regionIds,
       topicId: params.topicId,
       level: params.level,
       feedback: params.feedback,
@@ -85,7 +90,7 @@ export function repeatMistakes(): number {
   const current = state.session;
   if (!current) return 0;
   const catalog = getCatalog();
-  const pool = examItems(catalog, { regionId: current.regionId });
+  const pool = examItems(catalog, { regionIds: current.regionIds });
   const failedIds = [
     ...new Set(current.results.filter((r) => !r.correct).map((r) => r.question.itemId)),
   ];

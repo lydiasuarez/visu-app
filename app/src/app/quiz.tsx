@@ -138,7 +138,10 @@ function QuizRunner({ session }: { session: StudySession }) {
         />
       }
     >
-      <QuizPhoto imageId={question.imageId} regions={item ? regionNames(catalog, item) : []} />
+      <QuizPhoto
+        imageId={question.imageId}
+        regions={item ? regionNames(catalog, item, session.regionIds) : []}
+      />
       <View style={styles.titleBlock}>
         <Chip label={`Nivel ${session.level}`} uppercase />
         <Text style={styles.title} accessibilityRole="header">

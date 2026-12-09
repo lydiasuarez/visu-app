@@ -7,7 +7,7 @@ import { sameAtRank } from '../taxonomy';
 import { REGION, loadCatalog } from './fixtures';
 
 const catalog = loadCatalog();
-const pool = examItems(catalog, { regionId: REGION });
+const pool = examItems(catalog, { regionIds: [REGION] });
 
 describe('nivel 1', () => {
   it('ningún distractor comparte phylum con la respuesta', () => {

@@ -1,22 +1,22 @@
 import { describe, expect, it } from 'vitest';
-import { examItems, topicTree } from '../catalog';
+import { examItems, toggleRegion, topicTree } from '../catalog';
 import { REGION, loadCatalog } from './fixtures';
 
 const catalog = loadCatalog();
 
 describe('examItems', () => {
   it('excluye los items "problem"', () => {
-    const items = examItems(catalog, { regionId: REGION });
+    const items = examItems(catalog, { regionIds: [REGION] });
     expect(items.length).toBe(catalog.items.filter((i) => i.status === 'exam').length);
     expect(items.every((i) => i.status === 'exam')).toBe(true);
     expect(items.map((i) => i.id)).not.toContain('anemonia-sulcata');
   });
 
   it('filtra por tema incluyendo subtemas', () => {
-    const all = examItems(catalog, { regionId: REGION, topicId: 'animales' });
-    expect(all.length).toBe(examItems(catalog, { regionId: REGION }).length);
-    const ii = examItems(catalog, { regionId: REGION, topicId: 'animales-ii' });
-    const plat = examItems(catalog, { regionId: REGION, topicId: 'animales-ii-platelmintos' });
+    const all = examItems(catalog, { regionIds: [REGION], topicId: 'animales' });
+    expect(all.length).toBe(examItems(catalog, { regionIds: [REGION] }).length);
+    const ii = examItems(catalog, { regionIds: [REGION], topicId: 'animales-ii' });
+    const plat = examItems(catalog, { regionIds: [REGION], topicId: 'animales-ii-platelmintos' });
     expect(plat.map((i) => i.id)).toContain('taenia-solium');
     expect(plat.every((i) => i.topic_ids.includes('animales-ii-platelmintos'))).toBe(true);
     expect(ii.map((i) => i.id)).toEqual(expect.arrayContaining(plat.map((i) => i.id)));
@@ -24,7 +24,47 @@ describe('examItems', () => {
   });
 
   it('región desconocida → vacío', () => {
-    expect(examItems(catalog, { regionId: 'nowhere' })).toEqual([]);
+    expect(examItems(catalog, { regionIds: ['nowhere'] })).toEqual([]);
+  });
+
+  it('con varias comunidades suma las especies de todas, sin repetir', () => {
+    const base = examItems(catalog, { regionIds: [REGION] });
+    // Catálogo de prueba: una especie solo de otra comunidad y otra de las dos.
+    const [onlyOther, both] = base;
+    const multi = {
+      ...catalog,
+      items: catalog.items.map((i) =>
+        i.id === onlyOther.id
+          ? { ...i, regions: ['aragon'] }
+          : i.id === both.id
+            ? { ...i, regions: [REGION, 'aragon'] }
+            : i,
+      ),
+    };
+    const ids = (regionIds: string[]) =>
+      examItems(multi, { regionIds })
+        .map((i) => i.id)
+        .sort();
+    expect(ids(['aragon'])).toEqual([onlyOther.id, both.id].sort());
+    expect(ids([REGION])).not.toContain(onlyOther.id);
+    expect(ids([REGION])).toContain(both.id);
+    expect(ids([REGION, 'aragon'])).toEqual(base.map((i) => i.id).sort());
+  });
+});
+
+describe('toggleRegion', () => {
+  const regions = [{ id: 'andalucia' }, { id: 'aragon' }, { id: 'asturias' }];
+  const ordered = { ...catalog, regions: regions as typeof catalog.regions };
+
+  it('marca y desmarca, siempre en el orden del catálogo', () => {
+    // Se marcan en desorden: el resultado no depende del orden de los toques.
+    const marked = toggleRegion(
+      ordered,
+      toggleRegion(ordered, ['asturias'], 'andalucia'),
+      'aragon',
+    );
+    expect(marked).toEqual(['andalucia', 'aragon', 'asturias']);
+    expect(toggleRegion(ordered, marked, 'aragon')).toEqual(['andalucia', 'asturias']);
   });
 });
 

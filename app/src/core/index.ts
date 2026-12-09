@@ -1,7 +1,15 @@
 // API pública de core (ver README.md). La interfaz importa solo desde aquí.
 export * from './types';
 export { getCatalog, getImageSource } from './bundled';
-export { examItems, getItem, topicTree, topicDescendants, type ExamFilter, type TopicNode } from './catalog';
+export {
+  examItems,
+  getItem,
+  toggleRegion,
+  topicTree,
+  topicDescendants,
+  type ExamFilter,
+  type TopicNode,
+} from './catalog';
 export {
   buildChoiceQuestion,
   buildSession,

@@ -1,6 +1,8 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { colors, font, fonts, radius, spacing, touchMin } from '@/theme';
+import { spacing } from '@/theme';
+
+import { ChoiceCard } from './ChoiceCard';
 
 /** Comunidades autónomas, solo para mostrarlas. Las que no están en el catálogo salen desactivadas. */
 const ALL_REGIONS: { id: string; name: string }[] = [
@@ -28,55 +30,31 @@ const ALL_REGIONS: { id: string; name: string }[] = [
 interface Props {
   /** Ids de región disponibles en el catálogo. */
   availableIds: string[];
-  onSelect: (regionId: string) => void;
+  /** Comunidades marcadas (se pueden marcar varias). */
+  selectedIds: string[];
+  onToggle: (regionId: string) => void;
+  /** Nombre accesible del grupo (la pregunta visible). */
+  label: string;
 }
 
-export function RegionPicker({ availableIds, onSelect }: Props) {
+/** Lista de comunidades con casillas: el opositor puede presentarse a varias. */
+export function RegionPicker({ availableIds, selectedIds, onToggle, label }: Props) {
   return (
-    <View style={styles.list}>
-      {ALL_REGIONS.map((region) => {
-        const enabled = availableIds.includes(region.id);
-        return (
-          <Pressable
-            key={region.id}
-            disabled={!enabled}
-            onPress={() => onSelect(region.id)}
-            accessibilityRole="button"
-            accessibilityState={{ disabled: !enabled }}
-            style={({ pressed }) => [
-              styles.row,
-              !enabled && styles.rowDisabled,
-              pressed && styles.pressed,
-            ]}
-          >
-            <Text style={[styles.name, !enabled && styles.nameDisabled]}>{region.name}</Text>
-            <Text style={enabled ? styles.go : styles.soon}>
-              {enabled ? '›' : 'próximamente'}
-            </Text>
-          </Pressable>
-        );
-      })}
+    <View style={styles.list} role="group" aria-label={label}>
+      {ALL_REGIONS.map((region) => (
+        <ChoiceCard
+          key={region.id}
+          kind="checkbox"
+          title={region.name}
+          selected={selectedIds.includes(region.id)}
+          locked={!availableIds.includes(region.id)}
+          onPress={() => onToggle(region.id)}
+        />
+      ))}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   list: { gap: spacing.sm },
-  row: {
-    minHeight: touchMin + 4,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: spacing.lg,
-    borderRadius: radius.md,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-  },
-  rowDisabled: { backgroundColor: colors.disabledSoft, borderColor: colors.disabledSoft },
-  pressed: { opacity: 0.7 },
-  name: { fontSize: font.body, fontFamily: fonts.body, color: colors.text },
-  nameDisabled: { color: colors.disabled },
-  go: { fontFamily: fonts.body, fontSize: font.title, color: colors.primary },
-  soon: { fontSize: font.small, color: colors.textMuted, fontFamily: fonts.body },
 });

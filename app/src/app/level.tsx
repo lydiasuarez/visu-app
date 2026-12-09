@@ -28,23 +28,23 @@ const SIZES: SizeChoice[] = [10, 20, 'all'];
 /** Selector de nivel y tamaño de sesión (modal en iOS/Android, ruta en la web). */
 export default function LevelScreen() {
   const { topicId, topicName } = useLocalSearchParams<{ topicId?: string; topicName?: string }>();
-  const { regionId } = useStudy();
+  const { regionIds } = useStudy();
   const [level, setLevel] = useState<ChoiceLevel>(1);
   const [feedback, setFeedback] = useState<FeedbackMode>('immediate');
   const [size, setSize] = useState<SizeChoice>(10);
 
   const available = useMemo(
-    () => (regionId ? examItems(getCatalog(), { regionId, topicId }).length : 0),
-    [regionId, topicId],
+    () => examItems(getCatalog(), { regionIds, topicId }).length,
+    [regionIds, topicId],
   );
 
-  if (!regionId) return <Redirect href="/" />;
+  if (regionIds.length === 0) return <Redirect href="/" />;
 
   const close = () => (router.canGoBack() ? router.back() : router.replace('/topics'));
 
   const start = () => {
     const count = size === 'all' ? available : Math.min(size, available);
-    const created = startSession({ regionId, topicId, level, feedback, size: count });
+    const created = startSession({ regionIds, topicId, level, feedback, size: count });
     if (created === 0) {
       showMessage('No hay preguntas', 'Este tema todavía no tiene especies de examen.');
       return;

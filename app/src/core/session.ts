@@ -13,7 +13,7 @@ import type {
 } from './types';
 
 export interface SessionOptions {
-  regionId: string;
+  regionIds: readonly string[];
   topicId?: string;
   level: Level;
   size: number;
@@ -67,12 +67,12 @@ export function buildSession(
   options: SessionOptions,
   rng: Rng = defaultRng,
 ): Question[] {
-  const { regionId, topicId, level, size } = options;
+  const { regionIds, topicId, level, size } = options;
   const items = shuffle(
-    examItems(catalog, { regionId, topicId }).filter((i) => i.image_ids.length > 0),
+    examItems(catalog, { regionIds, topicId }).filter((i) => i.image_ids.length > 0),
     rng,
   ).slice(0, Math.max(0, size));
-  const pool = examItems(catalog, { regionId });
+  const pool = examItems(catalog, { regionIds });
   return items.map((item) =>
     level === 1 || level === 2
       ? buildChoiceQuestion(catalog, item, level, pool, rng)

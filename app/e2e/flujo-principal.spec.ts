@@ -1,14 +1,9 @@
 import { expect, test } from '@playwright/test';
 
+import { chooseAndalucia } from './helpers';
+
 test('elegir comunidad, tema y nivel, y responder una pregunta', async ({ page }) => {
-  await page.goto('/');
-
-  // Inicio: sin comunidad elegida se muestra el selector.
-  await expect(page.getByText('¿A qué comunidad te presentas?')).toBeVisible();
-  await page.getByText('Andalucía', { exact: true }).click();
-
-  // Con comunidad: chip de la región y botón para estudiar.
-  await expect(page.getByText(/especies? de examen/)).toBeVisible();
+  await chooseAndalucia(page);
   await page.getByText('Estudiar', { exact: true }).click();
 
   // Temas: se puede estudiar un bloque entero.

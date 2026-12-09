@@ -11,9 +11,14 @@ export function commonNames(item: Item): string {
   return item.common_names_es.join(', ');
 }
 
-/** Nombres legibles de las regiones de un item ("andalucia" → "Andalucía"). */
-export function regionNames(catalog: Catalog, item: Item): string[] {
-  return item.regions.map((id) => catalog.regions.find((r) => r.id === id)?.name ?? id);
+/**
+ * Nombres legibles de las regiones de un item ("andalucia" → "Andalucía"),
+ * solo de las comunidades elegidas si se indican.
+ */
+export function regionNames(catalog: Catalog, item: Item, only?: readonly string[]): string[] {
+  return item.regions
+    .filter((id) => !only || only.includes(id))
+    .map((id) => catalog.regions.find((r) => r.id === id)?.name ?? id);
 }
 
 const RANK_TEXT: Record<string, string> = {

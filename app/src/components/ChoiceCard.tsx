@@ -6,32 +6,46 @@ import { Icon } from './Icon';
 
 interface Props {
   title: string;
-  detail: string;
+  /** Texto de ayuda bajo el título. Sin él, la tarjeta es una fila más baja. */
+  detail?: string;
   selected: boolean;
+  /** radio: una sola de su grupo; checkbox: se pueden marcar varias. */
+  kind?: 'radio' | 'checkbox';
   /** Bloqueada ("próximamente"): se ve pero no se puede elegir. */
   locked?: boolean;
   onPress: () => void;
 }
 
-/** Tarjeta elegible de un grupo (nivel, modo de corrección…) con su radio. */
-export function ChoiceCard({ title, detail, selected, locked = false, onPress }: Props) {
+/** Tarjeta elegible de un grupo (nivel, modo de corrección, comunidades…). */
+export function ChoiceCard({
+  title,
+  detail,
+  selected,
+  kind = 'radio',
+  locked = false,
+  onPress,
+}: Props) {
+  const radio = kind === 'radio';
   return (
     <Pressable
       disabled={locked}
       onPress={onPress}
-      accessibilityRole="radio"
-      accessibilityLabel={`${title}. ${detail}${locked ? '. Próximamente' : ''}`}
+      accessibilityRole={kind}
+      accessibilityLabel={[title, detail, locked && 'Próximamente'].filter(Boolean).join('. ')}
       aria-checked={selected}
       style={({ pressed }) => [
         styles.card,
+        !detail && styles.compact,
         selected && styles.selected,
         locked && styles.locked,
         pressed && styles.pressed,
       ]}
     >
       <View style={styles.text}>
-        <Text style={[styles.title, locked && styles.titleLocked]}>{title}</Text>
-        <Text style={styles.detail}>{detail}</Text>
+        <Text style={[styles.title, !detail && styles.titleCompact, locked && styles.titleLocked]}>
+          {title}
+        </Text>
+        {detail && <Text style={styles.detail}>{detail}</Text>}
       </View>
       {locked ? (
         <View style={styles.soon}>
@@ -39,15 +53,26 @@ export function ChoiceCard({ title, detail, selected, locked = false, onPress }:
           <Text style={styles.soonText}>Próximamente</Text>
         </View>
       ) : (
-        <View style={[styles.radio, selected && styles.radioOn]}>
-          {selected && <View style={styles.radioDot} />}
+        <View
+          style={[
+            styles.mark,
+            radio ? styles.radio : styles.box,
+            selected && (radio ? styles.radioOn : styles.boxOn),
+          ]}
+        >
+          {selected &&
+            (radio ? (
+              <View style={styles.radioDot} />
+            ) : (
+              <Icon name="check" size={16} color={colors.primaryText} />
+            ))}
         </View>
       )}
     </Pressable>
   );
 }
 
-const RADIO = 22;
+const MARK = 24;
 
 const styles = StyleSheet.create({
   card: {
@@ -61,30 +86,35 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     backgroundColor: colors.surface,
   },
+  compact: { minHeight: touchMin, paddingVertical: spacing.sm },
   selected: { borderColor: colors.primaryInk, backgroundColor: colors.primarySoft },
   locked: { backgroundColor: colors.disabledSoft, borderColor: colors.disabledSoft },
   pressed: { opacity: 0.75 },
   text: { flex: 1, gap: spacing.xs },
   title: { fontSize: font.large, fontFamily: fonts.bodyBold, color: colors.text },
+  titleCompact: { fontSize: font.body, fontFamily: fonts.body },
   // Solo en controles desactivados (WCAG los exime del contraste mínimo).
   titleLocked: { color: colors.disabled },
   detail: { fontFamily: fonts.body, fontSize: font.small, color: colors.textMuted },
   soon: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   soonText: { fontFamily: fonts.body, fontSize: font.small, color: colors.textMuted },
-  radio: {
-    width: RADIO,
-    height: RADIO,
-    borderRadius: RADIO / 2,
+  // Borde sin marcar con contraste ≥ 3:1 (WCAG 1.4.11): es lo único que indica el control.
+  mark: {
+    width: MARK,
+    height: MARK,
     borderWidth: 2,
-    borderColor: colors.primaryBorder,
+    borderColor: colors.textMuted,
     alignItems: 'center',
     justifyContent: 'center',
   },
+  radio: { borderRadius: MARK / 2 },
   radioOn: { borderColor: colors.primaryInk },
   radioDot: {
-    width: RADIO / 2,
-    height: RADIO / 2,
-    borderRadius: RADIO / 4,
+    width: MARK / 2,
+    height: MARK / 2,
+    borderRadius: MARK / 4,
     backgroundColor: colors.primaryInk,
   },
+  box: { borderRadius: radius.sm },
+  boxOn: { borderColor: colors.primaryInk, backgroundColor: colors.primaryInk },
 });

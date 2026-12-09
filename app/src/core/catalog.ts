@@ -1,7 +1,8 @@
 import type { Catalog, Item, Topic } from './types';
 
 export interface ExamFilter {
-  regionId: string;
+  /** Comunidades a las que se presenta: vale una especie de cualquiera de ellas. */
+  regionIds: readonly string[];
   topicId?: string;
 }
 
@@ -28,15 +29,24 @@ export function topicDescendants(catalog: Catalog, topicId: string): Set<string>
   return ids;
 }
 
-/** Items de examen (status "exam") de una región; con topicId, solo ese tema y sus subtemas. */
+/**
+ * Items de examen (status "exam") de cualquiera de las regiones elegidas (sin
+ * repetir); con topicId, solo ese tema y sus subtemas.
+ */
 export function examItems(catalog: Catalog, filter: ExamFilter): Item[] {
   const topics = filter.topicId ? topicDescendants(catalog, filter.topicId) : null;
   return catalog.items.filter(
     (item) =>
       item.status === 'exam' &&
-      item.regions.includes(filter.regionId) &&
+      item.regions.some((r) => filter.regionIds.includes(r)) &&
       (topics === null || item.topic_ids.some((t) => topics.has(t))),
   );
+}
+
+/** Marca o desmarca una comunidad; el resultado sigue el orden del catálogo. */
+export function toggleRegion(catalog: Catalog, regionIds: readonly string[], id: string): string[] {
+  const next = regionIds.includes(id) ? regionIds.filter((r) => r !== id) : [...regionIds, id];
+  return catalog.regions.map((r) => r.id).filter((r) => next.includes(r));
 }
 
 /** Busca un item por id (lanza error si no existe). */
