@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { examItems } from '../catalog';
 import { mulberry32 } from '../rng';
-import { buildSession, checkChoice, choiceOptionState } from '../session';
-import type { ChoiceQuestion, WriteQuestion } from '../types';
+import { buildSession, checkChoice, choiceOptionState, setResultAt } from '../session';
+import type { ChoiceQuestion, QuestionResult, WriteQuestion } from '../types';
 import { REGION, loadCatalog } from './fixtures';
 
 const catalog = loadCatalog();
@@ -48,22 +48,40 @@ describe('buildSession', () => {
   });
 });
 
-describe('choiceOptionState (seleccionar + comprobar)', () => {
+describe('choiceOptionState', () => {
   const q: ChoiceQuestion = { kind: 'choice', level: 1, itemId: 'ok', imageId: 'img', options: ['a', 'ok', 'b', 'c'] };
-  const states = (selected: string | null, checked: boolean) =>
-    q.options.map((o) => choiceOptionState(q, o, selected, checked));
+  const states = (selected: string | null, revealed: boolean) =>
+    q.options.map((o) => choiceOptionState(q, o, selected, revealed));
 
-  it('antes de comprobar solo marca la elegida, sin revelar la correcta', () => {
+  it('sin revelar solo marca la elegida, sin desvelar la correcta', () => {
     expect(states(null, false)).toEqual(['idle', 'idle', 'idle', 'idle']);
     expect(states('a', false)).toEqual(['selected', 'idle', 'idle', 'idle']);
     expect(states('ok', false)).toEqual(['idle', 'selected', 'idle', 'idle']);
   });
 
-  it('al comprobar un fallo marca la elegida como fallada y la correcta', () => {
+  it('al revelar un fallo marca la elegida como fallada y la correcta', () => {
     expect(states('a', true)).toEqual(['wrong', 'correct', 'dimmed', 'dimmed']);
   });
 
-  it('al comprobar un acierto solo marca la correcta', () => {
+  it('al revelar un acierto solo marca la correcta', () => {
     expect(states('ok', true)).toEqual(['dimmed', 'correct', 'dimmed', 'dimmed']);
+  });
+});
+
+describe('setResultAt', () => {
+  const q: ChoiceQuestion = { kind: 'choice', level: 1, itemId: 'ok', imageId: 'img', options: ['a', 'ok'] };
+  const answer = (id: string): QuestionResult => ({ question: q, answeredItemId: id, correct: id === 'ok', ms: 1 });
+
+  it('guardar dos veces la misma pregunta reemplaza la respuesta, no la duplica', () => {
+    const once = setResultAt([], 0, answer('a'));
+    const twice = setResultAt(once, 0, answer('ok'));
+    expect(twice).toHaveLength(1);
+    expect(twice[0].answeredItemId).toBe('ok');
+    expect(once[0].answeredItemId).toBe('a'); // no muta la lista anterior
+  });
+
+  it('cada pregunta va en su posición', () => {
+    const results = setResultAt(setResultAt([], 0, answer('a')), 1, answer('ok'));
+    expect(results.map((r) => r.answeredItemId)).toEqual(['a', 'ok']);
   });
 });

@@ -121,7 +121,7 @@ export default function DesignPreview() {
         <Section s={s} title="Botones">
           <View style={s.stack}>
             <PrimaryButton s={s} label="Empezar práctica →" onPress={() => {}} />
-            <PrimaryButton s={s} label="Comprobar respuesta" onPress={() => {}} disabled />
+            <PrimaryButton s={s} label="Siguiente" onPress={() => {}} disabled />
             <Pressable style={({ pressed }) => [s.secondaryBtn, pressed && s.pressedScale]}>
               <Text style={s.secondaryBtnText}>Ver ficha completa</Text>
             </Pressable>
@@ -148,10 +148,6 @@ export default function DesignPreview() {
               </View>
             ))}
           </View>
-        </Section>
-
-        <Section s={s} title="Modo de respuesta" right="pruébalo">
-          <AnswerModeDemo s={s} />
         </Section>
 
         <Section s={s} title="Acentos en uso">
@@ -313,105 +309,6 @@ function Answer({ s, letter, label, state, onPress }: { s: Styles; letter: strin
         {label}
       </Text>
     </Pressable>
-  );
-}
-
-const DEMO_OPTIONS = ['Lynx lynx', 'Felis silvestris', 'Lynx pardinus', 'Genetta genetta'];
-const DEMO_ANSWER = 'Lynx pardinus';
-
-/** Comparación interactiva: tocar = responder frente a seleccionar + comprobar. */
-function AnswerModeDemo({ s }: { s: Styles }) {
-  const [mode, setMode] = useState<'tap' | 'check'>('tap');
-  const [selected, setSelected] = useState<string | null>(null);
-  const [checked, setChecked] = useState(false);
-
-  const reset = (next?: 'tap' | 'check') => {
-    if (next) setMode(next);
-    setSelected(null);
-    setChecked(false);
-  };
-
-  const press = (option: string) => {
-    if (checked) return;
-    setSelected(option);
-    if (mode === 'tap') setChecked(true);
-  };
-
-  const stateOf = (option: string): AnswerState => {
-    if (!checked) return selected === option ? 'selected' : 'idle';
-    if (option === DEMO_ANSWER) return 'correct';
-    if (option === selected) return 'wrong';
-    return 'dimmed';
-  };
-
-
-  return (
-    <View style={s.stack}>
-      <Segmented
-        s={s}
-        options={[
-          { key: 'tap', label: 'Tocar = responder' },
-          { key: 'check', label: 'Seleccionar + comprobar' },
-        ]}
-        value={mode}
-        onChange={(v) => reset(v as 'tap' | 'check')}
-      />
-      <Text style={s.muted}>
-        {mode === 'tap'
-          ? 'Al tocar una opción se corrige al instante. Más rápido, pero un toque accidental cuenta.'
-          : 'Primero eliges y luego confirmas. Evita errores de dedo y permite cambiar de idea.'}
-      </Text>
-      <View style={s.photo}>
-        <Text style={s.photoText}>[ foto de la especie ]</Text>
-      </View>
-      <Text style={s.h3}>¿Qué especie es?</Text>
-      {DEMO_OPTIONS.map((option, i) => (
-        <Answer
-          key={option}
-          s={s}
-          letter={String.fromCharCode(65 + i)}
-          label={option}
-          state={stateOf(option)}
-          onPress={checked ? undefined : () => press(option)}
-        />
-      ))}
-      {mode === 'check' && !checked ? (
-        <PrimaryButton s={s} label="Comprobar respuesta" onPress={() => setChecked(true)} disabled={!selected} />
-      ) : checked ? (
-        <PrimaryButton s={s} label="Repetir demo" onPress={() => reset()} />
-      ) : null}
-    </View>
-  );
-}
-
-function Segmented({
-  s,
-  options,
-  value,
-  onChange,
-}: {
-  s: Styles;
-  options: { key: string; label: string }[];
-  value: string;
-  onChange: (key: string) => void;
-}) {
-  return (
-    <View style={s.segmented} accessibilityRole="tablist">
-      {options.map((o) => {
-        const active = o.key === value;
-        return (
-          <Pressable
-            key={o.key}
-            onPress={() => onChange(o.key)}
-            accessibilityRole="tab"
-            accessibilityState={{ selected: active }}
-            style={[s.segment, active && s.segmentActive]}
-          >
-            <Text style={[s.segmentText, active && s.segmentTextActive]}>{o.label}</Text>
-          </Pressable>
-        );
-      })}
-    </View>
   );
 }
 

@@ -67,6 +67,8 @@ const paths = {
     </>
   ),
   arrow: <Path d="m9 18 6-6-6-6" />,
+  up: <Path d="m6 15 6-6 6 6" />,
+  down: <Path d="m6 9 6 6 6-6" />,
   back: <Path d="m15 18-6-6 6-6" />,
   close: <Path d="M6 6l12 12M18 6 6 18" />,
   check: <Path d="m5 12 4 4L19 6" />,

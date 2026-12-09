@@ -1,13 +1,12 @@
-import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
-import { commonNames, taxonomySummary } from '@/components/format';
-import { photoSource } from '@/components/imageSource';
+import { FeedbackPanel } from '@/components/FeedbackPanel';
+import { Icon } from '@/components/Icon';
 import { Screen } from '@/components/Screen';
-import { getCatalog } from '@/core';
+import { explainMistake, getCatalog } from '@/core';
 import { repeatMistakes, useStudy } from '@/session/store';
 import { colors, font, fonts, radius, spacing, touchMin } from '@/theme';
 
@@ -66,37 +65,35 @@ export default function ResultsScreen() {
           {mistakes.map((r, i) => {
             const item = catalog.items.find((it) => it.id === r.question.itemId);
             const open = openIndex === i;
+            const explanation =
+              open && item && r.answeredItemId
+                ? explainMistake(catalog, item.id, r.answeredItemId)
+                : undefined;
             return (
-              <Pressable
-                key={`${r.question.itemId}-${i}`}
-                onPress={() => setOpenIndex(open ? null : i)}
-                accessibilityRole="button"
-                accessibilityState={{ expanded: open }}
-                style={styles.mistake}
-              >
-                <View style={styles.mistakeHeader}>
+              <View key={`${r.question.itemId}-${i}`} style={styles.mistake}>
+                <Pressable
+                  onPress={() => setOpenIndex(open ? null : i)}
+                  accessibilityRole="button"
+                  aria-expanded={open}
+                  style={styles.mistakeHeader}
+                >
                   <View style={styles.flex}>
                     <Text style={styles.correctName}>{item?.answer.name ?? r.question.itemId}</Text>
                     <Text style={styles.chosen}>
                       Respondiste <Text style={styles.italic}>{nameOf(r.answeredItemId)}</Text>
                     </Text>
                   </View>
-                  <Text style={styles.chevron}>{open ? '▴' : '▾'}</Text>
-                </View>
-                {open && (
-                  <View style={styles.detail}>
-                    <Image
-                      source={photoSource(r.question.imageId)}
-                      style={styles.photo}
-                      contentFit="contain"
-                    />
-                    {item && commonNames(item) !== '' && (
-                      <Text style={styles.common}>{commonNames(item)}</Text>
-                    )}
-                    {item && <Text style={[styles.muted, styles.pad]}>{taxonomySummary(item)}</Text>}
-                  </View>
+                  <Icon name={open ? 'up' : 'down'} color={colors.textMuted} />
+                </Pressable>
+                {/* La misma explicación que "Ver por qué" durante el test. */}
+                {item && explanation && (
+                  <FeedbackPanel
+                    correctItem={item}
+                    correctImageId={r.question.imageId}
+                    explanation={explanation}
+                  />
                 )}
-              </Pressable>
+              </View>
             );
           })}
         </>
@@ -116,7 +113,12 @@ const styles = StyleSheet.create({
   },
   score: { fontSize: 48, fontFamily: fonts.titleBold, color: colors.primary },
   muted: { fontFamily: fonts.body, fontSize: font.small, color: colors.textMuted },
-  perfect: { fontSize: font.large, textAlign: 'center', color: colors.correct, fontFamily: fonts.bodyBold },
+  perfect: {
+    fontSize: font.large,
+    textAlign: 'center',
+    color: colors.correct,
+    fontFamily: fonts.bodyBold,
+  },
   section: {
     fontSize: font.small,
     fontFamily: fonts.bodyBold,
@@ -124,31 +126,19 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     marginTop: spacing.sm,
   },
-  mistake: {
-    borderRadius: radius.md,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-    overflow: 'hidden',
-  },
+  mistake: { gap: spacing.sm },
   mistakeHeader: {
     minHeight: touchMin + 8,
     flexDirection: 'row',
     alignItems: 'center',
     padding: spacing.md,
     gap: spacing.sm,
+    borderRadius: radius.md,
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.border,
   },
   correctName: { fontSize: font.large, fontFamily: fonts.italic, color: colors.text },
   chosen: { fontFamily: fonts.body, fontSize: font.small, color: colors.wrong },
   italic: { fontFamily: fonts.italic },
-  chevron: { fontFamily: fonts.body, fontSize: font.large, color: colors.textMuted },
-  detail: { gap: spacing.xs, paddingBottom: spacing.md },
-  photo: { width: '100%', height: 240, backgroundColor: colors.photoBackground },
-  pad: { paddingHorizontal: spacing.md },
-  common: {
-    fontSize: font.body,
-    fontFamily: fonts.body,
-    color: colors.text,
-    paddingHorizontal: spacing.md,
-  },
 });

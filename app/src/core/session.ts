@@ -1,7 +1,16 @@
 import { examItems } from './catalog';
 import { closeDistractors, easyDistractors } from './distractors';
 import { defaultRng, pick, shuffle } from './rng';
-import type { Catalog, ChoiceQuestion, Item, Level, Question, Rng, WriteQuestion } from './types';
+import type {
+  Catalog,
+  ChoiceQuestion,
+  Item,
+  Level,
+  Question,
+  QuestionResult,
+  Rng,
+  WriteQuestion,
+} from './types';
 
 export interface SessionOptions {
   regionId: string;
@@ -53,7 +62,11 @@ export function buildWriteQuestion(item: Item, level: 3 | 4, rng: Rng = defaultR
  * Los distractores salen de TODOS los items de examen de la región (no solo del tema):
  * más variedad y, en nivel 2, más parientes cercanos disponibles.
  */
-export function buildSession(catalog: Catalog, options: SessionOptions, rng: Rng = defaultRng): Question[] {
+export function buildSession(
+  catalog: Catalog,
+  options: SessionOptions,
+  rng: Rng = defaultRng,
+): Question[] {
   const { regionId, topicId, level, size } = options;
   const items = shuffle(
     examItems(catalog, { regionId, topicId }).filter((i) => i.image_ids.length > 0),
@@ -76,18 +89,32 @@ export function checkChoice(q: ChoiceQuestion, chosenItemId: string): boolean {
 export type OptionState = 'idle' | 'selected' | 'correct' | 'wrong' | 'dimmed';
 
 /**
- * Estado de cada opción en el modo "seleccionar + comprobar": antes de
- * comprobar solo se marca la elegida (sin revelar la correcta); al comprobar
- * se marca la correcta, la fallada (si la elegida no lo era) y el resto se apaga.
+ * Estado de cada opción. Mientras no se revela la respuesta solo se marca la
+ * elegida (sin desvelar la correcta); al revelarla se marca la correcta, la
+ * fallada (si la elegida no lo era) y el resto se apaga.
  */
 export function choiceOptionState(
   q: ChoiceQuestion,
   optionId: string,
   selectedId: string | null,
-  checked: boolean,
+  revealed: boolean,
 ): OptionState {
-  if (!checked) return optionId === selectedId ? 'selected' : 'idle';
+  if (!revealed) return optionId === selectedId ? 'selected' : 'idle';
   if (optionId === q.itemId) return 'correct';
   if (optionId === selectedId) return 'wrong';
   return 'dimmed';
+}
+
+/**
+ * Guarda la respuesta de la pregunta `index`. Si ya había una, la reemplaza:
+ * cada pregunta cuenta una sola vez (p. ej. ante un doble toque).
+ */
+export function setResultAt(
+  results: readonly QuestionResult[],
+  index: number,
+  result: QuestionResult,
+): QuestionResult[] {
+  const next = [...results];
+  next[index] = result;
+  return next;
 }

@@ -21,11 +21,11 @@ test('elegir comunidad, tema y nivel, y responder una pregunta', async ({ page }
   // Nivel: el nivel 1 viene elegido por defecto.
   await page.getByText('Empezar', { exact: true }).click();
 
-  // Pregunta: enunciado y 4 opciones; se elige y se comprueba.
+  // Pregunta: 4 opciones; por defecto se corrige al momento al elegir.
   await expect(page.getByText('¿Qué especie es?')).toBeVisible();
   const options = page.getByRole('radio');
   await expect(options).toHaveCount(4);
   await options.first().click();
-  await page.getByRole('button', { name: 'Comprobar respuesta' }).click();
-  await expect(page.getByText(/^(Siguiente pregunta|Ver resultados)$/)).toBeVisible();
+  await expect(page.getByRole('radio', { name: /, respuesta correcta$/ })).toHaveCount(1);
+  await expect(page.getByRole('button', { name: /^(Siguiente|Ver resultados)$/ })).toBeEnabled();
 });

@@ -25,7 +25,7 @@ Comandos (desde `app/`):
 
 ```bash
 npm test            # Vitest (lógica)
-npm run test:e2e    # Playwright (arranca Expo web solo si no está ya en marcha)
+npm run test:e2e    # Playwright (arranca su propio Expo web en el puerto 8082)
 npm run test:all    # todo
 npx tsc --noEmit    # tipos
 npx expo lint       # lint

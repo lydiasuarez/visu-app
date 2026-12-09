@@ -122,6 +122,12 @@ export interface WriteQuestion {
 
 export type Question = ChoiceQuestion | WriteQuestion;
 
+/**
+ * Cuándo se corrige: `immediate`, en cuanto se elige una opción; `end`, solo
+ * en los resultados (durante el test se elige y se pasa a la siguiente).
+ */
+export type FeedbackMode = 'immediate' | 'end';
+
 export interface QuestionResult {
   question: Question;
   answeredItemId?: string; // choice

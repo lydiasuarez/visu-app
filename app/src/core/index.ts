@@ -8,6 +8,7 @@ export {
   buildWriteQuestion,
   checkChoice,
   choiceOptionState,
+  setResultAt,
   type OptionState,
   type SessionOptions,
 } from './session';

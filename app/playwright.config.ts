@@ -6,7 +6,9 @@ import { defineConfig, devices } from '@playwright/test';
  *
  *   npm run test:e2e
  */
-const PORT = 8081;
+// Puerto propio (no el 8081 de la vista previa en vivo): las pruebas usan un
+// servidor sin recarga en caliente, que es estable, y no interfieren con ella.
+const PORT = 8082;
 
 export default defineConfig({
   testDir: './e2e',
@@ -26,7 +28,7 @@ export default defineConfig({
   webServer: {
     command: `npx expo start --web --port ${PORT}`,
     url: `http://localhost:${PORT}`,
-    reuseExistingServer: true,
+    reuseExistingServer: !process.env.CI,
     // Modo no interactivo (sin menú de teclado ni recarga en caliente).
     env: { CI: '1' },
     stdout: 'ignore',

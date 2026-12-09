@@ -11,7 +11,7 @@ interface Props {
   /** Nombre científico (se muestra en cursiva). */
   label: string;
   state: OptionState;
-  /** Si es la opción elegida (también tras comprobar). */
+  /** Si es la opción elegida (también tras corregir). */
   chosen: boolean;
   locked: boolean;
   onPress: () => void;
@@ -34,7 +34,7 @@ export function OptionButton({ letter, label, state, chosen, locked, onPress }: 
     <Pressable
       onPress={onPress}
       disabled={locked}
-      // Opción de un grupo: se elige una y luego se comprueba.
+      // Opción de un grupo de respuestas: solo una puede estar elegida.
       accessibilityRole="radio"
       accessibilityLabel={spoken ? `${label}, ${spoken}` : label}
       aria-checked={chosen}
@@ -81,7 +81,7 @@ const styles = StyleSheet.create({
 });
 
 // Elegida: fondo blanco, solo el borde y la letra en verde. El relleno de
-// color llega al comprobar.
+// color llega al corregir.
 const boxStyles = StyleSheet.create({
   idle: { borderColor: colors.border, ...solidShadow(SHADOW) },
   selected: { borderColor: colors.primaryInk, ...solidShadow(SHADOW, colors.primaryBorder) },

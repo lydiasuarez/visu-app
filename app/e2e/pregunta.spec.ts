@@ -1,85 +1,121 @@
 import { expect, test, type Page } from '@playwright/test';
 
+type Correction = 'Al momento' | 'Al final';
+
 /** Abre la primera pregunta de una sesión de 10 (tamaño por defecto) del primer bloque. */
-async function openQuestion(page: Page) {
+async function openQuestion(page: Page, correction: Correction) {
   await page.goto('/');
   await page.getByText('Andalucía', { exact: true }).click();
   await page.getByText('Estudiar', { exact: true }).click();
-  await page.getByText(/^Todo /).first().click();
+  await page
+    .getByText(/^Todo /)
+    .first()
+    .click();
+  await page.getByRole('radio', { name: new RegExp(`^${correction}`) }).click();
   await page.getByText('Empezar', { exact: true }).click();
   await expect(page.getByText('¿Qué especie es?')).toBeVisible();
 }
 
-// Igual que DOUBLE_TAP_MS en quiz.tsx: tras comprobar, "Siguiente" ignora los
-// toques durante ese tiempo. Una persona tarda más; la prueba debe esperarlo.
-const DOUBLE_TAP_MS = 400;
-
 const progress = (page: Page, n: number) =>
   page.getByRole('progressbar', { name: `Pregunta ${n} de 10` });
+const markedCorrect = (page: Page) => page.getByRole('radio', { name: /, respuesta correcta$/ });
+const markedWrong = (page: Page) =>
+  page.getByRole('radio', { name: /, tu respuesta, incorrecta$/ });
+const nextButton = (page: Page) => page.getByRole('button', { name: 'Siguiente', exact: true });
 
-test('seleccionar no corrige; "Comprobar respuesta" marca la correcta', async ({ page }) => {
-  await openQuestion(page);
-  await expect(progress(page, 1)).toHaveAttribute('aria-valuenow', '1');
-
-  const check = page.getByRole('button', { name: 'Comprobar respuesta' });
-  await expect(check).toBeDisabled();
-
-  const options = page.getByRole('radio');
-  await options.nth(0).click();
-  // Se puede cambiar de opinión antes de comprobar.
-  await options.nth(1).click();
-  await expect(options.nth(1)).toBeChecked();
-  await expect(options.nth(0)).not.toBeChecked();
-  await expect(check).toBeEnabled();
-  await expect(page.getByRole('radio', { name: /respuesta correcta/ })).toHaveCount(0);
-
-  await check.click();
-  // Siempre hay exactamente una correcta marcada, y ya no se puede cambiar la respuesta.
-  await expect(page.getByRole('radio', { name: /, respuesta correcta$/ })).toHaveCount(1);
-  for (const option of await options.all()) await expect(option).toBeDisabled();
-  await expect(check).toHaveCount(0);
-});
-
-test('un doble toque en "Comprobar respuesta" no se salta la corrección', async ({ page }) => {
-  await openQuestion(page);
-  await page.getByRole('radio').first().click();
-  await page.getByRole('button', { name: 'Comprobar respuesta' }).dblclick();
-
-  await expect(page.getByRole('radio', { name: /, respuesta correcta$/ })).toHaveCount(1);
-  await expect(progress(page, 1)).toBeVisible();
-});
-
-test('sesión completa: "Ver por qué" al fallar y la nota cuenta una respuesta por pregunta', async ({
+test('al momento: elegir corrige ya, bloquea las opciones y solo queda "Siguiente"', async ({
   page,
 }) => {
-  await openQuestion(page);
-  const wrong = page.getByRole('radio', { name: /, tu respuesta, incorrecta$/ });
+  await openQuestion(page, 'Al momento');
+  await expect(progress(page, 1)).toHaveAttribute('aria-valuenow', '1');
+  await expect(nextButton(page)).toBeDisabled();
+
+  const options = page.getByRole('radio');
+  await options.first().click();
+  await expect(markedCorrect(page)).toHaveCount(1);
+  for (const option of await options.all()) await expect(option).toBeDisabled();
+
+  await nextButton(page).click();
+  await expect(progress(page, 2)).toBeVisible();
+  await expect(markedCorrect(page)).toHaveCount(0);
+});
+
+test('al momento: sesión completa con "Ver por qué", nota exacta y "Repetir fallos"', async ({
+  page,
+}) => {
+  await openQuestion(page, 'Al momento');
   let fails = 0;
 
   for (let n = 1; n <= 10; n++) {
     await expect(progress(page, n)).toBeVisible();
-    const options = page.getByRole('radio');
-    // En la primera se cambia de opinión: solo debe contar la respuesta comprobada.
-    if (n === 1) await options.nth(1).click();
-    await options.first().click();
-    await page.getByRole('button', { name: 'Comprobar respuesta' }).click();
-    await expect(page.getByRole('radio', { name: /, respuesta correcta$/ })).toHaveCount(1);
+    await page.getByRole('radio').first().click();
+    await expect(markedCorrect(page)).toHaveCount(1);
 
-    const failed = (await wrong.count()) > 0;
     const why = page.getByRole('button', { name: 'Ver por qué' });
-    if (!failed) {
+    if ((await markedWrong(page).count()) === 0) {
       await expect(why).toHaveCount(0);
     } else if (fails++ === 0) {
-      // La primera vez que se falla, se abre la explicación.
+      // Primer fallo: la explicación compara la foto correcta con la elegida.
+      const name = async (marked: ReturnType<typeof markedCorrect>) =>
+        (await marked.getAttribute('aria-label'))!.split(',')[0];
+      const correct = await name(markedCorrect(page));
+      const chosen = await name(markedWrong(page));
       await why.click();
-      await expect(page.getByText('Respuesta correcta', { exact: true })).toBeVisible();
-      await expect(page.getByText(/^Elegiste /)).toBeVisible();
+      await expect(page.getByText('No la confundas con', { exact: true })).toBeVisible();
+      await expect(page.getByLabel(`La correcta: ${correct}`)).toBeVisible();
+      await expect(page.getByLabel(`La que elegiste: ${chosen}`)).toBeVisible();
     }
-
-    await page.waitForTimeout(DOUBLE_TAP_MS);
-    const label = n === 10 ? 'Ver resultados' : 'Siguiente pregunta';
-    await page.getByRole('button', { name: label }).click();
+    await page
+      .getByRole('button', { name: n === 10 ? 'Ver resultados' : 'Siguiente', exact: true })
+      .click();
   }
 
+  // Cada pregunta cuenta una vez: los aciertos marcados en verde = la nota.
   await expect(page.getByText(`${10 - fails}/10`, { exact: true })).toBeVisible();
+
+  // "Repetir fallos" mantiene la corrección al momento.
+  if (fails > 0) {
+    await page.getByRole('button', { name: 'Repetir fallos' }).click();
+    await page.getByRole('radio').first().click();
+    await expect(markedCorrect(page)).toHaveCount(1);
+  }
+});
+
+test('al final: no corrige, guarda la última opción elegida y la nota cuenta una por pregunta', async ({
+  page,
+}) => {
+  await openQuestion(page, 'Al final');
+  const finals: string[] = [];
+
+  for (let n = 1; n <= 10; n++) {
+    await expect(progress(page, n)).toBeVisible();
+    const options = page.getByRole('radio');
+    const last = n === 10;
+    const next = page.getByRole('button', {
+      name: last ? 'Ver resultados' : 'Siguiente',
+      exact: true,
+    });
+    await expect(next).toBeDisabled();
+
+    // Se cambia de opinión: solo debe guardarse la segunda.
+    await options.first().click();
+    await options.nth(1).click();
+    await expect(options.nth(1)).toBeChecked();
+    await expect(options.first()).not.toBeChecked();
+    finals.push((await options.nth(1).getAttribute('aria-label'))!);
+    // Nunca se revela la correcta ni el fallo.
+    await expect(markedCorrect(page)).toHaveCount(0);
+    await expect(markedWrong(page)).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Ver por qué' })).toHaveCount(0);
+
+    await next.click();
+  }
+
+  const score = page.getByText(/^\d+\/10$/);
+  await expect(score).toBeVisible();
+  const hits = Number((await score.textContent())!.split('/')[0]);
+  // Los fallos listados son respuestas elegidas en último lugar.
+  const answered = await page.getByText(/^Respondiste /).allTextContents();
+  expect(answered).toHaveLength(10 - hits);
+  for (const line of answered) expect(finals).toContain(line.replace('Respondiste ', ''));
 });

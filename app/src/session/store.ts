@@ -5,8 +5,8 @@
  */
 import { useSyncExternalStore } from 'react';
 
-import { buildChoiceQuestion, buildSession, examItems, getCatalog } from '@/core';
-import type { ChoiceQuestion, QuestionResult } from '@/core/types';
+import { buildChoiceQuestion, buildSession, examItems, getCatalog, setResultAt } from '@/core';
+import type { ChoiceQuestion, FeedbackMode, QuestionResult } from '@/core/types';
 
 export type ChoiceLevel = 1 | 2;
 
@@ -15,6 +15,7 @@ export interface StudySession {
   regionId: string;
   topicId?: string;
   level: ChoiceLevel;
+  feedback: FeedbackMode;
   questions: ChoiceQuestion[];
   results: QuestionResult[];
 }
@@ -60,6 +61,7 @@ export function startSession(params: {
   regionId: string;
   topicId?: string;
   level: ChoiceLevel;
+  feedback: FeedbackMode;
   size: number;
 }): number {
   const catalog = getCatalog();
@@ -70,6 +72,7 @@ export function startSession(params: {
       regionId: params.regionId,
       topicId: params.topicId,
       level: params.level,
+      feedback: params.feedback,
       questions,
       results: [],
     },
@@ -97,8 +100,9 @@ export function repeatMistakes(): number {
   return questions.length;
 }
 
-export function recordResult(result: QuestionResult): void {
+/** Guarda la respuesta de la pregunta `index` (una sola por pregunta). */
+export function recordResult(index: number, result: QuestionResult): void {
   const current = state.session;
   if (!current) return;
-  setState({ session: { ...current, results: [...current.results, result] } });
+  setState({ session: { ...current, results: setResultAt(current.results, index, result) } });
 }

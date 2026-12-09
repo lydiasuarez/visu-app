@@ -32,9 +32,6 @@ export default function QuizScreen() {
   return <QuizRunner key={session.id} session={session} />;
 }
 
-/** Tras comprobar, se ignora "Siguiente" durante este tiempo (doble toque). */
-const DOUBLE_TAP_MS = 400;
-
 /** Milisegundos transcurridos desde `start` (solo se llama desde eventos). */
 function msSince(start: number): number {
   return Date.now() - start;
@@ -44,10 +41,10 @@ function QuizRunner({ session }: { session: StudySession }) {
   const catalog = useMemo(() => getCatalog(), []);
   const [index, setIndex] = useState(0);
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [checked, setChecked] = useState(false);
   const [showWhy, setShowWhy] = useState(false);
   const shownAt = useRef(0);
-  const checkedAt = useRef(0);
+  // Evita navegar dos veces a resultados con un doble toque.
+  const leaving = useRef(false);
 
   // Momento en que se muestra cada pregunta (para medir el tiempo de respuesta).
   useEffect(() => {
@@ -60,35 +57,41 @@ function QuizRunner({ session }: { session: StudySession }) {
   const item = catalog.items.find((i) => i.id === question.itemId);
   const nameOf = (id: string) => catalog.items.find((i) => i.id === id)?.answer.name ?? id;
 
-  const failed = checked && selectedId !== null && !checkChoice(question, selectedId);
+  // Al momento: elegir = responder (se corrige ya y no se puede cambiar).
+  // Al final: se elige (se puede cambiar) y "Siguiente" guarda sin corregir.
+  const immediate = session.feedback === 'immediate';
+  const revealed = immediate && selectedId !== null;
+  const failed = revealed && !checkChoice(question, selectedId);
   const explanation = useMemo(
     () => (failed && selectedId ? explainMistake(catalog, question.itemId, selectedId) : undefined),
     [catalog, question, selectedId, failed],
   );
 
-  const check = () => {
-    if (!selectedId || checked) return;
-    setChecked(true);
-    checkedAt.current = Date.now();
-    recordResult({
+  const record = (answerId: string) => {
+    recordResult(index, {
       question,
-      answeredItemId: selectedId,
-      correct: checkChoice(question, selectedId),
+      answeredItemId: answerId,
+      correct: checkChoice(question, answerId),
       ms: msSince(shownAt.current),
     });
   };
 
+  const choose = (id: string) => {
+    if (revealed) return;
+    setSelectedId(id);
+    if (immediate) record(id);
+  };
+
   const next = () => {
-    // "Siguiente" aparece donde estaba "Comprobar": un doble toque rápido no
-    // debe saltarse la corrección.
-    if (msSince(checkedAt.current) < DOUBLE_TAP_MS) return;
+    if (!selectedId || leaving.current) return;
+    if (!immediate) record(selectedId);
     if (isLast) {
+      leaving.current = true;
       router.replace('/results');
       return;
     }
     setIndex(index + 1);
     setSelectedId(null);
-    setChecked(false);
     setShowWhy(false);
   };
 
@@ -105,7 +108,7 @@ function QuizRunner({ session }: { session: StudySession }) {
 
   // Sin cartel visual de resultado (basta con marcar las opciones), pero el
   // lector de pantalla sí debe enterarse.
-  const announcement = !checked
+  const announcement = !revealed
     ? ''
     : failed
       ? `Incorrecto. Era ${nameOf(question.itemId)}`
@@ -128,11 +131,11 @@ function QuizRunner({ session }: { session: StudySession }) {
         </View>
       }
       footer={
-        checked ? (
-          <Button label={isLast ? 'Ver resultados' : 'Siguiente pregunta'} onPress={next} />
-        ) : (
-          <Button label="Comprobar respuesta" onPress={check} disabled={!selectedId} />
-        )
+        <Button
+          label={isLast ? 'Ver resultados' : 'Siguiente'}
+          onPress={next}
+          disabled={!selectedId}
+        />
       }
     >
       <QuizPhoto imageId={question.imageId} regions={item ? regionNames(catalog, item) : []} />
@@ -141,25 +144,38 @@ function QuizRunner({ session }: { session: StudySession }) {
         <Text style={styles.title} accessibilityRole="header">
           ¿Qué especie es?
         </Text>
-        <Text style={styles.subtitle}>Selecciona la respuesta correcta</Text>
+        <Text style={styles.subtitle}>
+          {immediate
+            ? 'Elige una opción: se corrige al momento'
+            : 'Elige una opción. Verás los aciertos al terminar'}
+        </Text>
       </View>
-      <View style={styles.options} accessibilityRole="radiogroup" accessibilityLabel="Opciones">
+      <View
+        style={styles.options}
+        accessibilityRole="radiogroup"
+        accessibilityLabel="Opciones"
+        accessibilityHint={immediate ? 'Al elegir una opción se corrige la respuesta' : undefined}
+      >
         {question.options.map((id, i) => (
           <OptionButton
             key={id}
             letter={String.fromCharCode(65 + i)}
             label={nameOf(id)}
-            state={choiceOptionState(question, id, selectedId, checked)}
+            state={choiceOptionState(question, id, selectedId, revealed)}
             chosen={id === selectedId}
-            locked={checked}
-            onPress={() => setSelectedId(id)}
+            locked={revealed}
+            onPress={() => choose(id)}
           />
         ))}
       </View>
       {explanation &&
         item &&
         (showWhy ? (
-          <FeedbackPanel correctItem={item} explanation={explanation} />
+          <FeedbackPanel
+            correctItem={item}
+            correctImageId={question.imageId}
+            explanation={explanation}
+          />
         ) : (
           <Button label="Ver por qué" variant="text" onPress={() => setShowWhy(true)} />
         ))}

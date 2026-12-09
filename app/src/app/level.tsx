@@ -3,9 +3,10 @@ import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
+import { ChoiceCard } from '@/components/ChoiceCard';
 import { showMessage } from '@/components/dialogs';
 import { Screen } from '@/components/Screen';
-import { examItems, getCatalog } from '@/core';
+import { examItems, getCatalog, type FeedbackMode } from '@/core';
 import { startSession, useStudy, type ChoiceLevel } from '@/session/store';
 import { colors, font, fonts, radius, spacing, touchMin } from '@/theme';
 
@@ -16,6 +17,11 @@ const LEVELS: { level: 1 | 2 | 3 | 4; name: string; detail: string; enabled: boo
   { level: 4, name: 'Experto', detail: 'Escribe el nombre completo', enabled: false },
 ];
 
+const FEEDBACK: { mode: FeedbackMode; name: string; detail: string }[] = [
+  { mode: 'immediate', name: 'Al momento', detail: 'Ves si aciertas en cuanto eliges una opción' },
+  { mode: 'end', name: 'Al final', detail: 'Respondes todo y ves los aciertos al terminar' },
+];
+
 type SizeChoice = 10 | 20 | 'all';
 const SIZES: SizeChoice[] = [10, 20, 'all'];
 
@@ -24,6 +30,7 @@ export default function LevelScreen() {
   const { topicId, topicName } = useLocalSearchParams<{ topicId?: string; topicName?: string }>();
   const { regionId } = useStudy();
   const [level, setLevel] = useState<ChoiceLevel>(1);
+  const [feedback, setFeedback] = useState<FeedbackMode>('immediate');
   const [size, setSize] = useState<SizeChoice>(10);
 
   const available = useMemo(
@@ -37,7 +44,7 @@ export default function LevelScreen() {
 
   const start = () => {
     const count = size === 'all' ? available : Math.min(size, available);
-    const created = startSession({ regionId, topicId, level, size: count });
+    const created = startSession({ regionId, topicId, level, feedback, size: count });
     if (created === 0) {
       showMessage('No hay preguntas', 'Este tema todavía no tiene especies de examen.');
       return;
@@ -53,38 +60,41 @@ export default function LevelScreen() {
       onBack={close}
       footer={<Button label="Empezar" onPress={start} disabled={available === 0} />}
     >
-      <Text style={styles.section}>Nivel</Text>
-      {LEVELS.map((l) => {
-        const selected = l.enabled && l.level === level;
-        return (
-          <Pressable
+      <Text style={styles.section} accessibilityRole="header">
+        Nivel
+      </Text>
+      <View style={styles.group} accessibilityRole="radiogroup" accessibilityLabel="Nivel">
+        {LEVELS.map((l) => (
+          <ChoiceCard
             key={l.level}
-            disabled={!l.enabled}
+            title={`Nivel ${l.level} · ${l.name}`}
+            detail={l.detail}
+            selected={l.enabled && l.level === level}
+            locked={!l.enabled}
             onPress={() => setLevel(l.level as ChoiceLevel)}
-            accessibilityRole="radio"
-            accessibilityState={{ selected, disabled: !l.enabled }}
-            style={({ pressed }) => [
-              styles.card,
-              selected && styles.cardSelected,
-              !l.enabled && styles.cardLocked,
-              pressed && styles.pressed,
-            ]}
-          >
-            <View style={styles.cardText}>
-              <Text style={[styles.cardTitle, !l.enabled && styles.locked]}>
-                Nivel {l.level} · {l.name}
-              </Text>
-              <Text style={styles.cardDetail}>{l.detail}</Text>
-            </View>
-            <Text style={l.enabled ? styles.radio : styles.soon}>
-              {l.enabled ? (selected ? '●' : '○') : '🔒 próximamente'}
-            </Text>
-          </Pressable>
-        );
-      })}
+          />
+        ))}
+      </View>
 
-      <Text style={styles.section}>Preguntas</Text>
-      <View style={styles.sizes}>
+      <Text style={styles.section} accessibilityRole="header">
+        Corrección
+      </Text>
+      <View style={styles.group} accessibilityRole="radiogroup" accessibilityLabel="Corrección">
+        {FEEDBACK.map((f) => (
+          <ChoiceCard
+            key={f.mode}
+            title={f.name}
+            detail={f.detail}
+            selected={f.mode === feedback}
+            onPress={() => setFeedback(f.mode)}
+          />
+        ))}
+      </View>
+
+      <Text style={styles.section} accessibilityRole="header">
+        Preguntas
+      </Text>
+      <View style={styles.sizes} accessibilityRole="radiogroup" accessibilityLabel="Preguntas">
         {SIZES.map((s) => {
           const selected = s === size;
           const label = s === 'all' ? `Todas (${available})` : String(s);
@@ -93,7 +103,7 @@ export default function LevelScreen() {
               key={String(s)}
               onPress={() => setSize(s)}
               accessibilityRole="radio"
-              accessibilityState={{ selected }}
+              aria-checked={selected}
               style={({ pressed }) => [
                 styles.size,
                 selected && styles.sizeSelected,
@@ -113,6 +123,7 @@ export default function LevelScreen() {
 }
 
 const styles = StyleSheet.create({
+  group: { gap: spacing.md },
   section: {
     fontSize: font.small,
     fontFamily: fonts.bodyBold,
@@ -120,26 +131,7 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     marginTop: spacing.sm,
   },
-  card: {
-    minHeight: touchMin + 16,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
-    padding: spacing.lg,
-    borderRadius: radius.md,
-    borderWidth: 2,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
-  },
-  cardSelected: { borderColor: colors.primary, backgroundColor: colors.primarySoft },
-  cardLocked: { backgroundColor: colors.disabledSoft, borderColor: colors.disabledSoft },
   pressed: { opacity: 0.75 },
-  cardText: { flex: 1, gap: 2 },
-  cardTitle: { fontSize: font.large, fontFamily: fonts.bodyBold, color: colors.text },
-  cardDetail: { fontFamily: fonts.body, fontSize: font.small, color: colors.textMuted },
-  locked: { color: colors.disabled },
-  radio: { fontFamily: fonts.body, fontSize: font.title, color: colors.primary },
-  soon: { fontFamily: fonts.body, fontSize: font.small, color: colors.textMuted },
   sizes: { flexDirection: 'row', gap: spacing.sm },
   size: {
     flex: 1,
