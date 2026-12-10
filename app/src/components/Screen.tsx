@@ -21,6 +21,8 @@ interface Props {
   right?: ReactNode;
   /** Si es false, el contenido no va dentro de un ScrollView. */
   scroll?: boolean;
+  /** Dentro de las pestañas: la barra de abajo ya deja el margen inferior. */
+  inTabs?: boolean;
   /** Pie fijo (botones principales). */
   footer?: ReactNode;
   children: ReactNode;
@@ -35,6 +37,7 @@ export function Screen({
   backIcon = 'back',
   right,
   scroll = true,
+  inTabs = false,
   footer,
   children,
 }: Props) {
@@ -43,7 +46,10 @@ export function Screen({
   // propio, los lados se ajustan y el centro ocupa el resto.
   const side = center ? styles.sideFit : styles.side;
   return (
-    <SafeAreaView style={styles.safe} edges={['top', 'bottom', 'left', 'right']}>
+    <SafeAreaView
+      style={styles.safe}
+      edges={inTabs ? ['top', 'left', 'right'] : ['top', 'bottom', 'left', 'right']}
+    >
       {hasHeader && (
         <View style={styles.header}>
           <View style={side}>

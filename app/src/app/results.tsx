@@ -16,7 +16,7 @@ export default function ResultsScreen() {
   const catalog = useMemo(() => getCatalog(), []);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
-  const backToTopics = () => router.dismissTo('/topics');
+  const backToTopics = () => router.dismissTo('/practicar');
 
   if (!session) {
     return (

@@ -46,8 +46,9 @@ export default function RootLayout() {
             contentStyle: { backgroundColor: colors.background },
           }}
         >
-          <Stack.Screen name="index" />
-          <Stack.Screen name="topics" />
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="bienvenida" />
+          <Stack.Screen name="comunidades" options={{ presentation: 'modal' }} />
           <Stack.Screen name="level" options={{ presentation: 'modal' }} />
           <Stack.Screen name="quiz" options={{ gestureEnabled: false }} />
           <Stack.Screen name="results" options={{ gestureEnabled: false }} />

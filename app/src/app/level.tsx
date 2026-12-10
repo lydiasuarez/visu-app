@@ -46,7 +46,7 @@ export default function LevelScreen() {
 
   if (regionIds.length === 0) return <Redirect href="/" />;
 
-  const close = () => (router.canGoBack() ? router.back() : router.replace('/topics'));
+  const close = () => (router.canGoBack() ? router.back() : router.replace('/practicar'));
 
   const start = () => {
     const count = size === 'all' ? available : Math.min(size, available);

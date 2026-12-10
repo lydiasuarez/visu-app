@@ -101,7 +101,7 @@ function QuizRunner({ session }: { session: StudySession }) {
       'Se perderá el progreso de esta sesión.',
       'Salir',
     );
-    if (ok) router.dismissTo('/topics');
+    if (ok) router.dismissTo('/practicar');
   };
 
   const report = () => showMessage('Gracias', 'Gracias, se guardará en una próxima versión.');
