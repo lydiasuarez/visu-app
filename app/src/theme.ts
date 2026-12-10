@@ -51,6 +51,8 @@ export const colors = {
   photoBackground: '#0E1114',
   /** Velo oscuro sobre fotos para que se lea el texto blanco encima. */
   scrim: 'rgba(14, 17, 20, 0.45)',
+  /** Velo más oscuro justo detrás de texto pequeño sobre foto (AA aunque la foto sea blanca). */
+  scrimStrong: 'rgba(14, 17, 20, 0.7)',
   /** Sombra del marco de "móvil" en la web. */
   frameShadow: 'rgba(20, 32, 43, 0.18)',
   outside: '#DCE1E6', // fondo alrededor del "móvil" en la web

@@ -48,7 +48,8 @@ para Premium y avisos, sobre un fondo gris muy claro y neutro.
 | `disabled` | `#9AA39E` | Solo controles desactivados |
 | `disabledSoft` | `#EEF1EF` | Fondo de controles desactivados |
 | `photoBackground` | `#0E1114` | Fondo detrás de las fotos |
-| `scrim` | `rgba(14, 17, 20, 0.45)` | Velo oscuro sobre fotos para leer texto blanco |
+| `scrim` | `rgba(14, 17, 20, 0.45)` | Velo oscuro sobre fotos (solo para texto grande o iconos) |
+| `scrimStrong` | `rgba(14, 17, 20, 0.7)` | Velo detrás de texto pequeño sobre foto (AA aunque la foto sea blanca) |
 | `frameShadow` | `rgba(20, 32, 43, 0.18)` | Sombra del marco de "móvil" en la web |
 | `outside` | `#DCE1E6` | Fondo alrededor del "móvil" en la web |
 
@@ -58,8 +59,9 @@ para Premium y avisos, sobre un fondo gris muy claro y neutro.
   el color principal.
 - Para texto de color se usan siempre los `*Ink` (o `correct`/`wrong`): los
   colores claros (`accent`, `warm`, `*Soft`, `*Border`) son solo fondos y bordes.
-- Texto blanco sobre foto: siempre con `scrim` o un degradado hacia
-  `photoBackground` detrás, nunca directamente sobre la foto.
+- Texto blanco sobre foto: siempre con un velo detrás, nunca directamente sobre
+  la foto. Texto pequeño: `scrimStrong` (o degradado hacia `photoBackground`);
+  `scrim` solo para texto grande o iconos.
 - Los nombres científicos van en cursiva (`fonts.italic`), no en otro color.
 
 ## Paletas probadas y descartadas (no usar)

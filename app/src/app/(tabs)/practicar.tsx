@@ -32,9 +32,9 @@ export default function PracticeScreen() {
       />
 
       <Pressable
-        onPress={() => router.push('/temas')}
+        onPress={() => router.push('/level')}
         accessibilityRole="button"
-        accessibilityLabel="Práctica personalizada. Elige tema, dificultad y número de preguntas"
+        accessibilityLabel="Práctica personalizada. Todo el temario: elige dificultad y número de preguntas"
         style={({ pressed }) => [styles.featured, pressed && styles.featuredPressed]}
       >
         <View style={styles.featuredIcon}>
@@ -43,7 +43,9 @@ export default function PracticeScreen() {
         <View style={styles.featuredText}>
           <Text style={styles.featuredEyebrow}>Sesión a tu medida</Text>
           <Text style={styles.featuredTitle}>Práctica personalizada</Text>
-          <Text style={styles.featuredDetail}>Elige tema, dificultad y número de preguntas</Text>
+          <Text style={styles.featuredDetail}>
+            Todo el temario: elige dificultad y número de preguntas
+          </Text>
           <View style={styles.featuredCta}>
             <Text style={styles.featuredCtaText}>Configurar sesión</Text>
             <Icon name="arrow" size={16} color={colors.primaryInk} />

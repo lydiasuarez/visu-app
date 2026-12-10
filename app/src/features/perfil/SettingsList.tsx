@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Icon, type IconName } from '@/components/Icon';
 import { colors, font, fonts, radius, solidShadow, spacing, touchMin } from '@/theme';
+import { SoonTag } from '@/components/SoonTag';
 
 /** Tarjeta que agrupa filas de ajustes, separadas por una línea. */
 export function SettingsList({ children }: { children: ReactNode }) {
@@ -37,14 +38,7 @@ export function SettingsRow({ icon, title, detail, onPress, last = false }: RowP
         <Text style={[styles.title, soon && styles.titleSoon]}>{title}</Text>
         {!soon && detail ? <Text style={styles.detail}>{detail}</Text> : null}
       </View>
-      {soon ? (
-        <View style={styles.soon}>
-          <Icon name="lock" size={16} color={colors.textMuted} />
-          <Text style={styles.detail}>Próximamente</Text>
-        </View>
-      ) : (
-        <Icon name="arrow" size={18} color={colors.textMuted} />
-      )}
+      {soon ? <SoonTag /> : <Icon name="arrow" size={18} color={colors.textMuted} />}
     </Pressable>
   );
 }
@@ -73,5 +67,4 @@ const styles = StyleSheet.create({
   title: { fontFamily: fonts.bodyBold, fontSize: font.body, color: colors.text },
   titleSoon: { color: colors.disabled },
   detail: { fontFamily: fonts.body, fontSize: font.small, color: colors.textMuted },
-  soon: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
 });

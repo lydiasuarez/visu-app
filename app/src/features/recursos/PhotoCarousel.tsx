@@ -68,7 +68,8 @@ export function PhotoCarousel({ imageIds, name, chips = [] }: Props) {
                 <View key={id} style={[styles.dot, i === index && styles.dotOn]} />
               ))}
             </View>
-            <Text style={styles.count}>
+            {/* Ya lo dice la descripción de la foto: el lector de pantalla no lo repite. */}
+            <Text style={styles.count} aria-hidden accessibilityElementsHidden>
               Foto {index + 1} de {total}
             </Text>
           </>
@@ -125,7 +126,7 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.xs,
     borderRadius: radius.sm,
     overflow: 'hidden',
-    backgroundColor: colors.scrim,
+    backgroundColor: colors.scrimStrong,
     color: colors.primaryText,
     fontFamily: fonts.bodyBold,
     fontSize: font.small,

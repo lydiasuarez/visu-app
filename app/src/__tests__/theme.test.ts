@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { contrast } from '@/color';
+import { contrast, overlay } from '@/color';
 import { colors } from '@/theme';
 
 describe('contrast', () => {
@@ -35,5 +35,25 @@ const textPairs: [keyof typeof colors, keyof typeof colors][] = [
 describe('paleta: contraste WCAG AA (4,5:1) en textos', () => {
   it.each(textPairs)('%s sobre %s', (fg, bg) => {
     expect(contrast(colors[fg], colors[bg])).toBeGreaterThanOrEqual(4.5);
+  });
+});
+
+describe('texto blanco sobre fotos (peor caso: foto blanca)', () => {
+  const white = '#FFFFFF';
+
+  it('overlay mezcla el velo con el fondo', () => {
+    expect(overlay('rgba(0, 0, 0, 1)', white)).toBe('#000000');
+    expect(overlay('rgba(0, 0, 0, 0)', white)).toBe('#FFFFFF');
+    expect(overlay('rgba(0, 0, 0, 0.5)', white)).toBe('#808080');
+  });
+
+  it('scrimStrong deja texto pequeño legible (4,5:1)', () => {
+    expect(contrast(colors.primaryText, overlay(colors.scrimStrong, white))).toBeGreaterThanOrEqual(
+      4.5,
+    );
+  });
+
+  it('scrim solo vale para texto grande o iconos (3:1)', () => {
+    expect(contrast(colors.primaryText, overlay(colors.scrim, white))).toBeGreaterThanOrEqual(3);
   });
 });

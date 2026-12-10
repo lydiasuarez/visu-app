@@ -1,4 +1,5 @@
 import { Image } from 'expo-image';
+import { LinearGradient } from 'expo-linear-gradient';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Icon } from '@/components/Icon';
@@ -34,6 +35,12 @@ export function DailyChallengeCard({ imageId, onPress }: Props) {
           accessible={false}
         />
         <View style={styles.challengeShade} />
+        {/* Más oscuro abajo, detrás del texto pequeño: se lee aunque la foto sea clara. */}
+        <LinearGradient
+          colors={['transparent', colors.scrimStrong]}
+          style={styles.textShade}
+          pointerEvents="none"
+        />
         <View style={styles.tag}>
           <Icon name="spark" size={14} color={colors.primaryInk} />
           <Text style={styles.tagText}>Reto del día</Text>
@@ -77,6 +84,7 @@ const styles = StyleSheet.create({
     left: 0,
     backgroundColor: colors.scrim,
   },
+  textShade: { position: 'absolute', left: 0, right: 0, bottom: 0, height: '55%' },
   tag: {
     position: 'absolute',
     top: spacing.lg,

@@ -6,6 +6,7 @@ import { colors, font, fonts, radius, solidShadow, spacing } from '@/theme';
 
 import { BLOCK_ICONS } from './blocks';
 import { fichas } from '@/components/format';
+import { SoonTag } from '@/components/SoonTag';
 
 interface Props {
   block: BlockSummary;
@@ -29,14 +30,7 @@ export function BlockCard({ block, onPress }: Props) {
         <Icon name={icon} color={soon ? colors.textMuted : colors.primaryInk} />
       </View>
       <Text style={[styles.name, soon && styles.nameSoon]}>{block.name}</Text>
-      {soon ? (
-        <View style={styles.soon}>
-          <Icon name="lock" size={14} color={colors.textMuted} />
-          <Text style={styles.detail}>Próximamente</Text>
-        </View>
-      ) : (
-        <Text style={styles.detail}>{fichas(block.count)}</Text>
-      )}
+      {soon ? <SoonTag /> : <Text style={styles.detail}>{fichas(block.count)}</Text>}
     </>
   );
 
@@ -91,5 +85,4 @@ const styles = StyleSheet.create({
   name: { fontFamily: fonts.title, fontSize: font.large, color: colors.text },
   nameSoon: { color: colors.textMuted },
   detail: { fontFamily: fonts.bodyBold, fontSize: font.small, color: colors.textMuted },
-  soon: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
 });

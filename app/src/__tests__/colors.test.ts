@@ -26,7 +26,8 @@ const HAND_WRITTEN =
 describe('colores', () => {
   it('solo se escriben en theme.ts; el resto los importa de ahí', () => {
     const offenders = sourceFiles(SRC)
-      .filter((file) => relative(SRC, file) !== 'theme.ts')
+      // theme.ts define los colores; color.ts solo hace cálculos con ellos.
+      .filter((file) => !['theme.ts', 'color.ts'].includes(relative(SRC, file)))
       .flatMap((file) =>
         readFileSync(file, 'utf8')
           .split('\n')

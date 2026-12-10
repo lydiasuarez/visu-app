@@ -10,11 +10,11 @@ export async function chooseAndalucia(page: Page) {
   await expect(page.getByText(/especies? de examen/)).toBeVisible();
 }
 
-/** Desde el inicio: pestaña Practicar → Práctica personalizada → lista de temas. */
+/** Desde el inicio: pestaña Practicar → Por bloque → lista de temas. */
 export async function openTopics(page: Page) {
   await chooseAndalucia(page);
   await page.getByRole('tab', { name: 'Practicar' }).click();
-  await page.getByRole('button', { name: /^Práctica personalizada/ }).click();
+  await page.getByRole('button', { name: /^Por bloque/ }).click();
   await expect(page.getByRole('heading', { name: 'Elige qué practicar' })).toBeVisible();
 }
 

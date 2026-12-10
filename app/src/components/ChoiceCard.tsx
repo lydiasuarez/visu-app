@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { colors, font, fonts, overline, radius, spacing, touchMin } from '@/theme';
 
 import { Icon } from './Icon';
+import { SoonTag } from './SoonTag';
 
 interface Props {
   title: string;
@@ -66,10 +67,7 @@ export function ChoiceCard({
         {detail && <Text style={styles.detail}>{detail}</Text>}
       </View>
       {locked ? (
-        <View style={styles.soon}>
-          <Icon name="lock" size={16} color={colors.textMuted} />
-          <Text style={styles.soonText}>Próximamente</Text>
-        </View>
+        <SoonTag />
       ) : (
         <View
           style={[
@@ -127,8 +125,6 @@ const styles = StyleSheet.create({
   // Solo en controles desactivados (WCAG los exime del contraste mínimo).
   titleLocked: { color: colors.disabled },
   detail: { fontFamily: fonts.body, fontSize: font.small, color: colors.textMuted },
-  soon: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
-  soonText: { fontFamily: fonts.body, fontSize: font.small, color: colors.textMuted },
   // Borde sin marcar con contraste ≥ 3:1 (WCAG 1.4.11): es lo único que indica el control.
   mark: {
     width: MARK,

@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import { openTopics, wholeBlock } from './helpers';
 
 test('elegir comunidad, tema y nivel, y responder una pregunta', async ({ page }) => {
-  // Practicar → Práctica personalizada: se puede practicar un bloque entero.
+  // Practicar → Por bloque: se puede practicar un bloque entero.
   await openTopics(page);
   await wholeBlock(page).click();
 

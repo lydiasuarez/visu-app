@@ -15,11 +15,16 @@ test('"Reto rápido" empieza ya un test de 10 preguntas y al salir vuelve a Prac
   await expect(page.getByRole('heading', { name: '¿Cómo quieres practicar?' })).toBeVisible();
 });
 
-test('"Por bloque" abre la lista de temas', async ({ page }) => {
+test('"Práctica personalizada" configura todo el temario y "Cancelar" vuelve a Practicar', async ({
+  page,
+}) => {
   await chooseAndalucia(page);
   await page.getByRole('tab', { name: 'Practicar' }).click();
-  await page.getByRole('button', { name: /^Por bloque/ }).click();
-  await expect(page.getByRole('heading', { name: 'Elige qué practicar' })).toBeVisible();
+  await page.getByRole('button', { name: /^Práctica personalizada/ }).click();
+  await expect(page.getByRole('heading', { name: 'Prepara tu sesión' })).toBeVisible();
+  await expect(page.getByText(/^Todo el temario · \d+ especies$/)).toBeVisible();
+  await page.getByRole('button', { name: 'Cancelar', exact: true }).click();
+  await expect(page.getByRole('heading', { name: '¿Cómo quieres practicar?' })).toBeVisible();
 });
 
 test('"Todo" de un grupo configura la práctica de ese grupo', async ({ page }) => {
