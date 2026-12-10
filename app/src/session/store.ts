@@ -135,6 +135,25 @@ export function startSession(params: {
   return questions.length;
 }
 
+/** Reto del día: una sola pregunta (nivel fácil, corrección al momento). */
+export function startDaily(itemId: string): boolean {
+  const catalog = getCatalog();
+  const item = catalog.items.find((i) => i.id === itemId);
+  if (!item) return false;
+  const pool = examItems(catalog, { regionIds: state.regionIds });
+  setState({
+    session: {
+      id: nextSessionId++,
+      regionIds: state.regionIds,
+      level: 1,
+      feedback: 'immediate',
+      questions: [buildChoiceQuestion(catalog, item, 1, pool)],
+      results: [],
+    },
+  });
+  return true;
+}
+
 /** Nueva sesión solo con las especies falladas en la sesión actual. */
 export function repeatMistakes(): number {
   const current = state.session;

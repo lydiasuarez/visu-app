@@ -28,8 +28,8 @@ test('la bienvenida lleva a elegir comunidades con casillas y se pueden cambiar 
   await empezar.click();
 
   // En inicio, la comunidad es una etiqueta (no se pulsa) y cambiarla es un botón aparte.
-  await expect(page.getByText('Andalucía', { exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Andalucía' })).toHaveCount(0);
+  await expect(page.getByText('Andalucía', { exact: true }).first()).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Andalucía', exact: true })).toHaveCount(0);
   await page.getByRole('button', { name: 'Cambiar comunidad' }).click();
 
   // Al cambiar se va directo a elegir, con lo que ya estaba marcado.
@@ -45,7 +45,7 @@ test('cambiar comunidades se puede cancelar sin perder la selección', async ({ 
   // Aunque se desmarque todo, Cancelar vuelve al inicio con lo de antes.
   await page.getByRole('checkbox', { name: 'Andalucía', exact: true }).click();
   await page.getByRole('button', { name: 'Cancelar' }).click();
-  await expect(page.getByText('Andalucía', { exact: true })).toBeVisible();
+  await expect(page.getByText('Andalucía', { exact: true }).first()).toBeVisible();
   await expect(page.getByText(/especies? de examen/)).toBeVisible();
 });
 
