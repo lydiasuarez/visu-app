@@ -8,7 +8,7 @@ import { NoSession } from '@/components/NoSession';
 import { PhotoCover } from '@/components/PhotoCover';
 import { Screen } from '@/components/Screen';
 import { SectionHead } from '@/components/SectionHead';
-import { getCatalog, getItem, sessionExit, sessionScore } from '@/core';
+import { findItem, getCatalog, sessionExit, sessionScore, topicLabel } from '@/core';
 import { openSheet } from '@/features/recursos/navigation';
 import { MistakeRow } from '@/features/resultados/MistakeRow';
 import { ResultHero } from '@/features/resultados/ResultHero';
@@ -21,7 +21,10 @@ export default function ResultsScreen() {
   const { session } = useStudy();
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
-  if (!session) return <NoSession title="Resultados" message="No hay resultados todavía." />;
+  // Sin respuestas (p. ej. tras salir del reto) no hay nada que resumir ni que revelar.
+  if (!session || session.results.length === 0) {
+    return <NoSession title="Resultados" message="No hay resultados todavía." />;
+  }
 
   const catalog = getCatalog();
   const exit = sessionExit(session.origin, session.topicId);
@@ -40,14 +43,15 @@ export default function ResultsScreen() {
       ) : (
         mistakes.length > 0 && <Button label="Repetir fallos" onPress={repeat} />
       )}
-      <Button label={exit.label} variant="secondary" onPress={() => router.dismissTo(exit.route)} />
+      <Button label={exit.label} variant="text" onPress={() => router.dismissTo(exit.route)} />
     </>
   );
 
   return (
+    // Sin "Atrás": volvería al test ya terminado; se sale con los botones de abajo.
     <Screen title={daily ? 'Reto del día' : 'Resumen de práctica'} footer={footer}>
       {daily ? (
-        <DailyReveal hit={score.hits === 1} itemId={session.questions[0].itemId} />
+        <DailyReveal hit={session.results[0].correct} itemId={session.questions[0].itemId} />
       ) : (
         <>
           <ResultHero
@@ -55,7 +59,7 @@ export default function ResultsScreen() {
             tone="accent"
             eyebrow="Práctica completada"
             title="Este ha sido tu resultado"
-            text={`${topicName(session.topicId)} · ${countOf(score.total, 'pregunta', 'preguntas')}`}
+            text={`${topicLabel(catalog, session.topicId)} · ${countOf(score.total, 'pregunta', 'preguntas')}`}
           />
           <ScoreCard score={score} />
         </>
@@ -83,15 +87,11 @@ export default function ResultsScreen() {
       )}
     </Screen>
   );
-
-  function topicName(topicId?: string): string {
-    return catalog.topics.find((t) => t.id === topicId)?.name ?? 'Todo el temario';
-  }
 }
 
 /** Reto del día: si se acertó y la especie revelada. */
 function DailyReveal({ hit, itemId }: { hit: boolean; itemId: string }) {
-  const item = getItem(getCatalog(), itemId);
+  const item = findItem(getCatalog(), itemId);
   return (
     <>
       <ResultHero
@@ -105,14 +105,16 @@ function DailyReveal({ hit, itemId }: { hit: boolean; itemId: string }) {
             : 'No pasa nada: ahora ya tienes una pista más para recordarla.'
         }
       />
-      <PhotoCover
-        imageId={item.image_ids[0]}
-        eyebrow="La especie de hoy"
-        title={item.answer.name}
-        italicTitle
-        detail={commonNames(item)}
-        height={240}
-      />
+      {item && (
+        <PhotoCover
+          imageId={item.image_ids[0]}
+          eyebrow="La especie de hoy"
+          title={item.answer.name}
+          italicTitle
+          detail={commonNames(item)}
+          height={240}
+        />
+      )}
     </>
   );
 }

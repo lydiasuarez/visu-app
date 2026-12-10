@@ -33,7 +33,12 @@ function candidates(item: Item, pool: Item[]): Item[] {
  * máxima con los distractores ya elegidos (diversidad entre ellos).
  * Los empates restantes se resuelven al azar (se baraja antes; orden estable).
  */
-export function easyDistractors(item: Item, pool: Item[], rng: Rng = defaultRng, count = DISTRACTOR_COUNT): Item[] {
+export function easyDistractors(
+  item: Item,
+  pool: Item[],
+  rng: Rng = defaultRng,
+  count = DISTRACTOR_COUNT,
+): Item[] {
   let remaining = shuffle(candidates(item, pool), rng);
   const chosen: Item[] = [];
   while (chosen.length < count && remaining.length > 0) {

@@ -3,11 +3,13 @@ export * from './types';
 export { getCatalog, getImageSource } from './bundled';
 export {
   examItems,
+  findItem,
   getItem,
   parseSavedRegions,
   toggleRegion,
   topicTree,
   topicDescendants,
+  topicLabel,
   withSpecies,
   type ExamFilter,
   type TopicNode,

@@ -71,6 +71,16 @@ export function parseSavedRegions(catalog: Catalog, raw: string | null): string[
   return catalog.regions.map((r) => r.id).filter((id) => saved.includes(id));
 }
 
+/** Busca un item por id; undefined si no existe (para pantallas que no deben romperse). */
+export function findItem(catalog: Catalog, itemId: string): Item | undefined {
+  return catalog.items.find((i) => i.id === itemId);
+}
+
+/** Nombre de un tema, o "Todo el temario" si no se eligió ninguno (o no existe). */
+export function topicLabel(catalog: Catalog, topicId?: string): string {
+  return catalog.topics.find((t) => t.id === topicId)?.name ?? 'Todo el temario';
+}
+
 /** Busca un item por id (lanza error si no existe). */
 export function getItem(catalog: Catalog, itemId: string): Item {
   const item = catalog.items.find((i) => i.id === itemId);

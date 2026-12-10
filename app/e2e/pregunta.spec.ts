@@ -98,6 +98,11 @@ test('al momento: sesión completa con "Ver por qué", nota exacta y "Repetir fa
 
   // Cada pregunta cuenta una vez: los aciertos marcados en verde = la nota.
   await expect(page.getByLabel(new RegExp(`^${10 - fails} de 10 aciertos`))).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Este ha sido tu resultado' })).toBeVisible();
+  await expect(page.getByText('Animales · 10 preguntas', { exact: true })).toBeVisible();
+  await expect(
+    page.getByText(fails === 1 ? '1 fallo' : `${fails} fallos`, { exact: true }),
+  ).toBeVisible();
 
   // Eligiendo siempre la primera, acertar las 10 es casi imposible ((1/4)^10): habrá fallos.
   expect(fails).toBeGreaterThan(0);

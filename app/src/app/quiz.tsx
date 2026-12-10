@@ -33,6 +33,9 @@ function msSince(start: number): number {
   return Date.now() - start;
 }
 
+/** Tiempo que se ve la corrección del reto del día antes de ir al resultado. */
+const DAILY_REVEAL_MS = 900;
+
 function QuizRunner({ session }: { session: StudySession }) {
   const catalog = getCatalog();
   const [index, setIndex] = useState(0);
@@ -41,6 +44,10 @@ function QuizRunner({ session }: { session: StudySession }) {
   const shownAt = useRef(0);
   // Evita navegar dos veces a resultados con un doble toque.
   const leaving = useRef(false);
+  // Reto del día: al responder se va solo al resultado (sin "Ver resultados").
+  const daily = session.origin === 'daily';
+  const autoLeave = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => clearTimeout(autoLeave.current ?? undefined), []);
 
   // Momento en que se muestra cada pregunta (para medir el tiempo de respuesta).
   useEffect(() => {
@@ -74,6 +81,11 @@ function QuizRunner({ session }: { session: StudySession }) {
     if (revealed) return;
     setSelectedId(id);
     if (immediate) record(id);
+    if (daily && !leaving.current) {
+      leaving.current = true;
+      // Una pausa breve para ver qué opción era la buena antes de saltar.
+      autoLeave.current = setTimeout(() => router.replace('/results'), DAILY_REVEAL_MS);
+    }
   };
 
   const next = () => {
@@ -125,11 +137,13 @@ function QuizRunner({ session }: { session: StudySession }) {
         </View>
       }
       footer={
-        <Button
-          label={isLast ? 'Ver resultados' : 'Siguiente'}
-          onPress={next}
-          disabled={!selectedId}
-        />
+        daily ? undefined : (
+          <Button
+            label={isLast ? 'Ver resultados' : 'Siguiente'}
+            onPress={next}
+            disabled={!selectedId}
+          />
+        )
       }
     >
       <QuizPhoto
@@ -165,7 +179,9 @@ function QuizRunner({ session }: { session: StudySession }) {
           />
         ))}
       </View>
-      {explanation &&
+      {/* En el reto del día la explicación sale en el resultado. */}
+      {!daily &&
+        explanation &&
         item &&
         (showWhy ? (
           <FeedbackPanel

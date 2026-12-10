@@ -1,5 +1,12 @@
 import { getItem } from './catalog';
-import { RANK_LABELS_ES, RANKS, deepestSharedRank, displayRank, sameAtRank, type Rank } from './taxonomy';
+import {
+  RANK_LABELS_ES,
+  RANKS,
+  deepestSharedRank,
+  displayRank,
+  sameAtRank,
+  type Rank,
+} from './taxonomy';
 import type { Catalog, Confusion, Item } from './types';
 
 export interface Explanation {
@@ -32,12 +39,16 @@ export function explainMistake(catalog: Catalog, correctId: string, chosenId: st
       differences.push(`${RANK_LABELS_ES[rank]}: ${a} (correcta) vs ${b} (elegida)`);
     }
     if (correct.common_names_es.length > 0 || chosen.common_names_es.length > 0) {
-      differences.push(`Nombre común: ${commonNames(correct)} (correcta) vs ${commonNames(chosen)} (elegida)`);
+      differences.push(
+        `Nombre común: ${commonNames(correct)} (correcta) vs ${commonNames(chosen)} (elegida)`,
+      );
     }
   }
 
   const confusion = catalog.confusions.find(
     (c) => c.items.includes(correct.id) && c.items.includes(chosen.id) && correct.id !== chosen.id,
   );
-  return confusion ? { correct, chosen, sharedRank, differences, confusion } : { correct, chosen, sharedRank, differences };
+  return confusion
+    ? { correct, chosen, sharedRank, differences, confusion }
+    : { correct, chosen, sharedRank, differences };
 }

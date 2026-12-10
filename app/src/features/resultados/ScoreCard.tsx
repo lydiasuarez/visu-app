@@ -11,6 +11,8 @@ export function ScoreCard({ score }: { score: SessionScore }) {
     <View
       style={styles.card}
       accessible
+      // Con rol, el lector de pantalla lee el resumen (un div con solo aria-label se ignora).
+      role="img"
       accessibilityLabel={`${hits} de ${total} aciertos, ${pct} %. ${misses} ${misses === 1 ? 'fallo' : 'fallos'}.`}
     >
       <ScoreRing pct={pct} label="Precisión" />

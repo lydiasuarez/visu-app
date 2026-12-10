@@ -2,9 +2,11 @@ import { describe, expect, it } from 'vitest';
 
 import {
   examItems,
+  findItem,
   parseSavedRegions,
   toggleRegion,
   topicDescendants,
+  topicLabel,
   topicTree,
   withSpecies,
 } from '../catalog';
@@ -152,5 +154,15 @@ describe('withSpecies', () => {
   it('sin comunidades no cuenta nada; sin indicarlas, cuenta todas', () => {
     expect(topicTree(catalog, [])[0].examCount).toBe(0);
     expect(topicTree(catalog)[0].examCount).toBe(topicTree(catalog, [REGION])[0].examCount);
+  });
+});
+
+describe('findItem y topicLabel', () => {
+  it('no rompen con ids que no existen', () => {
+    expect(findItem(catalog, 'no-existe')).toBeUndefined();
+    expect(findItem(catalog, catalog.items[0].id)).toBe(catalog.items[0]);
+    expect(topicLabel(catalog, 'animales')).toBe('Animales');
+    expect(topicLabel(catalog)).toBe('Todo el temario');
+    expect(topicLabel(catalog, 'no-existe')).toBe('Todo el temario');
   });
 });
