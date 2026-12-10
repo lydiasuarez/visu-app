@@ -42,6 +42,13 @@ create temp table v1 as select $json${
   ]
 }$json$::jsonb as catalog;
 grant select on v1 to authenticated;
+-- Los números de versión no vuelven atrás con rollback (en el proyecto real
+-- cada pasada de la prueba gasta dos): se guarda lo que devuelve cada
+-- publicación y se compara con eso, no con números fijos.
+create temp table base as select coalesce(max(version), 0) as v from public.catalog_releases;
+create temp table published (n int primary key, v int not null);
+grant select on base, published to authenticated, anon;
+grant insert on published to authenticated;
 
 -- ------------------------------------------------------------ usuario normal
 select set_config('request.jwt.claims', '{"sub":"aaaaaaaa-0000-4000-8000-000000000001"}', true);
@@ -54,7 +61,8 @@ reset role;
 select set_config('request.jwt.claims', '{"sub":"aaaaaaaa-0000-4000-8000-000000000003"}', true);
 set local role authenticated;
 
-select is(public.publish_catalog((select catalog from v1)), 2, 'publicar crea la versión 2');
+insert into published select 1, public.publish_catalog((select catalog from v1));
+select ok((select v from published where n = 1) > (select v from base), 'publicar crea una versión nueva');
 select is((select array_agg(id order by id) from public.items where published),
   array['aa', 'cc'], 'solo quedan publicadas las especies del catálogo nuevo');
 select is((select answer_name || '|' || answer_genus || '|' || common_names_es[1] from public.items where id = 'aa'),
@@ -68,12 +76,14 @@ select is((select array_agg(item_id order by position) from public.confusion_ite
   array['aa', 'cc'], 'las confusiones se guardan con sus especies');
 
 -- Segunda publicación: desaparece "cc" y la confusión.
-select is(public.publish_catalog(
+insert into published select 2, public.publish_catalog(
   jsonb_set(jsonb_set(jsonb_set((select catalog from v1),
     '{items}', jsonb_build_array((select catalog -> 'items' -> 0 from v1))),
     '{images}', (select jsonb_path_query_array(catalog -> 'images', '$[*] ? (@.item_id == "aa")') from v1)),
     '{confusions}', '[]')
-), 3, 'volver a publicar crea la versión 3');
+);
+select ok((select v from published where n = 2) > (select v from published where n = 1),
+  'volver a publicar crea otra versión más');
 select is((select published from public.items where id = 'cc'), false, 'la especie que ya no viene se retira');
 select is((select published from public.images where id = 'img-c1'), false, 'su foto también se retira');
 select is_empty('select id from public.confusions', 'la confusión que ya no viene se borra');
@@ -86,12 +96,13 @@ select throws_ok($$ select public.publish_catalog('{"schema_version": 1, "items"
 -- get_catalog: sin cuenta, una sola respuesta con lo publicado.
 reset role;
 select set_config('request.jwt.claims', '', true);
-select is((select published_by from public.catalog_releases where version = 2),
+select is((select published_by from public.catalog_releases where version = (select v from published where n = 1)),
   'aaaaaaaa-0000-4000-8000-000000000003'::uuid, 'queda quién publicó (solo lo ve el administrador)');
 set local role anon;
 select is((select jsonb_path_query_array(public.get_catalog() -> 'items', '$[*].id')),
   '["aa"]'::jsonb, 'get_catalog sin cuenta: solo especies publicadas');
-select is((select (public.get_catalog() ->> 'version')::int), 3, 'get_catalog trae la versión');
+select is((select (public.get_catalog() ->> 'version')::int), (select v from published where n = 2),
+  'get_catalog trae la última versión');
 
 select * from finish();
 rollback;

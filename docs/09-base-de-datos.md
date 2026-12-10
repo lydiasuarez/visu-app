@@ -200,10 +200,22 @@ proyecto se **pausa tras una semana sin uso**: se reactiva desde el panel.
 
 `tools/db/supabase-shim.sql` imita lo mínimo de Supabase (roles, permisos por
 defecto, `auth.users`, `auth.uid()`, `storage`) para que las mismas pruebas
-funcionen en PGlite. No es Supabase de verdad: **antes del primer despliegue
-hay que pasar `supabase test db` una vez con Docker**. Así se comprueba lo que
-PGlite no imita, como las cascadas reales de `auth` o los permisos del rol
-`postgres`.
+funcionen en PGlite. No es Supabase de verdad, así que también se pasan contra
+el proyecto real, sin Docker:
+
+```bash
+cd tools/db && SUPABASE_ACCESS_TOKEN=… npm run test:remote
+```
+
+Cada prueba termina con un error a propósito que trae el recuento, y ese error
+deshace todo: no queda nada guardado. Solo hay un efecto: cada pasada gasta dos
+números de versión del catálogo (las secuencias no vuelven atrás), así que la
+próxima publicación real puede saltar de la 1 a, por ejemplo, la 9. Para la app
+no importa: solo mira si la versión es mayor que la suya. Es el proyecto de
+producción, así que se pasan solo con permiso.
+
+**10/12/2026:** las 89 comprobaciones pasan en el proyecto real (Irlanda). Después
+se comprobó que no quedaba nada: 0 usuarios, sesiones, incidencias y revisores.
 
 ## Integración en la app (hecha por dentro; faltan las pantallas)
 
