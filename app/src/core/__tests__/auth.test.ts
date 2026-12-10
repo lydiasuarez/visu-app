@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
 
-import { authErrorMessage, cleanCode, isCompleteCode, isValidEmail, signOutWarning } from '../auth';
+import {
+  authErrorMessage,
+  cleanCode,
+  isCompleteCode,
+  isValidEmail,
+  resendLabel,
+  retryAfterSeconds,
+  signOutWarning,
+} from '../auth';
 
 describe('isValidEmail', () => {
   it('acepta emails normales, también con espacios alrededor', () => {
@@ -73,5 +81,37 @@ describe('signOutWarning', () => {
     );
     expect(signOutWarning(3)).toMatch(/se perderán\.$/);
     expect(signOutWarning(3)).toMatch(/^Tienes 3 sesiones sin guardar/);
+  });
+});
+
+describe('esperar para pedir otro código (un código por minuto y email)', () => {
+  const tooSoon = {
+    code: 'over_email_send_rate_limit',
+    message: 'For security purposes, you can only request this after 42 seconds.',
+  };
+  it('saca los segundos del mensaje de Supabase', () => {
+    expect(retryAfterSeconds(tooSoon)).toBe(42);
+    expect(retryAfterSeconds({ message: 'Email rate limit exceeded' })).toBeNull();
+  });
+  it('dice cuánto esperar y que el último código sigue valiendo, no «varios códigos»', () => {
+    const msg = authErrorMessage(tooSoon);
+    expect(msg).toBe(
+      'Espera 42 segundos para pedir otro código. El último que te llegó sigue sirviendo.',
+    );
+    expect(authErrorMessage({ message: 'you can only request this after 1 second' })).toMatch(
+      /^Espera 1 segundo para/,
+    );
+  });
+  it('el límite de todo el proyecto mantiene su texto', () => {
+    expect(
+      authErrorMessage({
+        code: 'over_email_send_rate_limit',
+        message: 'Email rate limit exceeded',
+      }),
+    ).toMatch(/varios códigos/);
+  });
+  it('el botón de reenviar cuenta atrás', () => {
+    expect(resendLabel(42)).toBe('Reenviar el código en 42 s');
+    expect(resendLabel(0)).toBe('Reenviar el código');
   });
 });

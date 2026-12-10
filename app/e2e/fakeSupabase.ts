@@ -10,6 +10,8 @@ export interface FakeOptions {
   code?: string;
   /** Sin conexión al borrar la cuenta. */
   deleteFails?: boolean;
+  /** Pedir código responde «espera N segundos» (ya se pidió hace poco). */
+  otpWaitSeconds?: number;
   /** Sin conexión al subir sesiones (quedan pendientes en el móvil). */
   uploadFails?: boolean;
 }
@@ -25,6 +27,7 @@ export async function fakeSupabase(page: Page, options: FakeOptions = {}) {
     code = '123456',
     deleteFails = false,
     uploadFails = false,
+    otpWaitSeconds,
   } = options;
   const calls: { method: string; path: string; body: unknown }[] = [];
   const user = {
@@ -51,7 +54,14 @@ export async function fakeSupabase(page: Page, options: FakeOptions = {}) {
     const body = request.postDataJSON?.() ?? null;
     calls.push({ method: request.method(), path, body });
 
-    if (path === '/auth/v1/otp') return json(route, 200, {});
+    if (path === '/auth/v1/otp') {
+      if (otpWaitSeconds === undefined) return json(route, 200, {});
+      return json(route, 429, {
+        code: 429,
+        error_code: 'over_email_send_rate_limit',
+        msg: `For security purposes, you can only request this after ${otpWaitSeconds} seconds.`,
+      });
+    }
     if (path === '/auth/v1/verify') {
       if ((body as { token?: string })?.token !== code) {
         return json(route, 403, {

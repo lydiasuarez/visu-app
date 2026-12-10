@@ -16,8 +16,8 @@ async function signIn(page: Page, options: FakeOptions = {}) {
   await page.getByLabel('Tu email').fill('  Ana@Correo.es ');
   await page.getByRole('button', { name: 'Enviarme un código' }).click();
   await expect(title(page, 'Escribe el código')).toBeVisible();
+  // Al completar las 6 cifras entra solo (también si el móvil rellena el código).
   await page.getByLabel('Código de 6 cifras').fill('123 456');
-  await page.getByRole('button', { name: 'Entrar', exact: true }).click();
   return fake;
 }
 
@@ -61,14 +61,11 @@ test('cuenta nueva: errores en español, código por email y después la bienven
   await page.getByRole('button', { name: 'Entrar', exact: true }).click();
   await expect(page.getByRole('alert')).toHaveText('Escribe las 6 cifras del código.');
   await page.getByLabel('Código de 6 cifras').fill('999999');
-  await page.getByRole('button', { name: 'Entrar', exact: true }).click();
   await expect(page.getByRole('alert')).toHaveText(/no es correcto o ha caducado/);
   await expect(page.getByText(/Token has expired/)).toHaveCount(0);
 
-  // Pegar el código con espacios también vale; la cuenta nueva no tiene comunidades.
+  // Pegar el código con espacios también vale y entra solo; la cuenta nueva no tiene comunidades.
   await page.getByLabel('Código de 6 cifras').fill('123 456');
-  await expect(page.getByLabel('Código de 6 cifras')).toHaveValue('123456');
-  await page.getByRole('button', { name: 'Entrar', exact: true }).click();
   await expect(title(page, 'Domina el visu, especie a especie')).toBeVisible();
 
   await page.getByRole('button', { name: 'Continuar' }).click();
@@ -82,16 +79,48 @@ test('cuenta nueva: errores en español, código por email y después la bienven
     .toEqual({ region_ids: ['andalucia'] });
 });
 
-test('"Usar otro email" vuelve al primer paso con el email escrito', async ({ page }) => {
-  await fakeSupabase(page);
+test('reenviar el código: cuenta atrás de un minuto y "Usar otro email" conserva el email', async ({
+  page,
+}) => {
+  await page.clock.install();
+  const fake = await fakeSupabase(page);
   await page.goto('/');
   await page.getByLabel('Tu email').fill('ana@correo.es');
   await page.getByRole('button', { name: 'Enviarme un código' }).click();
-  await page.getByRole('button', { name: 'Reenviar el código' }).click();
-  await expect(page.getByText('Te hemos enviado un código nuevo.')).toBeVisible();
+
+  // Supabase solo deja pedir un código por minuto: hasta entonces, el botón cuenta atrás.
+  const resend = page.getByRole('button', { name: /^Reenviar el código/ });
+  await expect(resend).toHaveText('Reenviar el código en 60 s');
+  await expect(resend).toBeDisabled();
+  await page.clock.runFor(20_000);
+  await expect(resend).toHaveText('Reenviar el código en 40 s');
+  await page.clock.runFor(41_000);
+  await expect(resend).toHaveText('Reenviar el código');
+  await resend.click();
+  await expect(page.getByText(/código nuevo\. Los anteriores ya no sirven/)).toBeVisible();
+  expect(fake.calls.filter((c) => c.path === '/auth/v1/otp')).toHaveLength(2);
+
   await page.getByRole('button', { name: 'Usar otro email' }).click();
   await expect(title(page, 'Entra en VISU')).toBeVisible();
   await expect(page.getByLabel('Tu email')).toHaveValue('ana@correo.es');
+});
+
+test('si Supabase pide esperar, dice cuántos segundos y que el último código sirve', async ({
+  page,
+}) => {
+  await page.clock.install();
+  await fakeSupabase(page, { otpWaitSeconds: 37 });
+  await page.goto('/');
+  await page.getByLabel('Tu email').fill('ana@correo.es');
+  await page.getByRole('button', { name: 'Enviarme un código' }).click();
+  await expect(page.getByRole('alert')).toHaveText(
+    'Espera 37 segundos para pedir otro código. El último que te llegó sigue sirviendo.',
+  );
+  // Ya tiene un código: puede escribirlo, y el botón espera esos segundos.
+  await expect(title(page, 'Escribe el código')).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Reenviar el código/ })).toHaveText(
+    'Reenviar el código en 37 s',
+  );
 });
 
 test('una cuenta con comunidades entra directa al inicio, sin pasar por la bienvenida', async ({

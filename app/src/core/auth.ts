@@ -19,6 +19,23 @@ export function cleanCode(text: string): string {
 
 export const isCompleteCode = (code: string) => cleanCode(code).length === CODE_LENGTH;
 
+/** Supabase deja pedir un código por minuto para el mismo email. */
+export const RESEND_SECONDS = 60;
+
+/**
+ * Segundos que hay que esperar para pedir otro código, si el error es ese
+ * («For security purposes, you can only request this after 42 seconds»).
+ */
+export function retryAfterSeconds(error: { message: string }): number | null {
+  const match = /only request this after (\d+) seconds?/i.exec(error.message);
+  return match ? Number(match[1]) : null;
+}
+
+/** Texto del botón de reenviar: con cuenta atrás mientras no se puede. */
+export function resendLabel(secondsLeft: number): string {
+  return secondsLeft > 0 ? `Reenviar el código en ${secondsLeft} s` : 'Reenviar el código';
+}
+
 /** Error del acceso: el código de Supabase (o 'offline') y su texto original. */
 export interface AuthError {
   code?: string;
@@ -42,10 +59,15 @@ const GENERIC = 'No se ha podido completar. Inténtalo de nuevo en un momento.';
 
 /** Mensaje en español para un error del acceso (nunca el texto técnico en inglés). */
 export function authErrorMessage(error: AuthError): string {
+  // Antes que el código: Supabase manda este caso también como límite de envíos.
+  const wait = retryAfterSeconds(error);
+  if (wait !== null) {
+    return `Espera ${wait} ${wait === 1 ? 'segundo' : 'segundos'} para pedir otro código. El último que te llegó sigue sirviendo.`;
+  }
   if (error.code && MESSAGES[error.code]) return MESSAGES[error.code];
   // Algunas versiones de Supabase no mandan código: se reconoce por el texto.
   if (/expired|invalid.*token|token.*invalid/i.test(error.message)) return MESSAGES.otp_expired;
-  if (/rate limit|only request this after/i.test(error.message)) {
+  if (/rate limit/i.test(error.message)) {
     return MESSAGES.over_email_send_rate_limit;
   }
   if (/failed to fetch|network/i.test(error.message)) return MESSAGES.offline;

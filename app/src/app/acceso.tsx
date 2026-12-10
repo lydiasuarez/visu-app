@@ -1,16 +1,20 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { BackHandler, StyleSheet, Text, View } from 'react-native';
 
 import { Announcer } from '@/components/Announcer';
 import { Button } from '@/components/Button';
+import { CodeInput } from '@/components/CodeInput';
 import { IconArt, IntroLayout, IntroText } from '@/components/IntroLayout';
 import { TextField } from '@/components/TextField';
 import {
   CODE_LENGTH,
+  RESEND_SECONDS,
   authErrorMessage,
   cleanCode,
   isCompleteCode,
   isValidEmail,
+  resendLabel,
+  retryAfterSeconds,
   type AuthError,
 } from '@/core';
 import { confirmEmailCode, requestEmailCode, type AuthResult } from '@/session/account';
@@ -21,13 +25,31 @@ type Step = 'email' | 'code';
 /** Sin red, Supabase puede lanzar en vez de devolver un error. */
 const OFFLINE: AuthError = { code: 'offline', message: '' };
 
-async function attempt(run: () => Promise<AuthResult>): Promise<string | null> {
+async function attempt(run: () => Promise<AuthResult>): Promise<AuthError | null> {
   try {
     const result = await run();
-    return result.ok ? null : authErrorMessage(result);
+    return result.ok ? null : result;
   } catch {
-    return authErrorMessage(OFFLINE);
+    return OFFLINE;
   }
+}
+
+/** Cuenta atrás en segundos (para «Reenviar el código en N s»). */
+function useCountdown() {
+  const [left, setLeft] = useState(0);
+  const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+  useEffect(() => () => clearInterval(timer.current ?? undefined), []);
+  const start = (seconds: number) => {
+    clearInterval(timer.current ?? undefined);
+    setLeft(seconds);
+    timer.current = setInterval(() => {
+      setLeft((s) => {
+        if (s <= 1) clearInterval(timer.current ?? undefined);
+        return Math.max(0, s - 1);
+      });
+    }, 1000);
+  };
+  return [left, start] as const;
 }
 
 /**
@@ -41,6 +63,7 @@ export default function AccessScreen() {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
+  const [wait, startWait] = useCountdown();
   const onCode = step === 'code';
 
   const changeEmail = () => {
@@ -69,24 +92,39 @@ export default function AccessScreen() {
     setError(null);
     const failure = await attempt(() => requestEmailCode(email));
     setBusy(false);
-    if (failure) return setError(failure);
+    if (failure) {
+      // Demasiado pronto: el botón cuenta los segundos que faltan.
+      const seconds = retryAfterSeconds(failure);
+      if (seconds !== null) startWait(seconds);
+      if (seconds !== null && !onCode) setStep('code');
+      setNotice('');
+      return setError(authErrorMessage(failure));
+    }
+    startWait(RESEND_SECONDS);
     setStep('code');
-    setNotice(again ? 'Te hemos enviado un código nuevo.' : '');
+    setNotice(again ? 'Te hemos enviado un código nuevo. Los anteriores ya no sirven.' : '');
   };
 
-  const enter = async () => {
-    if (!isCompleteCode(code)) {
+  const enter = async (value = code) => {
+    if (!isCompleteCode(value)) {
       setError(`Escribe las ${CODE_LENGTH} cifras del código.`);
       return;
     }
     setBusy(true);
     setError(null);
-    const failure = await attempt(() => confirmEmailCode(email, code));
+    const failure = await attempt(() => confirmEmailCode(email, value));
     // Si ha ido bien, se queda en «Entrando…» hasta que la raíz cambie de pantalla.
     if (failure) {
       setBusy(false);
-      setError(failure);
+      setError(authErrorMessage(failure));
     }
+  };
+
+  // Al completar las cifras (escritas, pegadas o rellenadas por el móvil), entra solo.
+  const typeCode = (text: string) => {
+    const clean = cleanCode(text);
+    setCode(clean);
+    if (clean.length === CODE_LENGTH && clean !== code && !busy) void enter(clean);
   };
 
   return (
@@ -95,7 +133,7 @@ export default function AccessScreen() {
       art={<IconArt icon="mail" small="Sin contraseñas" title="Entra con tu email" />}
       footer={
         onCode ? (
-          <Button label={busy ? 'Entrando…' : 'Entrar'} onPress={enter} disabled={busy} />
+          <Button label={busy ? 'Entrando…' : 'Entrar'} onPress={() => enter()} disabled={busy} />
         ) : (
           <Button
             label={busy ? 'Enviando…' : 'Enviarme un código'}
@@ -109,7 +147,7 @@ export default function AccessScreen() {
         <IntroText
           eyebrow="Revisa tu email"
           title={['Escribe el ', 'código', '']}
-          lead={`Te lo hemos enviado a ${email.trim()}. Puede tardar un minuto: mira también en el correo no deseado.`}
+          lead={`Te lo hemos enviado a ${email.trim()}. Puede tardar un minuto: mira también en el correo no deseado. Sirve durante una hora.`}
         />
       ) : (
         <IntroText
@@ -121,22 +159,14 @@ export default function AccessScreen() {
 
       <View style={styles.form}>
         {onCode ? (
-          <TextField
-            key="code"
+          <CodeInput
             label={`Código de ${CODE_LENGTH} cifras`}
+            length={CODE_LENGTH}
             value={code}
-            onChange={(text) => setCode(cleanCode(text))}
-            placeholder="123456"
-            inputMode="numeric"
-            keyboardType="number-pad"
-            autoComplete="one-time-code"
-            textContentType="oneTimeCode"
-            returnKeyType="go"
-            onSubmitEditing={enter}
+            onChange={typeCode}
+            onSubmit={() => enter()}
             editable={!busy}
             error={error}
-            large
-            autoFocus
           />
         ) : (
           <TextField
@@ -162,9 +192,9 @@ export default function AccessScreen() {
         <View style={styles.links}>
           <Button
             variant="link"
-            label="Reenviar el código"
+            label={resendLabel(wait)}
             onPress={() => send(true)}
-            disabled={busy}
+            disabled={busy || wait > 0}
           />
           <Button variant="link" label="Usar otro email" onPress={changeEmail} disabled={busy} />
         </View>

@@ -33,10 +33,13 @@ export { mulberry32, shuffle } from './rng';
 export {
   CODE_LENGTH,
   DELETE_ACCOUNT_WARNING,
+  RESEND_SECONDS,
   authErrorMessage,
   cleanCode,
   isCompleteCode,
   isValidEmail,
+  resendLabel,
+  retryAfterSeconds,
   signOutWarning,
   type AuthError,
 } from './auth';
