@@ -12,7 +12,11 @@ async function openQuestion(page: Page, correction: Correction) {
     .getByText(/^Todo /)
     .first()
     .click();
-  await page.getByRole('radio', { name: new RegExp(`^${correction}`) }).click();
+  // Interruptor de corrección: al elegir una posición, la otra se desactiva.
+  const other: Correction = correction === 'Al momento' ? 'Al final' : 'Al momento';
+  await page.getByRole('radio', { name: correction, exact: true }).click();
+  await expect(page.getByRole('radio', { name: correction, exact: true })).toBeChecked();
+  await expect(page.getByRole('radio', { name: other, exact: true })).not.toBeChecked();
   await page.getByText('Empezar', { exact: true }).click();
   await expect(page.getByText('¿Qué especie es?')).toBeVisible();
 }

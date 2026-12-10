@@ -55,7 +55,6 @@ export default function HomeScreen() {
           <Button
             label={regions.length > 1 ? 'Cambiar comunidades' : 'Cambiar comunidad'}
             variant="text"
-            icon="settings"
             onPress={() => setEditing(true)}
           />
         </View>
@@ -133,5 +132,6 @@ const styles = StyleSheet.create({
   },
   regionRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   stats: { fontFamily: fonts.body, fontSize: font.body, color: colors.textMuted },
-  change: { alignSelf: 'flex-start' },
+  // Alineado con el texto: el botón de texto trae su propio margen interior.
+  change: { alignSelf: 'flex-start', marginLeft: -spacing.lg },
 });

@@ -6,6 +6,7 @@ import { Button } from '@/components/Button';
 import { ChoiceCard } from '@/components/ChoiceCard';
 import { showMessage } from '@/components/dialogs';
 import { Screen } from '@/components/Screen';
+import { SegmentedControl } from '@/components/SegmentedControl';
 import { examItems, getCatalog, type FeedbackMode } from '@/core';
 import { startSession, useStudy, type ChoiceLevel } from '@/session/store';
 import { colors, font, fonts, radius, spacing, touchMin } from '@/theme';
@@ -17,10 +18,15 @@ const LEVELS: { level: 1 | 2 | 3 | 4; name: string; detail: string; enabled: boo
   { level: 4, name: 'Experto', detail: 'Escribe el nombre completo', enabled: false },
 ];
 
-const FEEDBACK: { mode: FeedbackMode; name: string; detail: string }[] = [
-  { mode: 'immediate', name: 'Al momento', detail: 'Ves si aciertas en cuanto eliges una opción' },
-  { mode: 'end', name: 'Al final', detail: 'Respondes todo y ves los aciertos al terminar' },
-];
+const FEEDBACK = [
+  { value: 'immediate', label: 'Al momento' },
+  { value: 'end', label: 'Al final' },
+] as const satisfies readonly { value: FeedbackMode; label: string }[];
+
+const FEEDBACK_DETAIL: Record<FeedbackMode, string> = {
+  immediate: 'Ves si aciertas en cuanto eliges una opción.',
+  end: 'Respondes todo y ves los aciertos al terminar.',
+};
 
 type SizeChoice = 10 | 20 | 'all';
 const SIZES: SizeChoice[] = [10, 20, 'all'];
@@ -79,17 +85,13 @@ export default function LevelScreen() {
       <Text style={styles.section} accessibilityRole="header">
         Corrección
       </Text>
-      <View style={styles.group} accessibilityRole="radiogroup" accessibilityLabel="Corrección">
-        {FEEDBACK.map((f) => (
-          <ChoiceCard
-            key={f.mode}
-            title={f.name}
-            detail={f.detail}
-            selected={f.mode === feedback}
-            onPress={() => setFeedback(f.mode)}
-          />
-        ))}
-      </View>
+      <SegmentedControl
+        label="Corrección"
+        options={FEEDBACK}
+        value={feedback}
+        onChange={setFeedback}
+      />
+      <Text style={styles.note}>{FEEDBACK_DETAIL[feedback]}</Text>
 
       <Text style={styles.section} accessibilityRole="header">
         Preguntas
