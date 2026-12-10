@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 
 import type { TaxonomyRow } from '@/core/atlas';
-import { colors, font, fonts, spacing } from '@/theme';
+import { border, colors, font, fonts, spacing } from '@/theme';
 
 interface Props {
   rows: readonly TaxonomyRow[];
@@ -40,7 +40,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: spacing.md,
     paddingVertical: spacing.sm,
-    borderBottomWidth: 1,
+    borderBottomWidth: border.thin,
     borderBottomColor: colors.border,
   },
   last: { borderBottomWidth: 0 },

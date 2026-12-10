@@ -39,6 +39,10 @@ export const colors = {
   accent: '#F4B8CB',
   accentInk: '#A8476D',
   accentSoft: '#FDEEF3',
+  /** Lila: logros (práctica completada). */
+  lilac: '#CFC4EF',
+  lilacInk: '#6A55A8',
+  lilacSoft: '#EFEBFA',
   /** Amarillo mantequilla: Premium y avisos. */
   warm: '#F8E7A8',
   warmInk: '#7D5F00',
@@ -75,7 +79,7 @@ export const font = {
 } as const;
 
 /** Interlineado para textos de varias líneas. */
-export const lineHeight = { body: 24, display: 34 } as const;
+export const lineHeight = { small: 19, body: 24, display: 34 } as const;
 
 /** Altura mínima de cualquier elemento táctil. */
 export const touchMin = 48;
@@ -123,3 +127,5 @@ export const border = { thin: 1, regular: 2, thick: 3 } as const;
 
 /** Giro leve de iconos y recuadros decorativos (estilo del diseño). */
 export const tilt = '-4deg';
+/** Giro más leve para iconos pequeños dentro de tarjetas. */
+export const tiltSoft = '-3deg';

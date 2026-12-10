@@ -1,8 +1,8 @@
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { CardCta } from '@/components/CardCta';
 import { showMessage } from '@/components/dialogs';
-import { Icon } from '@/components/Icon';
 import { IconTile } from '@/components/IconTile';
 import { NavRow } from '@/components/NavRow';
 import { PageIntro } from '@/components/PageIntro';
@@ -55,10 +55,7 @@ export default function PracticeScreen() {
           <Text style={styles.featuredDetail}>
             Todo el temario: elige dificultad y número de preguntas
           </Text>
-          <View style={styles.featuredCta}>
-            <Text style={styles.featuredCtaText}>Configurar sesión</Text>
-            <Icon name="arrow" size={16} color={colors.primaryInk} />
-          </View>
+          <CardCta label="Configurar sesión" />
         </View>
       </Pressable>
 
@@ -99,16 +96,4 @@ const styles = StyleSheet.create({
   featuredEyebrow: { ...overline, fontFamily: fonts.black, color: colors.primaryInk },
   featuredTitle: { fontFamily: fonts.titleBold, fontSize: font.title, color: colors.text },
   featuredDetail: { fontFamily: fonts.body, fontSize: font.small, color: colors.textMuted },
-  featuredCta: {
-    alignSelf: 'flex-start',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.xs,
-    marginTop: spacing.sm,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
-    borderRadius: radius.md,
-    backgroundColor: colors.surface,
-  },
-  featuredCtaText: { fontFamily: fonts.bodyBold, fontSize: font.small, color: colors.primaryInk },
 });

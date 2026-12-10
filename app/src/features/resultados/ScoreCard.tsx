@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
   },
   stats: { flex: 1, flexDirection: 'row', alignItems: 'center' },
   stat: { flex: 1, alignItems: 'center', gap: spacing.xxs },
-  divider: { width: 1, alignSelf: 'stretch', backgroundColor: colors.border },
+  divider: { width: border.thin, alignSelf: 'stretch', backgroundColor: colors.border },
   value: { fontFamily: fonts.titleBold, fontSize: font.title, color: colors.text },
   label: { fontFamily: fonts.body, fontSize: font.small, color: colors.textMuted },
 });

@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colors, font, fonts, overline, spacing } from '@/theme';
+import { colors, font, fonts, lineHeight, overline, spacing } from '@/theme';
 
-type Tone = 'primary' | 'accent' | 'correct' | 'neutral';
+type Tone = 'primary' | 'accent' | 'lilac' | 'correct' | 'neutral';
 
 interface Props {
   eyebrow: string;
@@ -30,7 +30,7 @@ export function PageIntro({
     <View style={[styles.intro, center && styles.center]}>
       {badge && <View style={styles.badge}>{badge}</View>}
       <Text style={[styles.eyebrow, { color: EYEBROW[tone] }]}>{eyebrow}</Text>
-      <Text style={[styles.title, center && styles.textCenter]} accessibilityRole="header">
+      <Text style={[styles.title, center && styles.titleCenter]} accessibilityRole="header">
         {title}
       </Text>
       {text && <Text style={[styles.text, center && styles.textCenter]}>{text}</Text>}
@@ -41,6 +41,7 @@ export function PageIntro({
 const EYEBROW: Record<Tone, string> = {
   primary: colors.primaryInk,
   accent: colors.accentInk,
+  lilac: colors.lilacInk,
   correct: colors.correct,
   neutral: colors.textMuted,
 };
@@ -51,6 +52,13 @@ const styles = StyleSheet.create({
   badge: { marginBottom: spacing.sm },
   eyebrow: { ...overline, fontFamily: fonts.black },
   title: { fontFamily: fonts.titleBold, fontSize: font.heading, color: colors.text },
-  text: { fontFamily: fonts.body, fontSize: font.body, color: colors.textMuted },
-  textCenter: { textAlign: 'center' },
+  text: {
+    fontFamily: fonts.body,
+    fontSize: font.body,
+    lineHeight: lineHeight.body,
+    color: colors.textMuted,
+  },
+  // Cabecera centrada (Figma): título más grande y detalle pequeño.
+  titleCenter: { fontSize: font.hero, textAlign: 'center' },
+  textCenter: { fontSize: font.small, lineHeight: lineHeight.small, textAlign: 'center' },
 });

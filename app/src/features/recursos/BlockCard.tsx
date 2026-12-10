@@ -4,7 +4,7 @@ import { fichas } from '@/components/format';
 import { IconTile } from '@/components/IconTile';
 import { SoonTag } from '@/components/SoonTag';
 import type { BlockSummary } from '@/core/atlas';
-import { border, colors, font, fonts, pressedShadow, radius, solidShadow, spacing } from '@/theme';
+import { border, colors, font, fonts, pressedShadow, radius, solidShadow, spacing, tiltSoft } from '@/theme';
 
 import { BLOCK_ICONS } from './blocks';
 
@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
   },
   cardSoon: { backgroundColor: colors.disabledSoft, borderColor: colors.disabledSoft },
   pressed: pressedShadow(SHADOW, 2),
-  tile: { marginBottom: spacing.sm, transform: [{ rotate: '-3deg' }] },
+  tile: { marginBottom: spacing.sm, transform: [{ rotate: tiltSoft }] },
   name: { fontFamily: fonts.title, fontSize: font.large, color: colors.text },
   nameSoon: { color: colors.textMuted },
   detail: { fontFamily: fonts.bodyBold, fontSize: font.small, color: colors.textMuted },

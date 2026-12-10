@@ -61,7 +61,7 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.md,
     backgroundColor: colors.surface,
   },
-  separator: { borderBottomWidth: 2, borderBottomColor: colors.border },
+  separator: { borderBottomWidth: border.regular, borderBottomColor: colors.border },
   pressed: { backgroundColor: colors.primarySoft },
   text: { flex: 1, gap: spacing.xxs },
   title: { fontFamily: fonts.bodyBold, fontSize: font.body, color: colors.text },

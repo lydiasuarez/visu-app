@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { contrast, overlay } from '@/color';
-import { colors } from '@/theme';
+import { colors, pressedShadow, solidShadow } from '@/theme';
 
 describe('contrast', () => {
   it('sigue la fórmula WCAG (negro/blanco = 21, mismo color = 1, simétrico)', () => {
@@ -29,7 +29,8 @@ const textPairs: [keyof typeof colors, keyof typeof colors][] = [
   ['wrong', 'wrongSoft'],
   ['wrong', 'surface'],
   ['accentInk', 'accentSoft'],
-  ['accentInk', 'background'], // antetítulo del resumen
+  ['lilacInk', 'lilacSoft'],
+  ['lilacInk', 'background'], // antetítulo del resumen
   ['correct', 'background'], // antetítulo del reto acertado
   ['warmInk', 'warmSoft'],
 ];
@@ -58,5 +59,27 @@ describe('texto blanco sobre fotos (peor caso: foto blanca)', () => {
 
   it('scrim solo vale para texto grande o iconos (3:1)', () => {
     expect(contrast(colors.primaryText, overlay(colors.scrim, white))).toBeGreaterThanOrEqual(3);
+  });
+});
+
+describe('pressedShadow (botón que se hunde al pulsar)', () => {
+  it('baja exactamente lo que encoge la sombra: la base no se mueve', () => {
+    for (const [offset, pressed] of [
+      [4, 1],
+      [5, 2],
+      [3, 3],
+    ]) {
+      const style = pressedShadow(offset, pressed);
+      const drop = style.transform[0].translateY;
+      expect(drop + pressed).toBe(offset);
+      expect(style.boxShadow).toBe(solidShadow(pressed).boxShadow);
+    }
+  });
+
+  it('por defecto deja 1 px de sombra del color normal y respeta un color propio', () => {
+    expect(pressedShadow(4)).toEqual({ transform: [{ translateY: 3 }], ...solidShadow(1) });
+    expect(pressedShadow(4, 1, colors.primaryShadow).boxShadow).toBe(
+      solidShadow(1, colors.primaryShadow).boxShadow,
+    );
   });
 });

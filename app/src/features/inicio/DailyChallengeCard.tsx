@@ -2,6 +2,7 @@ import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { CardCta } from '@/components/CardCta';
 import { Icon } from '@/components/Icon';
 import { photoSource } from '@/components/imageSource';
 import {
@@ -64,10 +65,7 @@ export function DailyChallengeCard({ imageId, onPress }: Props) {
           <Text style={styles.challengeEyebrow}>Una imagen oculta</Text>
           <Text style={styles.challengeTitle}>¿Qué especie será?</Text>
           <Text style={styles.challengeDetail}>Descúbrela y pon a prueba tu memoria</Text>
-          <View style={styles.cta}>
-            <Text style={styles.ctaText}>Empezar reto</Text>
-            <Icon name="arrow" size={16} color={colors.primaryInk} />
-          </View>
+          <CardCta label="Empezar reto" />
         </View>
       </View>
     </Pressable>
@@ -135,16 +133,4 @@ const styles = StyleSheet.create({
   challengeEyebrow: { ...overline, color: colors.primaryText },
   challengeTitle: { fontFamily: fonts.titleBold, fontSize: font.title, color: colors.primaryText },
   challengeDetail: { fontFamily: fonts.body, fontSize: font.small, color: colors.primaryText },
-  cta: {
-    alignSelf: 'flex-start',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.xs,
-    marginTop: spacing.sm,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
-    borderRadius: radius.md,
-    backgroundColor: colors.surface,
-  },
-  ctaText: { fontFamily: fonts.bodyBold, fontSize: font.small, color: colors.primaryInk },
 });

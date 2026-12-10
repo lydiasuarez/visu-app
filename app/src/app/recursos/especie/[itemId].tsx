@@ -14,7 +14,7 @@ import { PhotoCarousel } from '@/features/recursos/PhotoCarousel';
 import { SpeciesRow } from '@/features/recursos/SpeciesRow';
 import { TaxonomyTree } from '@/features/recursos/TaxonomyTree';
 import { useStudy } from '@/session/store';
-import { colors, font, fonts, overline, spacing } from '@/theme';
+import { border, colors, font, fonts, overline, spacing } from '@/theme';
 
 /** Ficha de una especie: fotos, nombres, taxonomía y especies parecidas. */
 export default function SpeciesSheetScreen() {
@@ -105,8 +105,8 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: spacing.md,
     paddingVertical: spacing.md,
-    borderTopWidth: 1,
-    borderBottomWidth: 1,
+    borderTopWidth: border.thin,
+    borderBottomWidth: border.thin,
     borderColor: colors.border,
   },
   statusTopic: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },

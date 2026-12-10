@@ -3,16 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Icon } from '@/components/Icon';
 import { ItemThumb } from '@/components/ItemThumb';
 import type { Item } from '@/core/types';
-import {
-  colors,
-  font,
-  fonts,
-  pressedShadow,
-  radius,
-  solidShadow,
-  spacing,
-  touchMin,
-} from '@/theme';
+import { border, colors, font, fonts, pressedShadow, radius, solidShadow, spacing, touchMin } from '@/theme';
 
 interface Props {
   item: Item;
@@ -23,7 +14,7 @@ interface Props {
 
 const THUMB = 72;
 const SHADOW = 3;
-const BORDER = 2;
+const BORDER = border.regular;
 
 /** Fila con miniatura y nombre científico que abre la ficha (resultados, parecidas). */
 export function SpeciesRow({ item, detail, onPress }: Props) {

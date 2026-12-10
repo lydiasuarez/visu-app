@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { commonNames } from '@/components/format';
 import { ItemThumb } from '@/components/ItemThumb';
 import type { Item } from '@/core/types';
-import { colors, font, fonts, radius, solidShadow, spacing, pressedShadow } from '@/theme';
+import { border, colors, font, fonts, pressedShadow, radius, solidShadow, spacing } from '@/theme';
 
 interface Props {
   item: Item;
@@ -12,7 +12,7 @@ interface Props {
 
 const THUMB_HEIGHT = 128;
 const SHADOW = 4;
-const BORDER = 2;
+const BORDER = border.regular;
 
 /** Ficha de la cuadrícula del atlas: foto, nombre científico (cursiva) y nombre común. */
 export function SpeciesTile({ item, onPress }: Props) {

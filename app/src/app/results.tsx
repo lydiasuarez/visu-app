@@ -57,8 +57,8 @@ export default function ResultsScreen() {
         <>
           <PageIntro
             align="center"
-            badge={<IconTile icon="spark" tone="accent" size={64} tilted />}
-            tone="accent"
+            badge={<IconTile icon="spark" tone="lilac" size={64} tilted />}
+            tone="lilac"
             eyebrow="Práctica completada"
             title="Este ha sido tu resultado"
             text={`${topicLabel(catalog, session.topicId)} · ${countOf(score.total, 'pregunta', 'preguntas')}`}
