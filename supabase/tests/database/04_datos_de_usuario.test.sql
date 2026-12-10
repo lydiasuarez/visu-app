@@ -1,7 +1,7 @@
 -- Datos de usuario: cada uno solo ve y toca lo suyo; sin cuenta, nada.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(23);
+select plan(27);
 
 insert into auth.users (id, email) values
   ('aaaaaaaa-0000-4000-8000-000000000001', 'ana@example.com'),
@@ -88,6 +88,13 @@ select throws_ok($$
   insert into public.reports (item_id, type, status)
   select item_id, 'other', 'fixed' from sample $$,
   '42501', null, 'Ana no puede crear una incidencia ya "resuelta"');
+
+select lives_ok($$ select public.set_my_regions(array['andalucia', 'andalucia']) $$,
+  'set_my_regions guarda las comunidades (sin repetir)');
+select is((select array_agg(region_id) from public.user_regions), array['andalucia'],
+  'quedan exactamente las pedidas');
+select lives_ok($$ select public.set_my_regions('{}') $$, 'y se pueden quitar todas');
+select is_empty('select * from public.user_regions', 'sin tocar las de Bea (no se ven, y abajo se comprueba)');
 
 -- ------------------------------------------------------------ comprobación como Bea
 reset role;

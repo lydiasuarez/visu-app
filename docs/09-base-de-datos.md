@@ -1,7 +1,7 @@
 # Base de datos (Supabase): diseño
 
-Estado: **diseño y migraciones listos y probados en local. La app todavía no
-se conecta** (ver «Propuesta de integración», pendiente de tu aprobación).
+Estado: **diseño, migraciones e integración interna listos y probados. Faltan
+las pantallas de acceso y de perfil** (ver «Integración en la app»).
 
 ## En dos frases
 
@@ -83,6 +83,7 @@ rol se aplica.
 | `get_catalog` (todo el catálogo de una vez) | Sí | Sí | Sí (también lo retirado) |
 | `publish_catalog` | No | No | Sí |
 | `delete_my_account` | No | Sí (solo su cuenta) | Sí (solo su cuenta) |
+| `set_my_regions` (sus comunidades, en una operación) | No | Sí (solo las suyas) | Sí (solo las suyas) |
 | Fotos en Storage | Descargar | Descargar | Descargar (se suben con la CLI) |
 
 **Límites contra el abuso** (para no llenar los 500 MB del plan gratis):
@@ -194,7 +195,7 @@ proyecto se **pausa tras una semana sin uso**: se reactiva desde el panel.
 
 | Qué | Dónde | Cómo |
 | --- | --- | --- |
-| Seguridad por fila, publicación, cupos y borrado de cuenta (pgTAP, 85 comprobaciones) | `supabase/tests/database/*.test.sql` | Sin Docker: `cd tools/db && npm install && npm test` (PGlite, PostgreSQL en memoria). Con Docker: `supabase start && supabase test db`. |
+| Seguridad por fila, publicación, cupos y borrado de cuenta (pgTAP, 89 comprobaciones) | `supabase/tests/database/*.test.sql` | Sin Docker: `cd tools/db && npm install && npm test` (PGlite, PostgreSQL en memoria). Con Docker: `supabase start && supabase test db`. |
 | Filas ↔ tipos de la app | `app/src/core/__tests__/dbCatalog.test.ts`, `dbSession.test.ts` | `cd app && npm test` |
 
 `tools/db/supabase-shim.sql` imita lo mínimo de Supabase (roles, permisos por
@@ -204,49 +205,100 @@ hay que pasar `supabase test db` una vez con Docker**. Así se comprueba lo que
 PGlite no imita, como las cascadas reales de `auth` o los permisos del rol
 `postgres`.
 
-## Propuesta de integración (sin aplicar)
+## Integración en la app (hecha por dentro; faltan las pantallas)
 
-Las pantallas **no cambian**: solo cambia el interior de los dos puntos de
-acceso a datos.
+Aprobada el 10/12/2026: cuenta **obligatoria**, acceso con **código por
+email**, catálogo que se actualiza solo y sesiones que se suben solas. Las
+pantallas actuales no han cambiado.
 
-### `core/bundled.ts`
+| Archivo | Qué hace |
+| --- | --- |
+| `session/remote.ts` | Lo único que habla con Supabase. Sin `EXPO_PUBLIC_SUPABASE_*` no hace nada y la app funciona en local, como en las pruebas. |
+| `session/cloud.ts` | Copia del catálogo en el móvil, descarga de versiones nuevas, cola de sesiones pendientes y comunidades de la cuenta. |
+| `session/account.ts` | `requestEmailCode`, `confirmEmailCode`, `uploadPending`, `signOut`, `deleteAccount` y `useAccount`. |
+| `session/sync.ts` | Qué hacer al arrancar, al entrar o salir de la cuenta y al terminar una sesión. |
+| `session/store.ts` | Al arrancar lee también la sesión de la cuenta y el catálogo guardado; al terminar una sesión la pone en la cola. |
+| `core/bundled.ts` | `replaceCatalog()` y fotos nuevas por URL (`expo-image` las guarda en el móvil). |
+| `core/sync.ts` | Las reglas, probadas con Vitest: cola, qué errores no se reintentan, comunidades al entrar y si un catálogo descargado se puede usar. |
 
-```ts
-let current: Catalog = catalog;               // el empaquetado, como hoy
-export function getCatalog(): Catalog { return current; }   // sigue siendo síncrona
+Cómo funciona:
 
-/** Al arrancar: copia guardada en el móvil y, si hay red, la versión nueva. */
-export async function refreshCatalog(): Promise<void> {
-  current = (await readCachedCatalog()) ?? current;
-  const remote = await fetchLatestVersion();           // catalog_releases
-  if (remote === null || remote === (await cachedVersion())) return;
-  const snapshot: CatalogSnapshot = await rpc('get_catalog');   // una sola petición
-  current = catalogFromRows(snapshot);
-  await saveCachedCatalog(snapshot.version, current);
-  await downloadMissingImages(current);                 // solo las que no van en la app
-}
+- **Al abrir la app** todo se lee del móvil, sin esperar a la red: las
+  comunidades, la cuenta y el último catálogo descargado (o el empaquetado).
+  Una copia descargada con una versión anterior de la app no se usa: la
+  primera vez tras actualizar, el catálogo se vuelve a descargar (unos 100 KB).
+- El catálogo nunca va hacia atrás: solo se descarga una versión mayor que
+  la que se tiene. Como el catálogo empaquetado no lleva número de versión,
+  **hay que publicar el catálogo en la base de datos antes de sacar una
+  versión nueva de la app** (si no, la primera descarga podría traer uno más
+  antiguo que el que lleva la app).
+- En segundo plano se mira si hay una versión nueva del catálogo. Si la hay,
+  se descargan también sus fotos nuevas, para poder verlas luego sin conexión.
+  Si no hay ninguna sesión en curso se pone en uso; si la hay, se usará la
+  próxima vez que se abra la app.
+- **Al terminar una sesión** (todas las preguntas respondidas) se guarda en
+  la cola del móvil, marcada con la cuenta con la que se hizo, y se sube. Lo
+  pendiente se vuelve a intentar al abrir la app o al iniciar sesión.
+- **Nunca se sube nada a nombre de otra persona:** si en el móvil quedara
+  algo de otra cuenta, se descarta.
+- Las operaciones sobre la cola van en fila, una detrás de otra, para que no
+  se pierda ninguna sesión. Cada petición tiene un tiempo máximo (15 s), así
+  que una red colgada no bloquea nada. Una sesión que falla 20 veces seguidas
+  por algo pasajero se descarta, para no atascar la cola.
+- **Comunidades:** cada cambio se guarda en el móvil y en la cuenta, en una
+  sola operación (`set_my_regions`). Si no se puede subir, queda pendiente y
+  se reintenta. Al iniciar sesión mandan las de la cuenta.
+- **Cerrar sesión:** `uploadPending()` intenta subir lo pendiente (como mucho
+  8 segundos) y dice cuántas sesiones quedan sin subir, para que la pantalla
+  avise. Después, `signOut()` borra al momento lo del usuario del móvil y
+  avisa a Supabase en segundo plano (sin red, eso puede tardar).
+- **Si la sesión de la cuenta termina sin pedirlo** (caducada, o la cuenta
+  borrada desde otro móvil): se quita lo del usuario y vuelve a pedirse el
+  acceso. Lo pendiente se guarda, y solo se subirá si vuelve a entrar esa
+  misma cuenta.
+- **Borrar la cuenta** necesita conexión. Si no la hay, devuelve `false` y no
+  se borra nada.
+- En las pruebas de extremo a extremo, Supabase queda desactivado
+  (`playwright.config.ts`): nunca tocan la base de datos real. Ojo: si ya hay
+  un Expo abierto en el puerto de las pruebas que se arrancó a mano con
+  `app/.env`, Playwright lo reutiliza y ese sí estaría conectado. Ciérralo
+  antes, o usa otro puerto con `E2E_PORT`.
 
-export function getImageSource(imageId: string) {
-  return imageSources[imageId] ?? { uri: cachedImageUri(imageId) };
-}
-```
+### Pantallas pendientes (para la sesión de las pantallas)
 
-### `session/store.ts`
+Van en `src/app/`, así que las hará la otra sesión, o yo cuando termine. Todo
+lo que necesitan ya existe en `session/account.ts`:
 
-- `loadSaved()` llama también a `refreshCatalog()` y, si hay sesión de Auth,
-  baja las comunidades y sube la cola pendiente. Nunca bloquea el arranque:
-  ya tiene un tiempo máximo.
-- `setRegions()` guarda en el móvil como hoy y, con cuenta, en `user_regions`.
-- Al terminar una sesión: `sessionToRows(...)` → cola → subida.
-- Funciones nuevas con nombre: `signIn…`, `signOut()` y `deleteAccount()`.
-  Esta última llama a `delete_my_account`, cierra la sesión y borra lo
-  guardado en el móvil. Sin red, avisa de que hace falta conexión.
-- El cliente de Supabase (`@supabase/supabase-js`) se crea solo aquí, con
-  `EXPO_PUBLIC_SUPABASE_URL` y `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (ver
-  `.env.example`). Antes de instalarlo hay que consultar la guía de Supabase
-  para Expo de la versión instalada.
-- `app/src/__tests__/data-access.test.ts` seguirá vigilando que nadie más
-  hable con la red. Habrá que añadir `supabase` a su lista de patrones.
+1. **Acceso** (cuando `useAccount()` da `enabled && !signedIn`, y solo con
+   `useReady()`): la raíz lleva a esta pantalla en lugar de a la app.
+   - Paso 1: campo de email y botón «Enviarme un código» →
+     `requestEmailCode(email)`.
+   - Paso 2: campo para el código de 6 cifras y botón «Entrar» →
+     `confirmEmailCode(email, código)`.
+   - Si `{ ok: false }`, mostrar un error en español. Al acertar, `useAccount()`
+     cambia solo y la raíz deja pasar.
+2. **Perfil:** mostrar el email, y los botones «Cerrar sesión» y «Borrar mi
+   cuenta».
+   - Cerrar sesión: primero `uploadPending()`. Si quedan sesiones sin subir
+     (sin conexión), avisar: «Tienes N sesiones sin guardar en la nube. Si
+     cierras la sesión se perderán». Si confirma, `signOut()`.
+   - Antes de borrar, una confirmación clara: «Se borrarán tu cuenta y todo tu
+     historial. No se puede deshacer».
+   - `deleteAccount()`: si devuelve `false`, avisar de que hace falta
+     conexión.
+3. **Pruebas de extremo a extremo:** con Supabase desactivado, la app debe
+   seguir entrando sin acceso, como hoy. El flujo de acceso se probará
+   simulando las respuestas del servidor.
+
+### Configurar el email en Supabase (panel)
+
+- **Authentication → Email Templates:** en **Magic Link** (cuentas que ya
+  existen) y en **Confirm signup** (cuentas nuevas), incluir el código con
+  `{{ .Token }}`. Por ejemplo: «Tu código para entrar en VISU es
+  {{ .Token }}». Si no, el correo solo trae un enlace y desde el móvil no se
+  puede entrar.
+- **Authentication → SMTP Settings:** un SMTP propio (Resend o Brevo, ver
+  «Coste»). Sin él, solo te llegarán códigos a ti.
 
 ## Aplicar al proyecto de Supabase (cuando lo decidas)
 
@@ -264,11 +316,10 @@ Si puedes, antes pasa `supabase test db` con Docker.
 
 ## Pendiente de decidir (usuaria)
 
-1. **Cómo se inicia sesión**: con enlace o código por email (lo más sencillo),
-   o con Apple y Google. Apple exige su botón si hay otros inicios sociales.
-2. **¿Se puede usar la app sin cuenta?** Propuesta: sí, todo en local, y la
-   cuenta sirve para guardar en la nube y cambiar de móvil.
-3. **Aplicar la integración** descrita arriba.
-4. Más adelante: exportar los datos del usuario (portabilidad, RGPD art. 20)
+Decidido el 10/12/2026: acceso con código por email, cuenta obligatoria e
+integración aprobada.
+
+1. Configurar el SMTP y la plantilla del email en el panel (ver arriba).
+2. Más adelante: exportar los datos del usuario (portabilidad, RGPD art. 20)
    y redactar la política de privacidad, aceptando también el acuerdo de
    tratamiento de datos (DPA) de Supabase.
