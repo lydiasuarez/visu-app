@@ -25,7 +25,8 @@ select throws_ok($$ update public.reports set message = 'otro' where true $$,
 reset role;
 select set_config('request.jwt.claims', '{"sub":"aaaaaaaa-0000-4000-8000-000000000003"}', true);
 set local role authenticated;
-select is((select count(*)::int from public.reports), 1, 'la revisora ve las incidencias de todos');
+select is((select count(*)::int from public.reports where user_id = 'aaaaaaaa-0000-4000-8000-000000000001'), 1,
+  'la revisora ve las incidencias de todos');
 select throws_ok($$ update public.reports set message = 'otro' where true $$,
   '42501', null, 'la revisora no puede cambiar el texto del usuario');
 select throws_ok($$

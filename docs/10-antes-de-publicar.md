@@ -8,7 +8,7 @@ cuentas (dominio, Cloudflare, firmas). Base de datos: `docs/09-base-de-datos.md`
 
 | Tema | Código | Lo que tienes que hacer tú |
 | --- | --- | --- |
-| Descargar mis datos (RGPD) | Hecho: `export_my_data()` y `exportMyData()` | Aplicar la migración (abajo) |
+| Descargar mis datos (RGPD) | Hecho y aplicado en Supabase: `export_my_data()` y `exportMyData()` | — (falta el botón en Perfil) |
 | Política de privacidad | Borrador: `docs/politica-de-privacidad.md` | Rellenar tus datos y revisarla |
 | Acuerdo de datos con Supabase (DPA) | — | Firmarlo en el panel |
 | Correo con dominio propio | — | Comprar un dominio y verificarlo en Brevo |
@@ -38,9 +38,8 @@ cuentas (dominio, Cloudflare, firmas). Base de datos: `docs/09-base-de-datos.md`
   comparte el archivo con la hoja de compartir del sistema y en la web se
   descarga. La forma del archivo está en `core/dataExport.ts` (probado
   con Vitest).
-- **Falta aplicar la migración** al proyecto real:
-  `tools/db/node_modules/.bin/supabase db push --remote` (ver docs/09,
-  «Aplicar al proyecto»). Hasta entonces, `exportMyData()` devuelve `null`.
+- **Aplicada en el proyecto real el 11/12/2026.** Sin cuenta, Supabase la
+  rechaza (comprobado con la clave pública).
 
 ## 2. Política de privacidad
 

@@ -58,7 +58,7 @@ select is_empty($$
   where not exists (select 1 from public.item_regions r where r.item_id = i.id)
 $$, 'cada especie entra en al menos una comunidad');
 
-select is((select count(*)::int from public.catalog_releases), 1, 'hay una versión publicada');
+select ok((select count(*) from public.catalog_releases) >= 1, 'hay al menos una versión publicada');
 
 select * from finish();
 rollback;

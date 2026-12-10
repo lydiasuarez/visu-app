@@ -18,10 +18,12 @@ insert into public.practice_sessions (id, user_id, origin, level, feedback, ques
 insert into public.answers (session_id, user_id, position, item_id, image_id, level, correct, ms)
   select s.id, s.user_id, 0, m.item_id, m.id, 1, true, 2500
   from public.practice_sessions s,
-       lateral (select * from public.images where published order by id limit 1) m;
+       lateral (select * from public.images where published order by id limit 1) m
+  where s.user_id in ('aaaaaaaa-0000-4000-8000-000000000001', 'aaaaaaaa-0000-4000-8000-000000000002');
 insert into public.reports (user_id, item_id, type, message)
   select s.user_id, a.item_id, 'other', 'de ' || s.origin
-  from public.answers a join public.practice_sessions s on s.id = a.session_id;
+  from public.answers a join public.practice_sessions s on s.id = a.session_id
+  where s.user_id in ('aaaaaaaa-0000-4000-8000-000000000001', 'aaaaaaaa-0000-4000-8000-000000000002');
 update public.reports set status = 'accepted', reviewer_note = 'corregida', reviewed_by = 'aaaaaaaa-0000-4000-8000-000000000001'
   where user_id = 'aaaaaaaa-0000-4000-8000-000000000002';
 

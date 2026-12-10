@@ -220,6 +220,11 @@ producción, así que se pasan solo con permiso.
 **10/12/2026:** las 89 comprobaciones pasan en el proyecto real (Irlanda). Después
 se comprobó que no quedaba nada: 0 usuarios, sesiones, incidencias y revisores.
 
+**11/12/2026:** las 103 pasan en el proyecto real, ya con usuarios de verdad.
+Por eso las pruebas solo miran y crean datos de sus usuarios de prueba (ids
+`aaaaaaaa-…`), nunca cuentan el total de una tabla de usuario. Los datos
+reales quedaron iguales antes y después.
+
 ## Integración en la app (hecha por dentro; faltan las pantallas)
 
 Aprobada el 10/12/2026: cuenta **obligatoria**, acceso con **código por
