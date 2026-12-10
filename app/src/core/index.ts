@@ -44,3 +44,14 @@ export {
   signOutWarning,
   type AuthError,
 } from './auth';
+export {
+  REPORT_MAX,
+  REPORT_MESSAGES,
+  REPORT_REASONS,
+  reportProblem,
+  reportResult,
+  reportRow,
+  type ReportDraft,
+  type ReportResult,
+  type ReportType,
+} from './report';

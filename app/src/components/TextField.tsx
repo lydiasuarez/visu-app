@@ -29,6 +29,8 @@ interface Props extends InputProps {
   trailing?: ReactNode;
   /** Letras grandes y espaciadas (código de 6 cifras). */
   large?: boolean;
+  /** Varias líneas (comentarios). */
+  multiline?: boolean;
 }
 
 /** Campo de texto del diseño: caja blanca con borde y sombra sólida. */
@@ -40,6 +42,7 @@ export function TextField({
   leading,
   trailing,
   large = false,
+  multiline = false,
   ...input
 }: Props) {
   const name = label ?? input.placeholder;
@@ -60,8 +63,10 @@ export function TextField({
           accessibilityLabel={name}
           aria-invalid={Boolean(error)}
           autoCorrect={false}
-          autoCapitalize="none"
-          style={[styles.input, large && styles.large]}
+          autoCapitalize={multiline ? 'sentences' : 'none'}
+          multiline={multiline}
+          textAlignVertical={multiline ? 'top' : undefined}
+          style={[styles.input, large && styles.large, multiline && styles.multiline]}
         />
         {trailing}
       </View>
@@ -98,6 +103,7 @@ const styles = StyleSheet.create({
     fontSize: font.body,
     color: colors.text,
   },
+  multiline: { minHeight: touchMin * 2, paddingVertical: spacing.sm },
   large: { fontFamily: fonts.titleBold, fontSize: font.heading, letterSpacing: 8 },
   error: { fontFamily: fonts.bodyBold, fontSize: font.small, color: colors.wrong },
 });

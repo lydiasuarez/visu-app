@@ -13,6 +13,8 @@ interface Props {
   name: string;
   /** Etiquetas sobre la foto (comunidades). */
   chips?: readonly string[];
+  /** Avisa de la foto que se ve (p. ej. para reportar justo esa). */
+  onChange?: (imageId: string) => void;
 }
 
 const HEIGHT = 290;
@@ -23,12 +25,16 @@ const DOT = 6;
  * Foto grande de la ficha con flechas para pasar de una a otra. Como en la
  * pregunta, la foto se ve entera y el hueco se rellena con ella desenfocada.
  */
-export function PhotoCarousel({ imageIds, name, chips = [] }: Props) {
+export function PhotoCarousel({ imageIds, name, chips = [], onChange }: Props) {
   const [index, setIndex] = useState(0);
   const total = imageIds.length;
   if (total === 0) return null;
   const source = photoSource(imageIds[index]);
-  const go = (step: number) => setIndex((i) => (i + step + total) % total);
+  const go = (step: number) => {
+    const next = (index + step + total) % total;
+    setIndex(next);
+    onChange?.(imageIds[next]);
+  };
 
   return (
     // La sombra va fuera: `overflow: hidden` la recortaría.

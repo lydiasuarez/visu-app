@@ -10,6 +10,7 @@ import { Image } from 'expo-image';
 import { AppState, Platform } from 'react-native';
 
 import type { CatalogSnapshot } from '@/core/dbCatalog';
+import type { ReportRow } from '@/core/report';
 import { isCatalogSnapshot, uploadFailure, type OutboxEntry } from '@/core/sync';
 
 const url = process.env.EXPO_PUBLIC_SUPABASE_URL ?? '';
@@ -177,6 +178,21 @@ export async function deleteAccountRemote(): Promise<boolean> {
 }
 
 // ------------------------------------------------------------- datos del usuario
+
+/**
+ * Guarda una incidencia. Devuelve el código de error de la base de datos
+ * (null si ha ido bien; 'offline' si no hay red o no hay base de datos).
+ */
+export async function insertReport(row: ReportRow): Promise<string | null> {
+  const supabase = db();
+  if (!supabase) return 'offline';
+  try {
+    const { error } = await supabase.from('reports').insert(row).abortSignal(timeoutSignal());
+    return error ? (error.code ?? '') : null;
+  } catch {
+    return 'offline';
+  }
+}
 
 /** Comunidades guardadas en la cuenta (null: no se pudo leer). */
 export async function fetchUserRegions(): Promise<string[] | null> {

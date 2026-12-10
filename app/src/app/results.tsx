@@ -1,21 +1,27 @@
-import { router } from 'expo-router';
-import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { router } from "expo-router";
+import { useState } from "react";
+import { StyleSheet, Text, View } from "react-native";
 
-import { Button } from '@/components/Button';
-import { commonNames, countOf } from '@/components/format';
-import { IconTile } from '@/components/IconTile';
-import { NoSession } from '@/components/NoSession';
-import { PageIntro } from '@/components/PageIntro';
-import { PhotoCover } from '@/components/PhotoCover';
-import { Screen } from '@/components/Screen';
-import { SectionHead } from '@/components/SectionHead';
-import { findItem, getCatalog, sessionExit, sessionScore, topicLabel } from '@/core';
-import { openSheet } from '@/features/recursos/navigation';
-import { MistakeRow } from '@/features/resultados/MistakeRow';
-import { ScoreCard } from '@/features/resultados/ScoreCard';
-import { repeatMistakes, useStudy } from '@/session/store';
-import { colors, font, fonts, spacing } from '@/theme';
+import { Button } from "@/components/Button";
+import { commonNames, countOf } from "@/components/format";
+import { IconTile } from "@/components/IconTile";
+import { NoSession } from "@/components/NoSession";
+import { PageIntro } from "@/components/PageIntro";
+import { PhotoCover } from "@/components/PhotoCover";
+import { Screen } from "@/components/Screen";
+import { SectionHead } from "@/components/SectionHead";
+import {
+  findItem,
+  getCatalog,
+  sessionExit,
+  sessionScore,
+  topicLabel,
+} from "@/core";
+import { openSheet } from "@/features/recursos/navigation";
+import { MistakeRow } from "@/features/resultados/MistakeRow";
+import { ScoreCard } from "@/features/resultados/ScoreCard";
+import { repeatMistakes, useStudy } from "@/session/store";
+import { colors, font, fonts, spacing } from "@/theme";
 
 /** Resumen de la sesión (como en el diseño): resultado, fallos explicados y adónde seguir. */
 export default function ResultsScreen() {
@@ -24,35 +30,53 @@ export default function ResultsScreen() {
 
   // Sin respuestas (p. ej. tras salir del reto) no hay nada que resumir ni que revelar.
   if (!session || session.results.length === 0) {
-    return <NoSession title="Resultados" message="No hay resultados todavía." />;
+    return (
+      <NoSession title="Resultados" message="No hay resultados todavía." />
+    );
   }
 
   const catalog = getCatalog();
   const exit = sessionExit(session.origin, session.topicId);
   const score = sessionScore(session.results);
   const mistakes = session.results.filter((r) => !r.correct);
-  const daily = session.origin === 'daily';
+  const daily = session.origin === "daily";
 
   const repeat = () => {
-    if (repeatMistakes() > 0) router.replace('/quiz');
+    if (repeatMistakes() > 0) router.replace("/quiz");
   };
 
   const footer = (
     <>
       {daily ? (
-        <Button label="Descubrir la ficha" onPress={() => openSheet(session.questions[0].itemId)} />
+        <Button
+          label="Descubrir la ficha"
+          onPress={() => openSheet(session.questions[0].itemId)}
+        />
       ) : (
-        mistakes.length > 0 && <Button label="Repetir fallos" onPress={repeat} />
+        mistakes.length > 0 && (
+          <Button label="Repetir fallos" onPress={repeat} />
+        )
       )}
-      <Button label={exit.label} variant="text" onPress={() => router.dismissTo(exit.route)} />
+      <Button
+        label={exit.label}
+        variant="text"
+        onPress={() => router.dismissTo(exit.route)}
+      />
     </>
   );
 
   return (
     // Sin "Atrás": volvería al test ya terminado; se sale con los botones de abajo.
-    <Screen title={daily ? 'Reto del día' : 'Resumen de práctica'} footer={footer}>
+    <Screen
+      title={daily ? "Reto del día" : "Resumen de práctica"}
+      footer={footer}
+      align={daily ? "center" : "start"}
+    >
       {daily ? (
-        <DailyReveal hit={session.results[0].correct} itemId={session.questions[0].itemId} />
+        <DailyReveal
+          hit={session.results[0].correct}
+          itemId={session.questions[0].itemId}
+        />
       ) : (
         <>
           <PageIntro
@@ -61,7 +85,7 @@ export default function ResultsScreen() {
             tone="lilac"
             eyebrow="Práctica completada"
             title="Este ha sido tu resultado"
-            text={`${topicLabel(catalog, session.topicId)} · ${countOf(score.total, 'pregunta', 'preguntas')}`}
+            text={`${topicLabel(catalog, session.topicId)} · ${countOf(score.total, "pregunta", "preguntas")}`}
           />
           <ScoreCard score={score} />
         </>
@@ -71,7 +95,7 @@ export default function ResultsScreen() {
         <>
           <SectionHead
             title="Respuestas incorrectas"
-            right={countOf(mistakes.length, 'fallo', 'fallos')}
+            right={countOf(mistakes.length, "fallo", "fallos")}
           />
           <View style={styles.list}>
             {mistakes.map((r, i) => (
@@ -100,19 +124,19 @@ function DailyReveal({ hit, itemId }: { hit: boolean; itemId: string }) {
         align="center"
         badge={
           <IconTile
-            icon={hit ? 'check' : 'close'}
-            tone={hit ? 'correct' : 'neutral'}
+            icon={hit ? "check" : "close"}
+            tone={hit ? "correct" : "neutral"}
             size={64}
             tilted
           />
         }
-        tone={hit ? 'correct' : 'neutral'}
+        tone={hit ? "correct" : "neutral"}
         eyebrow="Reto completado"
-        title={hit ? '¡Buen ojo!' : 'Hoy se te ha escapado'}
+        title={hit ? "¡Buen ojo!" : "Hoy se te ha escapado"}
         text={
           hit
-            ? 'Has reconocido la especie de hoy.'
-            : 'No pasa nada: ahora ya tienes una pista más para recordarla.'
+            ? "Has reconocido la especie de hoy."
+            : "No pasa nada: ahora ya tienes una pista más para recordarla."
         }
       />
       {item && (
@@ -133,7 +157,7 @@ const styles = StyleSheet.create({
   list: { gap: spacing.sm },
   perfect: {
     fontSize: font.large,
-    textAlign: 'center',
+    textAlign: "center",
     color: colors.correct,
     fontFamily: fonts.bodyBold,
   },

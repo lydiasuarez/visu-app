@@ -5,7 +5,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Announcer } from '@/components/Announcer';
 import { Button } from '@/components/Button';
 import { Chip } from '@/components/Chip';
-import { askConfirm, showMessage } from '@/components/dialogs';
+import { askConfirm } from '@/components/dialogs';
 import { FeedbackPanel } from '@/components/FeedbackPanel';
 import { regionNames } from '@/components/format';
 import { heading } from '@/components/heading';
@@ -15,7 +15,8 @@ import { ProgressBar } from '@/components/ProgressBar';
 import { QuizPhoto } from '@/components/QuizPhoto';
 import { Screen } from '@/components/Screen';
 import { checkChoice, choiceOptionState, explainMistake, getCatalog, sessionExit } from '@/core';
-import { recordResult, useStudy, type StudySession } from '@/session/store';
+import { ReportSheet } from '@/features/reportes/ReportSheet';
+import { recordResult, useAccount, useStudy, type StudySession } from '@/session/store';
 import { colors, font, fonts, spacing } from '@/theme';
 
 /** Pregunta tras pregunta de la sesión actual. */
@@ -42,6 +43,8 @@ function QuizRunner({ session }: { session: StudySession }) {
   const [index, setIndex] = useState(0);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [showWhy, setShowWhy] = useState(false);
+  const [reporting, setReporting] = useState(false);
+  const account = useAccount();
   const shownAt = useRef(0);
   // Evita navegar dos veces a resultados con un doble toque.
   const leaving = useRef(false);
@@ -111,8 +114,6 @@ function QuizRunner({ session }: { session: StudySession }) {
     if (ok) router.dismissTo(sessionExit(session.origin, session.topicId).route);
   };
 
-  const report = () => showMessage('Gracias', 'Gracias, se guardará en una próxima versión.');
-
   // Sin cartel visual de resultado (basta con marcar las opciones), pero el
   // lector de pantalla sí debe enterarse.
   const announcement = !revealed
@@ -128,6 +129,15 @@ function QuizRunner({ session }: { session: StudySession }) {
       backLabel="Salir"
       backIcon="close"
       onBack={quit}
+      overlay={
+        reporting && (
+          <ReportSheet
+            itemId={question.itemId}
+            imageId={question.imageId}
+            onClose={() => setReporting(false)}
+          />
+        )
+      }
       center={
         <View style={styles.progress}>
           {/* El lector de pantalla ya oye la barra de progreso. */}
@@ -193,7 +203,15 @@ function QuizRunner({ session }: { session: StudySession }) {
         ) : (
           <Button label="Ver por qué" variant="text" onPress={() => setShowWhy(true)} />
         ))}
-      <Button label="Reportar un problema" variant="link" icon="flag" onPress={report} />
+      {/* Sin cuenta no hay a dónde enviarlo (solo en desarrollo, sin base de datos). */}
+      {account.enabled && (
+        <Button
+          label="Reportar un problema"
+          variant="link"
+          icon="flag"
+          onPress={() => setReporting(true)}
+        />
+      )}
       <Announcer message={announcement} />
     </Screen>
   );

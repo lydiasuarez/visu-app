@@ -1,7 +1,8 @@
 import { useLocalSearchParams } from 'expo-router';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
+import { Button } from '@/components/Button';
 import { commonNames, regionNames, sharedRankText } from '@/components/format';
 import { heading } from '@/components/heading';
 import { Icon } from '@/components/Icon';
@@ -14,7 +15,8 @@ import { openSheet } from '@/features/recursos/navigation';
 import { PhotoCarousel } from '@/features/recursos/PhotoCarousel';
 import { SpeciesRow } from '@/features/recursos/SpeciesRow';
 import { TaxonomyTree } from '@/features/recursos/TaxonomyTree';
-import { useStudy } from '@/session/store';
+import { ReportSheet } from '@/features/reportes/ReportSheet';
+import { useAccount, useStudy } from '@/session/store';
 import { border, colors, font, fonts, overline, spacing } from '@/theme';
 
 /** Ficha de una especie: fotos, nombres, taxonomía y especies parecidas. */
@@ -23,6 +25,9 @@ export default function SpeciesSheetScreen() {
   const { regionIds } = useStudy();
   const catalog = getCatalog();
   const item = catalog.items.find((i) => i.id === itemId);
+  const account = useAccount();
+  const [reporting, setReporting] = useState(false);
+  const [photoId, setPhotoId] = useState<string | null>(null);
 
   const similar = useMemo(
     () => (item ? lookalikes(catalog, item, examItems(catalog, { regionIds })) : []),
@@ -46,11 +51,24 @@ export default function SpeciesSheetScreen() {
   const common = commonNames(item);
 
   return (
-    <Screen title="Ficha" onBack={back}>
+    <Screen
+      title="Ficha"
+      onBack={back}
+      overlay={
+        reporting && (
+          <ReportSheet
+            itemId={item.id}
+            imageId={photoId ?? item.image_ids[0] ?? null}
+            onClose={() => setReporting(false)}
+          />
+        )
+      }
+    >
       <PhotoCarousel
         imageIds={item.image_ids}
         name={item.answer.name}
         chips={regionNames(catalog, item, regionIds)}
+        onChange={setPhotoId}
       />
 
       <View style={styles.names}>
@@ -90,6 +108,15 @@ export default function SpeciesSheetScreen() {
             ))}
           </View>
         </>
+      )}
+
+      {account.enabled && (
+        <Button
+          label="Reportar un problema"
+          variant="link"
+          icon="flag"
+          onPress={() => setReporting(true)}
+        />
       )}
     </Screen>
   );
