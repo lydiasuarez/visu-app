@@ -104,13 +104,15 @@ test('repetir los fallos hasta acertarlos todos muestra "¡Sin fallos!" y ya no 
   await page.getByRole('button', { name: /^Reto rápido/ }).click();
 
   let missed = await playRound(page, new Set());
-  for (let round = 0; missed.size > 0 && round < 8; round++) {
+  let rounds = 0;
+  for (; missed.size > 0 && rounds < 8; rounds++) {
     await expect(page.getByRole('heading', { name: 'Respuestas incorrectas' })).toBeVisible();
     await page.getByRole('button', { name: 'Repetir fallos' }).click();
     missed = await playRound(page, missed);
   }
 
   expect(missed.size).toBe(0);
+  expect(rounds, 'se ha pasado al menos una vez por "Repetir fallos"').toBeGreaterThan(0);
   await expect(page.getByText('¡Sin fallos!')).toBeVisible();
   await expect(page.getByRole('img', { name: /^(\d+) de \1 aciertos, 100 %/ })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Respuestas incorrectas' })).toHaveCount(0);

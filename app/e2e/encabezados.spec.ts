@@ -11,8 +11,12 @@ async function outline(page: Page) {
   await expect(headings.first()).toBeVisible();
   return headings.evaluateAll((els) =>
     els
-      .filter((el) => el.closest('[inert]') === null && (el as HTMLElement).offsetParent !== null)
-      .map((el) => ({ level: Number(el.getAttribute('aria-level')), text: el.textContent ?? '' })),
+      .filter((el) => el.closest('[inert]') === null)
+      .map((el) => ({
+        // Sin aria-level, react-native-web pinta un <h1>: se lee el nivel de la etiqueta.
+        level: Number(el.getAttribute('aria-level') ?? el.tagName.slice(1)),
+        text: el.textContent ?? '',
+      })),
   );
 }
 
@@ -23,6 +27,7 @@ async function expectOutline(page: Page, title: string) {
     .poll(async () => (await outline(page))[0], { message: `primer encabezado de «${title}»` })
     .toEqual({ level: 1, text: title });
   const items = await outline(page);
+  for (const h of items) expect(h.level, `nivel de «${h.text}»`).toBeGreaterThanOrEqual(1);
   expect(items.filter((h) => h.level === 1)).toHaveLength(1);
   for (let i = 1; i < items.length; i++) {
     expect(items[i].level, `«${items[i].text}» tras «${items[i - 1].text}»`).toBeLessThanOrEqual(
@@ -52,6 +57,36 @@ test('cada pantalla tiene un único título principal y los niveles no se saltan
   await page.getByRole('button', { name: 'Empezar práctica' }).click();
   await expectOutline(page, '¿Qué especie es?');
 
+  // Ver por qué: la explicación añade secciones, no otro título principal.
+  await page.getByRole('radio').first().click();
+  if (await page.getByRole('button', { name: 'Ver por qué' }).count()) {
+    await page.getByRole('button', { name: 'Ver por qué' }).click();
+    const why = await expectOutline(page, '¿Qué especie es?');
+    expect(why).toContainEqual({ level: 2, text: 'Respuesta correcta' });
+  }
+
   await page.goto('/perfil/premium');
   await expectOutline(page, 'VISU Premium');
+  await page.goto('/perfil/revisor');
+  await expectOutline(page, 'Panel del revisor');
+  await page.goto('/temas');
+  await expectOutline(page, 'Elige qué practicar');
+  await page.goto('/comunidades');
+  await expectOutline(page, '¿Dónde te presentas?');
+});
+
+test('Recursos, un bloque, un tema y una ficha también siguen la estructura', async ({ page }) => {
+  const button = (name: RegExp) => page.getByRole('button', { name }).filter({ visible: true });
+  await chooseAndalucia(page);
+  await page.getByRole('tab', { name: 'Recursos' }).click();
+  await expectOutline(page, 'Recursos');
+  await button(/^Animales\./).click();
+  await expectOutline(page, 'Animales');
+  await button(/^Animales I\. Poríferos y Cnidarios/).click();
+  await page.getByRole('radio', { name: 'Por clase' }).click();
+  const tema = await expectOutline(page, 'Animales');
+  expect(tema).toContainEqual({ level: 2, text: 'Antozoos' });
+  await button(/^Actinia equina\./).click();
+  const ficha = await expectOutline(page, 'Ficha');
+  expect(ficha).toContainEqual({ level: 2, text: 'Actinia equina' });
 });

@@ -58,10 +58,12 @@ export function Screen({
           </View>
           {center ? (
             <View style={styles.center}>{center}</View>
-          ) : (
+          ) : title ? (
             <Text style={styles.title} numberOfLines={1} {...heading(1)}>
               {title}
             </Text>
+          ) : (
+            <View style={styles.center} />
           )}
           <View style={[side, styles.sideRight]}>{right}</View>
         </View>
