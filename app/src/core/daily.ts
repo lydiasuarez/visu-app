@@ -1,4 +1,4 @@
-import { examItems } from './catalog';
+import { examItems, isPracticable } from './catalog';
 import { buildChoiceQuestion } from './session';
 import type { Catalog, ChoiceQuestion, Item } from './types';
 
@@ -14,7 +14,7 @@ export function dayKey(date: Date): string {
  */
 export function dailyItem(items: readonly Item[], date: Date): Item | null {
   // Solo especies con foto: el reto es reconocer una imagen.
-  const withPhoto = items.filter((i) => i.image_ids.length > 0);
+  const withPhoto = items.filter(isPracticable);
   if (withPhoto.length === 0) return null;
   const sorted = withPhoto.sort((a, b) => a.id.localeCompare(b.id));
   let hash = 0;

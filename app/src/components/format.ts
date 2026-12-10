@@ -41,3 +41,12 @@ export function countOf(n: number, one: string, many: string): string {
 
 export const especies = (n: number) => countOf(n, 'especie', 'especies');
 export const fichas = (n: number) => countOf(n, 'ficha', 'fichas');
+
+/**
+ * Aviso cuando se piden más preguntas de las especies que hay (null si no hace
+ * falta). `scope`: "Este tema" o "Tu temario".
+ */
+export function sizeNote(available: number, size: number, scope: string): string | null {
+  if (available === 0 || size <= available) return null;
+  return `${scope} tiene ${especies(available)}: se usará${available === 1 ? ' esa' : 'n todas'}.`;
+}

@@ -1,12 +1,12 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { fichas } from '@/components/format';
 import { Icon } from '@/components/Icon';
+import { SoonTag } from '@/components/SoonTag';
 import type { BlockSummary } from '@/core/atlas';
 import { colors, font, fonts, radius, solidShadow, spacing } from '@/theme';
 
 import { BLOCK_ICONS } from './blocks';
-import { fichas } from '@/components/format';
-import { SoonTag } from '@/components/SoonTag';
 
 interface Props {
   block: BlockSummary;

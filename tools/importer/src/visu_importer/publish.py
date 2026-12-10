@@ -204,12 +204,18 @@ def encode_image(data: bytes) -> tuple[bytes, int, int, str]:
 
 
 # Filos que el temario escribe en latín: en la app van en español, como el resto.
-PHYLUM_ES = {"Porifera": "Poríferos"}
+# Clave sin tildes y en minúsculas: vale "Porifera", "PORIFERA" o "porifera ".
+PHYLUM_ES = {"porifera": "Poríferos"}
+
+
+def _key(text: str) -> str:
+    decomposed = unicodedata.normalize("NFKD", text)
+    return "".join(c for c in decomposed if not unicodedata.combining(c)).lower().strip()
 
 
 def phylum_es(name: str | None) -> str | None:
     """Nombre en español de un filo ("Porifera" → "Poríferos"); el resto, igual."""
-    return PHYLUM_ES.get(name, name) if name else name
+    return PHYLUM_ES.get(_key(name), name) if name else name
 
 
 def _spanish_phyla(fichas: list[dict[str, Any]], index: dict[str, Any] | None) -> None:

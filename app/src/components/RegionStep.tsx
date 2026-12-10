@@ -7,8 +7,8 @@ import { colors, font, fonts, lineHeight, overline, radius, spacing } from '@/th
 
 import { Announcer } from './Announcer';
 import { Button } from './Button';
-import { IntroLayout, MapArt } from './IntroLayout';
 import { photoSource } from './imageSource';
+import { IntroLayout, MapArt } from './IntroLayout';
 import { RegionPicker } from './RegionPicker';
 
 // Fotos de especies del catálogo para las primeras pantallas.

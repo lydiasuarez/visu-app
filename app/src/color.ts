@@ -18,7 +18,7 @@ export function contrast(a: string, b: string): number {
  */
 export function overlay(rgba: string, background: string): string {
   const m = rgba.match(/rgba\(\s*(\d+),\s*(\d+),\s*(\d+),\s*([\d.]+)\s*\)/);
-  if (!m) throw new Error(`No es rgba(): ${rgba}`);
+  if (!m) throw new Error(`Color con transparencia no válido: ${rgba}`);
   const alpha = Number(m[4]);
   const hex = [1, 2, 3].map((i, k) => {
     const under = parseInt(background.slice(1 + k * 2, 3 + k * 2), 16);

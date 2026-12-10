@@ -5,6 +5,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Button } from '@/components/Button';
 import { FeedbackPanel } from '@/components/FeedbackPanel';
 import { Icon } from '@/components/Icon';
+import { NoSession } from '@/components/NoSession';
 import { Screen } from '@/components/Screen';
 import { explainMistake, getCatalog, sessionExit } from '@/core';
 import { repeatMistakes, useStudy } from '@/session/store';
@@ -17,12 +18,7 @@ export default function ResultsScreen() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   if (!session) {
-    return (
-      <Screen title="Resultados">
-        <Text style={styles.muted}>No hay resultados todavía.</Text>
-        <Button label="Ir a inicio" onPress={() => router.replace('/')} />
-      </Screen>
-    );
+    return <NoSession title="Resultados" message="No hay resultados todavía." />;
   }
 
   const exit = sessionExit(session.origin, session.topicId);

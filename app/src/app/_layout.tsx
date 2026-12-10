@@ -8,9 +8,9 @@ import {
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { useEffect } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { useEffect } from 'react';
 
 import { PhoneFrame } from '@/components/PhoneFrame';
 import { loadSaved, useHasRegions, useReady } from '@/session/store';

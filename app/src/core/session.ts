@@ -68,10 +68,10 @@ export function buildSession(
   rng: Rng = defaultRng,
 ): Question[] {
   const { regionIds, topicId, level, size } = options;
-  const items = shuffle(
-    examItems(catalog, { regionIds, topicId }).filter((i) => i.image_ids.length > 0),
-    rng,
-  ).slice(0, Math.max(0, size));
+  const items = shuffle(examItems(catalog, { regionIds, topicId }), rng).slice(
+    0,
+    Math.max(0, size),
+  );
   const pool = examItems(catalog, { regionIds });
   return items.map((item) =>
     level === 1 || level === 2

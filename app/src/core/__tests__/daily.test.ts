@@ -27,13 +27,17 @@ describe('dailyItem', () => {
 describe('buildDailyQuestion', () => {
   const catalog = loadCatalog();
 
-  it('pregunta por la especie del día con 4 opciones de las comunidades elegidas', () => {
-    const item = items[0];
-    const q = buildDailyQuestion(catalog, item.id, [REGION]);
-    expect(q?.itemId).toBe(item.id);
-    expect(q?.options).toHaveLength(4);
-    const allowed = new Set(items.map((i) => i.id));
-    expect(q?.options.every((id) => allowed.has(id))).toBe(true);
+  it('las opciones salen solo de las comunidades elegidas e incluyen la correcta', () => {
+    // Solo 4 especies (la del día incluida) siguen en la comunidad elegida.
+    const mine = new Set(items.slice(0, 4).map((i) => i.id));
+    const split = {
+      ...catalog,
+      items: catalog.items.map((i) => (mine.has(i.id) ? i : { ...i, regions: ['otra'] })),
+    };
+    const q = buildDailyQuestion(split, items[0].id, [REGION]);
+    expect(q?.itemId).toBe(items[0].id);
+    expect(q?.options).toContain(items[0].id);
+    expect(new Set(q?.options)).toEqual(mine);
   });
 
   it('con una especie que no existe no hay pregunta', () => {

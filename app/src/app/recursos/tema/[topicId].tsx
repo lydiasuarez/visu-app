@@ -2,7 +2,9 @@ import { useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
+import { fichas } from '@/components/format';
 import type { IconName } from '@/components/Icon';
+import { goBack } from '@/components/navigation';
 import { NavRow } from '@/components/NavRow';
 import { PageIntro } from '@/components/PageIntro';
 import { Screen } from '@/components/Screen';
@@ -15,8 +17,6 @@ import { openSheet, openTopic } from '@/features/recursos/navigation';
 import { SpeciesGrid } from '@/features/recursos/SpeciesGrid';
 import { useStudy } from '@/session/store';
 import { colors, font, fonts, spacing } from '@/theme';
-import { goBack } from '@/components/navigation';
-import { fichas } from '@/components/format';
 
 const SORTS = [
   { value: 'az', label: 'A–Z' },

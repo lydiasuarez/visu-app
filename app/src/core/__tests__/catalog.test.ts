@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import {
   examItems,
   parseSavedRegions,
@@ -8,6 +9,7 @@ import {
   withSpecies,
 } from '../catalog';
 import { REGION, loadCatalog } from './fixtures';
+import type { TopicNode } from '../catalog';
 
 const catalog = loadCatalog();
 
@@ -118,5 +120,37 @@ describe('topicTree', () => {
     const pruned = withSpecies(tree);
     expect(pruned[0].children.map((n) => n.topic.id)).toEqual(['animales-i']);
     expect(pruned[0].examCount).toBe(tree[0].children[0].examCount);
+  });
+});
+
+describe('examItems y fotos', () => {
+  it('una especie de examen sin foto no cuenta: no hay nada que reconocer', () => {
+    const [first] = examItems(catalog, { regionIds: [REGION] });
+    const noPhoto = {
+      ...catalog,
+      items: catalog.items.map((i) => (i.id === first.id ? { ...i, image_ids: [] } : i)),
+    };
+    const ids = examItems(noPhoto, { regionIds: [REGION] }).map((i) => i.id);
+    expect(ids).not.toContain(first.id);
+    expect(topicTree(noPhoto)[0].examCount).toBe(topicTree(catalog)[0].examCount - 1);
+  });
+});
+
+describe('withSpecies', () => {
+  const node = (id: string, examCount: number, children: TopicNode[] = []): TopicNode => ({
+    topic: { id, name: id, block: 'b', parent_id: null, order: 0 },
+    examCount,
+    children,
+  });
+
+  it('quita ramas vacías a cualquier profundidad, también bloques enteros', () => {
+    const tree = [node('A', 0), node('B', 3, [node('C', 3, [node('D', 0)]), node('E', 0)])];
+    const ids = (nodes: TopicNode[]): unknown => nodes.map((n) => [n.topic.id, ids(n.children)]);
+    expect(ids(withSpecies(tree))).toEqual([['B', [['C', []]]]]);
+  });
+
+  it('sin comunidades no cuenta nada; sin indicarlas, cuenta todas', () => {
+    expect(topicTree(catalog, [])[0].examCount).toBe(0);
+    expect(topicTree(catalog)[0].examCount).toBe(topicTree(catalog, [REGION])[0].examCount);
   });
 });

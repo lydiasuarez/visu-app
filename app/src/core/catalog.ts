@@ -30,17 +30,23 @@ export function topicDescendants(catalog: Catalog, topicId: string): Set<string>
 }
 
 /**
- * Items de examen (status "exam") de cualquiera de las regiones elegidas (sin
- * repetir); con topicId, solo ese tema y sus subtemas.
+ * Items de examen (status "exam") con al menos una foto, de cualquiera de las
+ * regiones elegidas (sin repetir); con topicId, solo ese tema y sus subtemas.
+ * Sin foto no hay nada que reconocer: no cuentan ni se practican.
  */
 export function examItems(catalog: Catalog, filter: ExamFilter): Item[] {
   const topics = filter.topicId ? topicDescendants(catalog, filter.topicId) : null;
   return catalog.items.filter(
     (item) =>
-      item.status === 'exam' &&
+      isPracticable(item) &&
       item.regions.some((r) => filter.regionIds.includes(r)) &&
       (topics === null || item.topic_ids.some((t) => topics.has(t))),
   );
+}
+
+/** De examen y con foto: se puede contar, practicar y ver en el atlas. */
+export function isPracticable(item: Item): boolean {
+  return item.status === 'exam' && item.image_ids.length > 0;
 }
 
 /** Marca o desmarca una comunidad; el resultado sigue el orden del catálogo. */
@@ -86,7 +92,7 @@ export function topicTree(catalog: Catalog, regionIds?: readonly string[]): Topi
         const ids = topicDescendants(catalog, topic.id);
         const examCount = catalog.items.filter(
           (i) =>
-            i.status === 'exam' &&
+            isPracticable(i) &&
             (!regionIds || i.regions.some((r) => regionIds.includes(r))) &&
             i.topic_ids.some((t) => ids.has(t)),
         ).length;

@@ -4,15 +4,15 @@ import { router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
+import { especies } from '@/components/format';
+import { photoSource } from '@/components/imageSource';
+import { goBack } from '@/components/navigation';
 import { NavRow } from '@/components/NavRow';
 import { Screen } from '@/components/Screen';
 import { SectionHead } from '@/components/SectionHead';
-import { photoSource } from '@/components/imageSource';
 import { examItems, getCatalog, topicTree, withSpecies, type TopicNode } from '@/core';
 import { useStudy } from '@/session/store';
 import { colors, font, fonts, overline, radius, solidShadow, spacing } from '@/theme';
-import { goBack } from '@/components/navigation';
-import { especies } from '@/components/format';
 
 const COVER_HEIGHT = 200;
 

@@ -4,7 +4,8 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { ChoiceCard } from '@/components/ChoiceCard';
-import { showMessage } from '@/components/dialogs';
+import { especies, sizeNote } from '@/components/format';
+import { goBack } from '@/components/navigation';
 import { PageIntro } from '@/components/PageIntro';
 import { Screen } from '@/components/Screen';
 import { SectionHead } from '@/components/SectionHead';
@@ -12,8 +13,6 @@ import { SegmentedControl } from '@/components/SegmentedControl';
 import { examItems, getCatalog, type FeedbackMode } from '@/core';
 import { startSession, useStudy, type ChoiceLevel } from '@/session/store';
 import { colors, font, fonts, radius, solidShadow, spacing, touchMin } from '@/theme';
-import { goBack } from '@/components/navigation';
-import { especies } from '@/components/format';
 
 const LEVELS: { level: 1 | 2 | 3 | 4; name: string; detail: string; enabled: boolean }[] = [
   { level: 1, name: 'Fácil', detail: '4 opciones muy diferentes', enabled: true },
@@ -48,16 +47,14 @@ export default function LevelScreen() {
     [regionIds, topicId],
   );
 
+  const note = sizeNote(available, size, topicId ? 'Este tema' : 'Tu temario');
   const close = () => goBack('/practicar');
 
   const start = () => {
     const count = Math.min(size, available);
     const created = startSession({ regionIds, topicId, level, feedback, size: count });
-    if (created === 0) {
-      showMessage('No hay preguntas', 'Este tema todavía no tiene especies de examen.');
-      return;
-    }
-    router.push('/quiz');
+    // Protección: el botón ya está desactivado si no hay especies.
+    if (created > 0) router.push('/quiz');
   };
 
   return (
@@ -115,11 +112,7 @@ export default function LevelScreen() {
           );
         })}
       </View>
-      {available > 0 && size > available && (
-        <Text style={styles.note}>
-          Este tema tiene {especies(available)}: se usarán {available === 1 ? 'esa' : 'todas'}.
-        </Text>
-      )}
+      {note && <Text style={styles.note}>{note}</Text>}
 
       <View style={styles.card}>
         <Text style={styles.cardTitle} accessibilityRole="header">

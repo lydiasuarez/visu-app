@@ -1,12 +1,12 @@
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { showMessage } from '@/components/dialogs';
 import { Icon } from '@/components/Icon';
 import { NavRow } from '@/components/NavRow';
 import { PageIntro } from '@/components/PageIntro';
 import { Screen } from '@/components/Screen';
 import { SectionHead } from '@/components/SectionHead';
-import { showMessage } from '@/components/dialogs';
 import { startSession, useStudy } from '@/session/store';
 import { colors, font, fonts, overline, radius, solidShadow, spacing } from '@/theme';
 

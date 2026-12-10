@@ -1,8 +1,9 @@
 // Único punto de core que depende del empaquetado (Metro): catálogo e imágenes
 // generados por scripts/sync-catalog.mjs. El resto de core es puro y testeable.
 import type { ImageSourcePropType } from 'react-native';
-import { catalog, imageSources } from '../catalog/generated';
+
 import type { Catalog } from './types';
+import { catalog, imageSources } from '../catalog/generated';
 
 /** Catálogo empaquetado con la app. */
 export function getCatalog(): Catalog {

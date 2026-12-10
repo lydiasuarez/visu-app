@@ -114,6 +114,8 @@ def test_helpers():
     assert split_answer("Cestum veneris").epithet == "veneris"
     assert split_answer("Abc def ghi").epithet is None
     assert phylum_es("Porifera") == "Poríferos"
+    assert phylum_es("PORIFERA ") == "Poríferos"
+    assert phylum_es("") == ""
     assert phylum_es("Cnidarios") == "Cnidarios"
     assert phylum_es(None) is None
     assert doc_topic_from_source("Visu. Animales II. Ctenóforos, Platelmintos y Anélidos.pdf") == (
@@ -273,3 +275,16 @@ def test_phylum_in_latin_is_published_in_spanish(tmp_path):
     mea = _items(catalog)["meandrina-sp"]
     assert mea["topic_ids"] == ["animales-ii-poriferos"]
     assert mea["taxonomy_es"]["phylum"] == "Poríferos"
+
+
+def test_phylum_in_latin_without_index(tmp_path):
+    """Sin índice, el nombre de las fichas también se traduce (tema y taxonomía)."""
+    staging = make_staging(tmp_path)
+    (staging / DOC / "indice.json").unlink()
+    path = staging / DOC / "fichas.json"
+    path.write_text(path.read_text("utf-8").replace("Platelmintos", "PORIFERA"), "utf-8")
+    catalog = tmp_path / "catalog"
+    assert publish(staging, catalog).ok
+    mea = _items(catalog)["meandrina-sp"]
+    assert mea["taxonomy_es"]["phylum"] == "Poríferos"
+    assert mea["topic_ids"] == ["animales-ii-poriferos"]

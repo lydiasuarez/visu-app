@@ -45,6 +45,7 @@ describe('texto blanco sobre fotos (peor caso: foto blanca)', () => {
     expect(overlay('rgba(0, 0, 0, 1)', white)).toBe('#000000');
     expect(overlay('rgba(0, 0, 0, 0)', white)).toBe('#FFFFFF');
     expect(overlay('rgba(0, 0, 0, 0.5)', white)).toBe('#808080');
+    expect(() => overlay('#000000', white)).toThrow();
   });
 
   it('scrimStrong deja texto pequeño legible (4,5:1)', () => {

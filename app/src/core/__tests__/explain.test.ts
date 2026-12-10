@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { explainMistake } from '../explain';
 import { loadCatalog } from './fixtures';
 
@@ -30,8 +31,18 @@ describe('explainMistake', () => {
   });
 
   it('incluye la confusión si existe', () => {
-    const conf = { id: 'c1', items: ['taenia-solium', 'taenia-saginata'], differences: 'x', tips: [], origin: 'manual' as const };
-    const e = explainMistake({ ...catalog, confusions: [conf] }, 'taenia-saginata', 'taenia-solium');
+    const conf = {
+      id: 'c1',
+      items: ['taenia-solium', 'taenia-saginata'],
+      differences: 'x',
+      tips: [],
+      origin: 'manual' as const,
+    };
+    const e = explainMistake(
+      { ...catalog, confusions: [conf] },
+      'taenia-saginata',
+      'taenia-solium',
+    );
     expect(e.confusion).toEqual(conf);
   });
 });

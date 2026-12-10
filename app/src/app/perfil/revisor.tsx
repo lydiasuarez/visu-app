@@ -2,11 +2,11 @@ import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Chip } from '@/components/Chip';
+import { goBack } from '@/components/navigation';
 import { Screen } from '@/components/Screen';
 import { SegmentedControl } from '@/components/SegmentedControl';
 import { IconBadge } from '@/features/perfil/IconBadge';
 import { colors, font, fonts, lineHeight, overline, radius, solidShadow, spacing } from '@/theme';
-import { goBack } from '@/components/navigation';
 
 type Filter = 'new' | 'review' | 'resolved';
 

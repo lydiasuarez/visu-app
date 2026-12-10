@@ -49,7 +49,7 @@ para Premium y avisos, sobre un fondo gris muy claro y neutro.
 | `disabledSoft` | `#EEF1EF` | Fondo de controles desactivados |
 | `photoBackground` | `#0E1114` | Fondo detrás de las fotos |
 | `scrim` | `rgba(14, 17, 20, 0.45)` | Velo oscuro sobre fotos (solo para texto grande o iconos) |
-| `scrimStrong` | `rgba(14, 17, 20, 0.7)` | Velo detrás de texto pequeño sobre foto (AA aunque la foto sea blanca) |
+| `scrimStrong` | `rgba(36, 58, 49, 0.8)` | Velo verde muy oscuro detrás de texto pequeño sobre foto (AA aunque la foto sea blanca) |
 | `frameShadow` | `rgba(20, 32, 43, 0.18)` | Sombra del marco de "móvil" en la web |
 | `outside` | `#DCE1E6` | Fondo alrededor del "móvil" en la web |
 

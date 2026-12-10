@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { examItems, getItem } from '../catalog';
 import { closeDistractors, easyDistractors } from '../distractors';
 import { mulberry32 } from '../rng';
@@ -32,7 +33,12 @@ describe('nivel 1', () => {
 describe('nivel 2', () => {
   it('Taenia solium incluye Taenia saginata (mismo género)', () => {
     for (let seed = 0; seed < 10; seed++) {
-      const ids = closeDistractors(catalog, getItem(catalog, 'taenia-solium'), pool, mulberry32(seed)).map((d) => d.id);
+      const ids = closeDistractors(
+        catalog,
+        getItem(catalog, 'taenia-solium'),
+        pool,
+        mulberry32(seed),
+      ).map((d) => d.id);
       expect(ids).toContain('taenia-saginata');
       expect(ids).toContain('echinococcus-granulosus'); // misma familia
     }
@@ -49,7 +55,13 @@ describe('nivel 2', () => {
     const withConf = {
       ...catalog,
       confusions: [
-        { id: 'x', items: ['taenia-solium', 'beroe-ovata'], differences: '', tips: [], origin: 'manual' as const },
+        {
+          id: 'x',
+          items: ['taenia-solium', 'beroe-ovata'],
+          differences: '',
+          tips: [],
+          origin: 'manual' as const,
+        },
       ],
     };
     const ds = closeDistractors(withConf, getItem(catalog, 'taenia-solium'), pool, mulberry32(0));

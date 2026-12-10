@@ -2,12 +2,13 @@ import { router } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
+import { Announcer } from '@/components/Announcer';
 import { Button } from '@/components/Button';
 import { Chip } from '@/components/Chip';
 import { askConfirm, showMessage } from '@/components/dialogs';
 import { FeedbackPanel } from '@/components/FeedbackPanel';
 import { regionNames } from '@/components/format';
-import { Announcer } from '@/components/Announcer';
+import { NoSession } from '@/components/NoSession';
 import { OptionButton } from '@/components/OptionButton';
 import { ProgressBar } from '@/components/ProgressBar';
 import { QuizPhoto } from '@/components/QuizPhoto';
@@ -21,12 +22,7 @@ export default function QuizScreen() {
   const { session } = useStudy();
 
   if (!session || session.questions.length === 0) {
-    return (
-      <Screen title="Test">
-        <Text style={styles.empty}>No hay ninguna sesión en marcha.</Text>
-        <Button label="Ir a inicio" onPress={() => router.replace('/')} />
-      </Screen>
-    );
+    return <NoSession title="Test" message="No hay ninguna sesión en marcha." />;
   }
   // La key reinicia el estado local al empezar otra sesión (p. ej. "Repetir fallos").
   return <QuizRunner key={session.id} session={session} />;
@@ -194,5 +190,4 @@ const styles = StyleSheet.create({
   titleBlock: { gap: spacing.xs, marginTop: spacing.sm },
   title: { fontFamily: fonts.titleBold, fontSize: font.heading, color: colors.text },
   subtitle: { fontFamily: fonts.body, fontSize: font.small, color: colors.textMuted },
-  empty: { fontFamily: fonts.body, fontSize: font.body, color: colors.textMuted },
 });

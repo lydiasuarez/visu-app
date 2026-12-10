@@ -99,12 +99,25 @@ test('al momento: sesión completa con "Ver por qué", nota exacta y "Repetir fa
   // Cada pregunta cuenta una vez: los aciertos marcados en verde = la nota.
   await expect(page.getByText(`${10 - fails}/10`, { exact: true })).toBeVisible();
 
-  // "Repetir fallos" mantiene la corrección al momento.
-  if (fails > 0) {
-    await page.getByRole('button', { name: 'Repetir fallos' }).click();
+  // Eligiendo siempre la primera, acertar las 10 es casi imposible ((1/4)^10): habrá fallos.
+  expect(fails).toBeGreaterThan(0);
+
+  // "Repetir fallos": una pregunta por especie fallada, con la corrección al momento.
+  await page.getByRole('button', { name: 'Repetir fallos' }).click();
+  for (let n = 1; n <= fails; n++) {
+    await expect(
+      page.getByRole('progressbar', { name: `Pregunta ${n} de ${fails}` }),
+    ).toBeVisible();
     await page.getByRole('radio').first().click();
     await expect(markedCorrect(page)).toHaveCount(1);
+    await page
+      .getByRole('button', { name: n === fails ? 'Ver resultados' : 'Siguiente', exact: true })
+      .click();
   }
+
+  // Sigue siendo la práctica de un bloque elegido en la lista: se vuelve a ella.
+  await page.getByRole('button', { name: 'Volver a temas' }).click();
+  await expect(page.getByRole('heading', { name: 'Elige qué practicar' })).toBeVisible();
 });
 
 test('al final: no corrige, guarda la última opción elegida y la nota cuenta una por pregunta', async ({

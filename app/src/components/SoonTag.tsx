@@ -11,7 +11,10 @@ import { Icon } from './Icon';
 export function SoonTag() {
   return (
     <View style={styles.row}>
-      <Icon name="clock" size={16} color={colors.textMuted} />
+      {/* El reloj es decorativo: el lector de pantalla ya lee "Próximamente". */}
+      <View aria-hidden accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+        <Icon name="clock" size={16} color={colors.textMuted} />
+      </View>
       <Text style={styles.text}>Próximamente</Text>
     </View>
   );

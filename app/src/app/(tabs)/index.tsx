@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { Chip } from '@/components/Chip';
+import { especies } from '@/components/format';
 import { NavRow } from '@/components/NavRow';
 import { Screen } from '@/components/Screen';
 import { SectionHead } from '@/components/SectionHead';
@@ -11,7 +12,6 @@ import { DailyChallengeCard } from '@/features/inicio/DailyChallengeCard';
 import { StudyCoach } from '@/features/inicio/StudyCoach';
 import { startDaily, useStudy } from '@/session/store';
 import { colors, font, fonts, spacing } from '@/theme';
-import { especies } from '@/components/format';
 
 /** Pestaña Inicio: el reto visual del día y accesos para seguir aprendiendo (como en el diseño). */
 export default function HomeScreen() {

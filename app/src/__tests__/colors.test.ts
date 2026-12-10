@@ -1,48 +1,57 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
 import { colors } from '@/theme';
 
-const SRC = join(__dirname, '..');
+import { SRC, sourceFiles, stripComments } from './sourceFiles';
+
 const PALETTE_DOC = join(SRC, '../../docs/paletas.md');
 
-/** Archivos de interfaz (sin pruebas ni el catálogo generado). */
-function sourceFiles(dir: string): string[] {
-  return readdirSync(dir).flatMap((name) => {
-    const path = join(dir, name);
-    if (statSync(path).isDirectory()) {
-      return name === '__tests__' || name === 'catalog' ? [] : sourceFiles(path);
-    }
-    return /\.tsx?$/.test(name) ? [path] : [];
-  });
+// Cualquier forma de escribir un color a mano: #abc, rgb()/hsl()/hwb(),
+// PlatformColor, o un texto entre comillas en una propiedad de color
+// (salvo 'transparent').
+const HAND_WRITTEN = [
+  /#[0-9a-f]{3,8}\b/i,
+  /\b(?:rgba?|hsla?|hwb)\s*\(/i,
+  /\bPlatformColor\s*\(/,
+  /\b(?:color|[a-z]+Color|colors)\s*[:=]\s*\{?\s*\[?\s*['"`](?!transparent['"`])[^'"`]+['"`]/,
+];
+
+function handWritten(code: string): boolean {
+  return HAND_WRITTEN.some((re) => re.test(code));
 }
 
-// Colores escritos a mano: #abc, #aabbcc, rgb()/rgba()/hsl() o nombres de color.
-const HAND_WRITTEN =
-  /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?)\(|['"](?:white|black|red|green|blue|gray|grey)['"]/i;
-
 describe('colores', () => {
+  it('detecta las formas de escribir un color a mano (y no los comentarios)', () => {
+    expect(handWritten("{ color: 'orange' }")).toBe(true);
+    expect(handWritten('{ backgroundColor: `pink` }')).toBe(true);
+    expect(handWritten("colors={['navy', x]}")).toBe(true);
+    expect(handWritten("{ borderColor: '#abc' }")).toBe(true);
+    expect(handWritten('hwb(0 0% 0%)')).toBe(true);
+    expect(handWritten("{ backgroundColor: 'transparent' }")).toBe(false);
+    expect(handWritten('{ color: colors.text }')).toBe(false);
+    expect(handWritten(stripComments('// el #FFFFFF de antes\n/* rgb(1,2,3) */ x'))).toBe(false);
+  });
+
   it('solo se escriben en theme.ts; el resto los importa de ahí', () => {
-    const offenders = sourceFiles(SRC)
-      // theme.ts define los colores; color.ts solo hace cálculos con ellos.
-      .filter((file) => !['theme.ts', 'color.ts'].includes(relative(SRC, file)))
-      .flatMap((file) =>
-        readFileSync(file, 'utf8')
+    const offenders = sourceFiles()
+      .filter(({ file }) => file !== 'theme.ts')
+      .flatMap(({ file, code }) =>
+        code
           .split('\n')
-          .map((line, i) => ({ line, at: `${relative(SRC, file)}:${i + 1}` }))
-          .filter(({ line }) => HAND_WRITTEN.test(line) && !line.trim().startsWith('*')),
+          .map((line, i) => ({ line, at: `${file}:${i + 1}` }))
+          .filter(({ line }) => handWritten(line)),
       )
       .map(({ at, line }) => `${at}  ${line.trim()}`);
     expect(offenders).toEqual([]);
   });
 
-  it('docs/paletas.md recoge todos los colores de la paleta en uso', () => {
+  it('docs/paletas.md recoge exactamente los colores de la paleta en uso', () => {
     const doc = readFileSync(PALETTE_DOC, 'utf8');
-    const missing = Object.entries(colors).filter(
-      ([name, value]) => !doc.includes(`| \`${name}\` | \`${value}\` |`),
-    );
-    expect(missing).toEqual([]);
+    const inUse = doc.slice(doc.indexOf('## Paleta en uso'), doc.indexOf('### Reglas de uso'));
+    const rows = [...inUse.matchAll(/^\| `(\w+)` \| `([^`]+)` \|/gm)].map((m) => [m[1], m[2]]);
+    expect(Object.fromEntries(rows)).toEqual(colors);
   });
 });

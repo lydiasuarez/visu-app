@@ -2,8 +2,8 @@ import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Icon, type IconName } from '@/components/Icon';
-import { colors, font, fonts, radius, solidShadow, spacing, touchMin } from '@/theme';
 import { SoonTag } from '@/components/SoonTag';
+import { colors, font, fonts, radius, solidShadow, spacing, touchMin } from '@/theme';
 
 /** Tarjeta que agrupa filas de ajustes, separadas por una línea. */
 export function SettingsList({ children }: { children: ReactNode }) {

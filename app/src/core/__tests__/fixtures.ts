@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
 import type { Catalog } from '../types';
 
 const dir = fileURLToPath(new URL('../../../../catalog/', import.meta.url));

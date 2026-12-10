@@ -1,8 +1,8 @@
 
+import { goBack } from '@/components/navigation';
 import { RegionStep } from '@/components/RegionStep';
 import { getCatalog } from '@/core';
 import { setRegions, useStudy } from '@/session/store';
-import { goBack } from '@/components/navigation';
 
 /** Cambiar de comunidades: solo el paso de elegir, con aspa para cancelar. */
 export default function RegionsScreen() {

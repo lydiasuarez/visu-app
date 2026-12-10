@@ -2,15 +2,15 @@ import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
-import { Chip } from '@/components/Chip';
 import { showMessage } from '@/components/dialogs';
 import { Icon, type IconName } from '@/components/Icon';
+import { goBack } from '@/components/navigation';
 import { Screen } from '@/components/Screen';
 import { SegmentedControl } from '@/components/SegmentedControl';
+import { SoonTag } from '@/components/SoonTag';
 import { annualSavingsPercent, planSummary, TRIAL_DAYS, type BillingPeriod } from '@/core/plans';
 import { IconBadge } from '@/features/perfil/IconBadge';
 import { colors, font, fonts, lineHeight, overline, radius, solidShadow, spacing } from '@/theme';
-import { goBack } from '@/components/navigation';
 
 const BENEFITS: { icon: IconName; title: string; text: string; soon?: boolean }[] = [
   { icon: 'study', title: 'Atlas completo', text: 'Todas las fichas y fotografías.' },
@@ -65,7 +65,7 @@ export default function PremiumScreen() {
             <View style={styles.benefitText}>
               <Text style={styles.benefitTitle}>{b.title}</Text>
               <Text style={styles.small}>{b.text}</Text>
-              {b.soon && <Chip label="Próximamente" tone="warm" />}
+              {b.soon && <SoonTag />}
             </View>
           </View>
         ))}

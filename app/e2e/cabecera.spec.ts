@@ -22,6 +22,18 @@ test('las pestañas de abajo llevan a cada sección', async ({ page }) => {
   await expect(page.getByText(/especies? de examen/)).toBeVisible();
 });
 
+test('los nombres de las pestañas se ven enteros (no salen recortados)', async ({ page }) => {
+  await chooseAndalucia(page);
+  for (const name of ['Inicio', 'Practicar', 'Recursos', 'Perfil']) {
+    const label = page.getByRole('tab', { name }).getByText(name, { exact: true });
+    const { scroll, client } = await label.evaluate((el) => ({
+      scroll: el.scrollHeight,
+      client: el.clientHeight,
+    }));
+    expect(scroll, name).toBeLessThanOrEqual(client);
+  }
+});
+
 test('"Cancelar" cierra el nivel y "Salir" abandona el test tras confirmar', async ({ page }) => {
   await openTopics(page);
   await wholeBlock(page).click();

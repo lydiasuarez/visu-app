@@ -15,6 +15,21 @@ test('"Reto rápido" empieza ya un test de 10 preguntas y al salir vuelve a Prac
   await expect(page.getByRole('heading', { name: '¿Cómo quieres practicar?' })).toBeVisible();
 });
 
+test('al terminar un reto rápido, el resumen vuelve a Practicar', async ({ page }) => {
+  await chooseAndalucia(page);
+  await page.getByRole('tab', { name: 'Practicar' }).click();
+  await page.getByRole('button', { name: /^Reto rápido/ }).click();
+  for (let n = 1; n <= 10; n++) {
+    await expect(page.getByRole('progressbar', { name: `Pregunta ${n} de 10` })).toBeVisible();
+    await page.getByRole('radio').first().click();
+    await page
+      .getByRole('button', { name: n === 10 ? 'Ver resultados' : 'Siguiente', exact: true })
+      .click();
+  }
+  await page.getByRole('button', { name: 'Volver a practicar' }).click();
+  await expect(page.getByRole('heading', { name: '¿Cómo quieres practicar?' })).toBeVisible();
+});
+
 test('"Práctica personalizada" configura todo el temario y "Cancelar" vuelve a Practicar', async ({
   page,
 }) => {

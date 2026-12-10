@@ -38,11 +38,12 @@ export function DailyChallengeCard({ imageId, onPress }: Props) {
         {/* Más oscuro abajo, detrás del texto pequeño: se lee aunque la foto sea clara. */}
         <LinearGradient
           colors={['transparent', colors.scrimStrong]}
+          locations={[0, 0.5]}
           style={styles.textShade}
           pointerEvents="none"
         />
         <View style={styles.tag}>
-          <Icon name="spark" size={14} color={colors.primaryInk} />
+          <Icon name="spark" size={14} color={colors.accentInk} />
           <Text style={styles.tagText}>Reto del día</Text>
         </View>
         <View style={styles.mystery}>
@@ -84,7 +85,8 @@ const styles = StyleSheet.create({
     left: 0,
     backgroundColor: colors.scrim,
   },
-  textShade: { position: 'absolute', left: 0, right: 0, bottom: 0, height: '55%' },
+  // Como en el diseño: empieza al 25 % de la altura y llega a su tono a media tarjeta.
+  textShade: { position: 'absolute', left: 0, right: 0, bottom: 0, top: '25%' },
   tag: {
     position: 'absolute',
     top: spacing.lg,
@@ -95,16 +97,20 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.xs,
     borderRadius: radius.pill,
-    backgroundColor: colors.surface,
+    backgroundColor: colors.accentSoft,
   },
-  tagText: { ...overline, fontFamily: fonts.black, color: colors.primaryInk },
+  tagText: { ...overline, fontFamily: fonts.black, color: colors.accentInk },
   mystery: {
     position: 'absolute',
-    top: spacing.xxl * 2,
-    alignSelf: 'center',
+    top: '36%',
+    left: '50%',
+    marginTop: -MYSTERY / 2,
+    marginLeft: -MYSTERY / 2,
     width: MYSTERY,
     height: MYSTERY,
-    borderRadius: MYSTERY / 2,
+    borderRadius: radius.xl,
+    transform: [{ rotate: '-4deg' }],
+    backgroundColor: colors.scrimStrong,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 3,

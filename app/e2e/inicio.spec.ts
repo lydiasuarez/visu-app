@@ -1,8 +1,8 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 import { chooseAndalucia } from './helpers';
 
-const startDaily = async (page: import('@playwright/test').Page) => {
+const openDailyChallenge = async (page: Page) => {
   await chooseAndalucia(page);
   await expect(page.getByRole('heading', { name: 'El reto visual de hoy' })).toBeVisible();
   await page.getByRole('button', { name: /^Reto del día/ }).click();
@@ -10,7 +10,7 @@ const startDaily = async (page: import('@playwright/test').Page) => {
 };
 
 test('el reto del día es una sola pregunta y su resumen vuelve al inicio', async ({ page }) => {
-  await startDaily(page);
+  await openDailyChallenge(page);
   await page.getByRole('radio').first().click();
   const correct = page.getByRole('radio', { name: /, respuesta correcta$/ });
   await expect(correct).toHaveCount(1);
@@ -27,7 +27,7 @@ test('el reto del día es una sola pregunta y su resumen vuelve al inicio', asyn
 });
 
 test('salir del reto del día vuelve al inicio', async ({ page }) => {
-  await startDaily(page);
+  await openDailyChallenge(page);
   page.once('dialog', (d) => d.accept());
   await page.getByRole('button', { name: 'Salir', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'El reto visual de hoy' })).toBeVisible();
@@ -36,4 +36,13 @@ test('salir del reto del día vuelve al inicio', async ({ page }) => {
 test('sin comunidad elegida, un enlace directo lleva a la bienvenida', async ({ page }) => {
   await page.goto('/temas');
   await expect(page.getByLabel('Paso 1 de 3')).toBeVisible();
+});
+
+test('con comunidad ya elegida, la bienvenida no vuelve a salir aunque se abra por enlace', async ({
+  page,
+}) => {
+  await chooseAndalucia(page);
+  await page.goto('/bienvenida');
+  await expect(page.getByText(/especies? de examen/)).toBeVisible();
+  await expect(page.getByLabel('Paso 1 de 3')).toHaveCount(0);
 });

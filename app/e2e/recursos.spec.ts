@@ -92,3 +92,12 @@ test('una ficha que no existe, abierta por enlace, avisa y "Atrás" lleva a Recu
   await page.getByRole('button', { name: 'Atrás', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Todo el temario' })).toBeVisible();
 });
+
+test('un tema que no existe, abierto por enlace, tiene "Atrás" que lleva a Recursos', async ({
+  page,
+}) => {
+  await chooseAndalucia(page);
+  await page.goto('/recursos/tema/no-existe');
+  await page.getByRole('button', { name: 'Atrás', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Todo el temario' })).toBeVisible();
+});

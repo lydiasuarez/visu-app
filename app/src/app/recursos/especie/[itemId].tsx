@@ -4,17 +4,17 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { commonNames, regionNames, sharedRankText } from '@/components/format';
 import { Icon } from '@/components/Icon';
+import { goBack } from '@/components/navigation';
 import { Screen } from '@/components/Screen';
 import { SectionHead } from '@/components/SectionHead';
 import { examItems, getCatalog } from '@/core';
 import { lookalikes, sheetPosition, taxonomyRows, topicLabel } from '@/core/atlas';
+import { openSheet } from '@/features/recursos/navigation';
 import { PhotoCarousel } from '@/features/recursos/PhotoCarousel';
 import { SpeciesRow } from '@/features/recursos/SpeciesRow';
 import { TaxonomyTree } from '@/features/recursos/TaxonomyTree';
-import { openSheet } from '@/features/recursos/navigation';
 import { useStudy } from '@/session/store';
 import { colors, font, fonts, overline, spacing } from '@/theme';
-import { goBack } from '@/components/navigation';
 
 /** Ficha de una especie: fotos, nombres, taxonomía y especies parecidas. */
 export default function SpeciesSheetScreen() {
