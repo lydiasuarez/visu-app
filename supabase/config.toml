@@ -1,5 +1,5 @@
 # Configuración de la CLI de Supabase para desarrollo en local (supabase start).
-# No contiene secretos. El proyecto real (región París, eu-west-3) se enlaza
+# No contiene secretos. El proyecto real (región Irlanda, eu-west-1) se enlaza
 # con `supabase link --project-ref <ref>`; ver docs/09-base-de-datos.md.
 project_id = "visu"
 

@@ -20,7 +20,7 @@ en la nube.
 
 | Decisión | Por qué |
 | --- | --- |
-| Supabase (PostgreSQL + Auth + Storage), región París `eu-west-3` | Ya decidido. Datos dentro de la UE (RGPD). |
+| Supabase (PostgreSQL + Auth + Storage), región Irlanda `eu-west-1` | Proyecto ya creado. Datos dentro de la UE (RGPD). Se pensó en París, pero Irlanda cumple igual y la región no se puede cambiar sin recrear el proyecto. |
 | Ids de texto estables (`cestum-veneris`, `andalucia`) como claves | Son los mismos que en el JSON y en la app: no hay que traducir nada. |
 | Las especies y las fotos no se borran: se **retiran** (`published = false`) | Las respuestas antiguas de los usuarios siguen apuntando a algo que existe. |
 | Taxonomía, procedencias y problemas en columnas `jsonb` | Tienen la misma forma que en `catalog/schema/catalog.schema.json`. No se buscan por dentro, así que no hace falta partirlas en tablas. |
@@ -260,8 +260,7 @@ node tools/db/build-catalog-sql.mjs --out /tmp/publicar.sql
 psql "$SUPABASE_DB_URL" -f /tmp/publicar.sql   # carga el catálogo
 ```
 
-Antes, comprueba en el panel que la región es París (`eu-west-3`) y, si
-puedes, pasa `supabase test db` con Docker.
+Si puedes, antes pasa `supabase test db` con Docker.
 
 ## Pendiente de decidir (usuaria)
 

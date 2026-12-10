@@ -34,6 +34,6 @@ y los esquemas en `catalog/schema/`: son los que tendrá la base de datos.
 - `getCatalog()` hoy es síncrono; al pasar a servidor se cargará al arrancar,
   igual que ya se hace con las comunidades guardadas (`loadSaved`), de modo
   que las pantallas no cambian.
-- Base de datos elegida: Supabase (región París), con cuentas de usuario.
+- Base de datos elegida: Supabase (región Irlanda, UE), con cuentas de usuario.
   Diseño, migraciones y propuesta de integración en
   `docs/09-base-de-datos.md`.
