@@ -8,7 +8,7 @@ import { Icon } from '@/components/Icon';
 import { Screen } from '@/components/Screen';
 import { explainMistake, getCatalog } from '@/core';
 import { repeatMistakes, useStudy } from '@/session/store';
-import { colors, font, fonts, radius, spacing, touchMin } from '@/theme';
+import { colors, font, fonts, radius, spacing, touchMin, overline } from '@/theme';
 
 /** Resultados de la sesión: puntuación y lista de fallos. */
 export default function ResultsScreen() {
@@ -119,13 +119,7 @@ const styles = StyleSheet.create({
     color: colors.correct,
     fontFamily: fonts.bodyBold,
   },
-  section: {
-    fontSize: font.small,
-    fontFamily: fonts.bodyBold,
-    color: colors.textMuted,
-    textTransform: 'uppercase',
-    marginTop: spacing.sm,
-  },
+  section: { ...overline, marginTop: spacing.sm },
   mistake: { gap: spacing.sm },
   mistakeHeader: {
     minHeight: touchMin + 8,

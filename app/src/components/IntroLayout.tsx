@@ -1,15 +1,28 @@
 import { Image } from 'expo-image';
-import type { ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import { useEffect, useRef, type ReactNode } from 'react';
+import {
+  ScrollView,
+  StyleSheet,
+  Text,
+  useWindowDimensions,
+  View,
+  type ScrollViewInstance,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { colors, font, fonts, radius, solidShadow, spacing, touchMin } from '@/theme';
+import { colors, font, fonts, radius, solidShadow, spacing } from '@/theme';
 
 import { Icon } from './Icon';
+import { RoundIconButton } from './RoundIconButton';
 
 const APP_ICON = require('../../assets/icon.png');
 const BRAND_ICON = 38;
 const ART_SHADOW = 7;
+/** La ilustración ocupa el 40 % de la pantalla, sin bajar de 260 px. */
+const ART_RATIO = 0.4;
+const ART_MIN = 260;
+const MAP_ICON = 48;
 
 interface Props {
   /** Ilustración de arriba (foto o tarjeta). */
@@ -18,6 +31,8 @@ interface Props {
   onClose?: () => void;
   /** Botón principal, abajo del todo. */
   footer: ReactNode;
+  /** Al cambiar (p. ej. el número de paso), el contenido vuelve arriba. */
+  scrollKey?: string | number;
   children: ReactNode;
 }
 
@@ -25,28 +40,25 @@ interface Props {
  * Pantallas de bienvenida del diseño: ilustración redondeada arriba (con la
  * marca) y el texto centrado debajo, con el botón al final.
  */
-export function IntroLayout({ art, onClose, footer, children }: Props) {
+export function IntroLayout({ art, onClose, footer, scrollKey, children }: Props) {
   const { height } = useWindowDimensions();
+  const scroll = useRef<ScrollViewInstance>(null);
+  useEffect(() => {
+    scroll.current?.scrollTo({ y: 0, animated: false });
+  }, [scrollKey]);
   return (
     <SafeAreaView style={styles.safe} edges={['bottom', 'left', 'right']}>
-      <ScrollView contentContainerStyle={styles.scroll}>
-        <View style={[styles.art, { height: Math.max(height * 0.4, 260) }]}>
+      <ScrollView ref={scroll} contentContainerStyle={styles.scroll}>
+        <View style={[styles.art, { height: Math.max(height * ART_RATIO, ART_MIN) }]}>
           {art}
+          {/* Velo arriba para que la marca blanca se lea sobre cualquier foto. */}
+          <LinearGradient colors={[colors.scrim, 'transparent']} style={styles.scrim} />
           <SafeAreaView edges={['top']} style={styles.artTop}>
             <View style={styles.brand}>
               <Image source={APP_ICON} style={styles.brandIcon} accessible={false} />
               <Text style={styles.brandText}>VISU</Text>
             </View>
-            {onClose && (
-              <Pressable
-                onPress={onClose}
-                accessibilityRole="button"
-                accessibilityLabel="Cancelar"
-                style={styles.close}
-              >
-                <Icon name="close" />
-              </Pressable>
-            )}
+            {onClose && <RoundIconButton icon="close" label="Cancelar" onPress={onClose} />}
           </SafeAreaView>
         </View>
         <View style={styles.content}>{children}</View>
@@ -60,7 +72,7 @@ export function IntroLayout({ art, onClose, footer, children }: Props) {
 export function MapArt() {
   return (
     <View style={styles.map}>
-      <Icon name="target" size={48} color={colors.primaryText} />
+      <Icon name="target" size={MAP_ICON} color={colors.primaryText} />
       <Text style={styles.mapSmall}>España</Text>
       <Text style={styles.mapTitle}>Tu temario, a medida</Text>
     </View>
@@ -94,16 +106,13 @@ const styles = StyleSheet.create({
     fontFamily: fonts.titleBold,
     fontSize: font.title,
     color: colors.primaryText,
-    textShadowColor: colors.photoBackground,
-    textShadowRadius: 6,
   },
-  close: {
-    width: touchMin,
-    height: touchMin,
-    borderRadius: touchMin / 2,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.surface,
+  scrim: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    height: spacing.xxl * 3,
   },
   content: {
     alignItems: 'center',

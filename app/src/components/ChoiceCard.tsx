@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colors, font, fonts, radius, spacing, touchMin } from '@/theme';
+import { colors, font, fonts, overline, radius, spacing, touchMin } from '@/theme';
 
 import { Icon } from './Icon';
 
@@ -46,7 +46,13 @@ export function ChoiceCard({
     >
       <View style={styles.text}>
         {eyebrow && <Text style={styles.eyebrow}>{eyebrow}</Text>}
-        <Text style={[styles.title, !detail && !eyebrow && styles.titleCompact, locked && styles.titleLocked]}>
+        <Text
+          style={[
+            styles.title,
+            !detail && !eyebrow && styles.titleCompact,
+            locked && styles.titleLocked,
+          ]}
+        >
           {title}
         </Text>
         {detail && <Text style={styles.detail}>{detail}</Text>}
@@ -96,13 +102,7 @@ const styles = StyleSheet.create({
   pressed: { opacity: 0.75 },
   text: { flex: 1, gap: spacing.xs },
   title: { fontSize: font.large, fontFamily: fonts.bodyBold, color: colors.text },
-  eyebrow: {
-    fontFamily: fonts.bodyBold,
-    fontSize: font.small,
-    color: colors.textMuted,
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
-  },
+  eyebrow: overline,
   titleCompact: { fontSize: font.body, fontFamily: fonts.body },
   // Solo en controles desactivados (WCAG los exime del contraste mínimo).
   titleLocked: { color: colors.disabled },

@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Image } from 'expo-image';
 import { BackHandler, StyleSheet, Text, View } from 'react-native';
 
+import { Announcer } from '@/components/Announcer';
 import { Button } from '@/components/Button';
 import { Chip } from '@/components/Chip';
 import { IntroLayout, MapArt } from '@/components/IntroLayout';
@@ -11,7 +12,7 @@ import { RegionPicker } from '@/components/RegionPicker';
 import { Screen } from '@/components/Screen';
 import { examItems, getCatalog, toggleRegion, type Catalog } from '@/core';
 import { setRegions, useStudy } from '@/session/store';
-import { colors, font, fonts, radius, spacing } from '@/theme';
+import { colors, font, fonts, lineHeight, overline, radius, spacing } from '@/theme';
 
 /** Inicio: elegir comunidades (una o varias) y empezar a estudiar. */
 export default function HomeScreen() {
@@ -89,6 +90,9 @@ const SLIDES = [
 
 const QUESTION = '¿Dónde te presentas?';
 
+const DOT = 8;
+const DOT_ACTIVE = 28;
+
 /**
  * Bienvenida del diseño (tres pasos) y elección de comunidades. Al cambiar de
  * comunidad (`onCancel`), solo se muestra el último paso y se puede cancelar.
@@ -107,19 +111,20 @@ function RegionStep(props: {
   const slide = SLIDES[page];
   const choosing = page === last;
 
-  // El botón atrás de Android cancela el cambio en vez de salir de la app.
+  // Atrás en Android: cancela el cambio o vuelve al paso anterior, sin salir de la app.
   useEffect(() => {
-    if (!onCancel) return;
+    const back = onCancel ?? (page > 0 ? () => setPage(page - 1) : undefined);
+    if (!back) return;
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
-      onCancel();
+      back();
       return true;
     });
     return () => sub.remove();
-  }, [onCancel]);
+  }, [onCancel, page]);
 
   return (
     <IntroLayout
-      key={page}
+      scrollKey={page}
       onClose={onCancel}
       art={
         choosing ? (
@@ -144,6 +149,7 @@ function RegionStep(props: {
       {!onCancel && (
         <View
           style={styles.dots}
+          accessible
           accessibilityLabel={`Paso ${page + 1} de ${SLIDES.length}`}
           role="img"
         >
@@ -167,6 +173,10 @@ function RegionStep(props: {
           onToggle={toggle}
         />
       )}
+      {/* El botón no cambia de sitio: se anuncia el paso nuevo al lector de pantalla. */}
+      <Announcer
+        message={page > 0 && !onCancel ? `Paso ${page + 1}. ${slide.title.join('')}` : ''}
+      />
     </IntroLayout>
   );
 }
@@ -181,20 +191,14 @@ const styles = StyleSheet.create({
   },
   lead: { fontFamily: fonts.body, fontSize: font.large, color: colors.textMuted },
   photo: { flex: 1 },
-  dots: { flexDirection: 'row', gap: spacing.xs + 2, alignItems: 'center', height: spacing.xl },
-  dot: { width: 8, height: 8, borderRadius: radius.pill, backgroundColor: colors.border },
-  dotOn: { width: 28, backgroundColor: colors.primary },
-  eyebrow: {
-    fontFamily: fonts.black,
-    fontSize: font.small,
-    color: colors.primaryInk,
-    textTransform: 'uppercase',
-    letterSpacing: 1.5,
-  },
+  dots: { flexDirection: 'row', gap: spacing.sm, alignItems: 'center', height: spacing.xl },
+  dot: { width: DOT, height: DOT, borderRadius: radius.pill, backgroundColor: colors.border },
+  dotOn: { width: DOT_ACTIVE, backgroundColor: colors.primary },
+  eyebrow: { ...overline, fontFamily: fonts.black, color: colors.primaryInk },
   introTitle: {
     fontFamily: fonts.titleBold,
-    fontSize: 32,
-    lineHeight: 34,
+    fontSize: font.display,
+    lineHeight: lineHeight.display,
     color: colors.text,
     textAlign: 'center',
   },
@@ -202,19 +206,13 @@ const styles = StyleSheet.create({
   introLead: {
     fontFamily: fonts.body,
     fontSize: font.body,
-    lineHeight: 24,
+    lineHeight: lineHeight.body,
     color: colors.textMuted,
     textAlign: 'center',
     marginBottom: spacing.sm,
   },
   regions: { gap: spacing.xs },
-  caption: {
-    fontFamily: fonts.bodyBold,
-    fontSize: font.small,
-    color: colors.textMuted,
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
-  },
+  caption: overline,
   regionRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   stats: { fontFamily: fonts.body, fontSize: font.body, color: colors.textMuted },
   // Alineado con el texto: el botón de texto trae su propio margen interior.

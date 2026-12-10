@@ -46,6 +46,8 @@ export const colors = {
   disabled: '#9AA39E',
   disabledSoft: '#EEF1EF',
   photoBackground: '#0E1114',
+  /** Velo oscuro sobre fotos para que se lea el texto blanco encima. */
+  scrim: 'rgba(14, 17, 20, 0.45)',
   outside: '#DCE1E6', // fondo alrededor del "móvil" en la web
 } as const;
 
@@ -53,7 +55,18 @@ export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as cons
 
 export const radius = { sm: 8, md: 12, lg: 16, xl: 20, xxl: 28, pill: 999 } as const;
 
-export const font = { small: 13, body: 16, large: 18, title: 24, heading: 26, hero: 30 } as const;
+export const font = {
+  small: 13,
+  body: 16,
+  large: 18,
+  title: 24,
+  heading: 26,
+  hero: 30,
+  display: 32,
+} as const;
+
+/** Interlineado para textos de varias líneas. */
+export const lineHeight = { body: 24, display: 34 } as const;
 
 /** Altura mínima de cualquier elemento táctil. */
 export const touchMin = 48;
@@ -72,6 +85,15 @@ export const fonts = {
   bodyBold: 'Nunito_800ExtraBold',
   black: 'Nunito_900Black',
   italic: 'Nunito_700Bold_Italic',
+} as const;
+
+/** Etiqueta pequeña en mayúsculas sobre un título o una sección. */
+export const overline = {
+  fontFamily: fonts.bodyBold,
+  fontSize: font.small,
+  color: colors.textMuted,
+  textTransform: 'uppercase',
+  letterSpacing: 0.5,
 } as const;
 
 /** Sombra sólida inferior (efecto "botón físico") del diseño. */

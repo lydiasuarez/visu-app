@@ -13,7 +13,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useEffect } from 'react';
 
 import { PhoneFrame } from '@/components/PhoneFrame';
-import { loadSaved, useStudy } from '@/session/store';
+import { loadSaved, useReady } from '@/session/store';
 import { colors } from '@/theme';
 
 /** Navegación raíz: una pila sin cabecera nativa (cada pantalla dibuja la suya). */
@@ -27,9 +27,9 @@ export default function RootLayout() {
     Nunito_900Black,
   });
 
-  const { ready } = useStudy();
+  const ready = useReady();
   useEffect(() => {
-    loadSaved();
+    void loadSaved();
   }, []);
 
   // Sin esto, el texto aparecería un instante con la fuente del sistema, y

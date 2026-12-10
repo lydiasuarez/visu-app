@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { buttonHeight, colors, font, fonts, solidShadow, spacing, touchMin } from '@/theme';
+import { buttonHeight, colors, font, fonts, spacing } from '@/theme';
 
-import { Icon, type IconName } from './Icon';
+import type { IconName } from './Icon';
+import { RoundIconButton } from './RoundIconButton';
 
 interface Props {
   title?: string;
@@ -24,9 +25,6 @@ interface Props {
   footer?: ReactNode;
   children: ReactNode;
 }
-
-const BACK_SHADOW = 3;
-const BACK_SHADOW_PRESSED = 1;
 
 /** Contenedor común de pantalla: zona segura, cabecera propia y contenido. */
 export function Screen({
@@ -49,16 +47,7 @@ export function Screen({
       {hasHeader && (
         <View style={styles.header}>
           <View style={side}>
-            {onBack && (
-              <Pressable
-                onPress={onBack}
-                accessibilityRole="button"
-                accessibilityLabel={backLabel}
-                style={({ pressed }) => [styles.back, pressed && styles.backPressed]}
-              >
-                <Icon name={backIcon} />
-              </Pressable>
-            )}
+            {onBack && <RoundIconButton icon={backIcon} label={backLabel} onPress={onBack} />}
           </View>
           {center ? (
             <View style={styles.center}>{center}</View>
@@ -97,21 +86,6 @@ const styles = StyleSheet.create({
   sideFit: { justifyContent: 'center' },
   sideRight: { alignItems: 'flex-end' },
   center: { flex: 1, paddingHorizontal: spacing.md, justifyContent: 'center' },
-  back: {
-    width: touchMin,
-    height: touchMin,
-    borderRadius: touchMin / 2,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.surface,
-    borderWidth: 2,
-    borderColor: colors.border,
-    ...solidShadow(BACK_SHADOW),
-  },
-  backPressed: {
-    transform: [{ translateY: BACK_SHADOW - BACK_SHADOW_PRESSED }],
-    ...solidShadow(BACK_SHADOW_PRESSED),
-  },
   title: {
     flex: 1,
     textAlign: 'center',

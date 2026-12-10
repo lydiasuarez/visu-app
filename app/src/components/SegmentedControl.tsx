@@ -2,6 +2,8 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { colors, font, fonts, radius, solidShadow, spacing, touchMin } from '@/theme';
 
+import { Icon } from './Icon';
+
 interface Props<T extends string> {
   /** Nombre accesible del grupo. */
   label: string;
@@ -30,6 +32,7 @@ export function SegmentedControl<T extends string>({ label, options, value, onCh
             aria-checked={on}
             style={[styles.segment, on && styles.segmentOn]}
           >
+            {on && <Icon name="check" size={18} color={colors.primaryInk} />}
             <Text style={[styles.text, on && styles.textOn]}>{o.label}</Text>
           </Pressable>
         );
@@ -48,11 +51,20 @@ const styles = StyleSheet.create({
   segment: {
     flex: 1,
     minHeight: touchMin,
+    flexDirection: 'row',
+    gap: spacing.xs,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: radius.pill,
+    borderWidth: 2,
+    borderColor: 'transparent',
   },
-  segmentOn: { backgroundColor: colors.surface, ...solidShadow(2) },
+  // La elegida no se distingue solo por el color: borde verde y marca.
+  segmentOn: {
+    backgroundColor: colors.primarySoft,
+    borderColor: colors.primaryInk,
+    ...solidShadow(2, colors.primaryBorder),
+  },
   text: { fontSize: font.body, fontFamily: fonts.bodyBold, color: colors.textMuted },
   textOn: { color: colors.primaryInk },
 });

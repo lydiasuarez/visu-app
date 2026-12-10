@@ -58,3 +58,16 @@ test('la comunidad elegida se recuerda al recargar la página', async ({ page })
   await page.reload();
   await expect(page.getByText('Elige un tema o estudia un bloque entero.')).toBeVisible();
 });
+
+test('al volver a abrir la app no repite la bienvenida', async ({ page }) => {
+  await chooseAndalucia(page);
+  await page.reload();
+  await expect(page.getByText(/especies? de examen/)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Continuar' })).toHaveCount(0);
+});
+
+test('con datos guardados rotos se empieza de cero, sin pantalla en blanco', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('visu.regionIds', '{roto'));
+  await page.goto('/');
+  await expect(page.getByLabel('Paso 1 de 3')).toBeVisible();
+});

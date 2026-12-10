@@ -41,11 +41,29 @@ let state: StudyState = { ready: false, regionIds: [], session: null };
 const REGIONS_KEY = 'visu.regionIds';
 let loading: Promise<void> | null = null;
 
-/** Lee las comunidades guardadas (una sola vez). Si falla, se empieza sin ellas. */
+/** Si el almacenamiento no responde en este tiempo, se empieza sin lo guardado. */
+const LOAD_TIMEOUT_MS = 2000;
+
+/**
+ * Lee las comunidades guardadas (una sola vez). Pase lo que pase (error,
+ * datos rotos o sin respuesta), al terminar la app queda lista: nunca en blanco.
+ */
 export function loadSaved(): Promise<void> {
-  loading ??= AsyncStorage.getItem(REGIONS_KEY)
-    .catch(() => null)
-    .then((raw) => setState({ ready: true, regionIds: parseSavedRegions(getCatalog(), raw) }));
+  loading ??= (async () => {
+    let regionIds: string[] = [];
+    try {
+      const timeout = new Promise<null>((resolve) =>
+        setTimeout(() => resolve(null), LOAD_TIMEOUT_MS),
+      );
+      const raw = await Promise.race([AsyncStorage.getItem(REGIONS_KEY), timeout]);
+      regionIds = parseSavedRegions(getCatalog(), raw);
+    } catch {
+      // Sin datos guardados: se vuelve a pedir la comunidad.
+    } finally {
+      // Si ya eligió algo mientras tanto, no se pisa.
+      if (!state.ready) setState({ ready: true, regionIds });
+    }
+  })();
   return loading;
 }
 let nextSessionId = 1;
@@ -63,6 +81,15 @@ function subscribe(listener: () => void): () => void {
 
 function getSnapshot(): StudyState {
   return state;
+}
+
+/** Solo si ya se leyó lo guardado (para no repintar la raíz con cada cambio). */
+export function useReady(): boolean {
+  return useSyncExternalStore(subscribe, getReady, getReady);
+}
+
+function getReady(): boolean {
+  return state.ready;
 }
 
 /** Hook de lectura del estado. */

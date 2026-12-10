@@ -69,8 +69,17 @@ describe('toggleRegion', () => {
 });
 
 describe('parseSavedRegions', () => {
-  it('recupera lo guardado y descarta lo roto o lo que ya no existe', () => {
-    expect(parseSavedRegions(catalog, JSON.stringify([REGION, 'nowhere']))).toEqual([REGION]);
+  const regions = [{ id: 'andalucia' }, { id: 'aragon' }] as typeof catalog.regions;
+  const two = { ...catalog, regions };
+
+  it('recupera lo guardado en el orden del catálogo, sin repetidos ni basura', () => {
+    expect(
+      parseSavedRegions(two, JSON.stringify(['aragon', 1, null, 'andalucia', 'aragon'])),
+    ).toEqual(['andalucia', 'aragon']);
+    expect(parseSavedRegions(two, JSON.stringify([REGION, 'nowhere']))).toEqual([REGION]);
+  });
+
+  it('sin nada guardado o con datos rotos, empieza sin comunidades', () => {
     expect(parseSavedRegions(catalog, null)).toEqual([]);
     expect(parseSavedRegions(catalog, '{roto')).toEqual([]);
     expect(parseSavedRegions(catalog, '"andalucia"')).toEqual([]);

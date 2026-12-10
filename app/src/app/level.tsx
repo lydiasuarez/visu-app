@@ -9,7 +9,7 @@ import { Screen } from '@/components/Screen';
 import { SegmentedControl } from '@/components/SegmentedControl';
 import { examItems, getCatalog, type FeedbackMode } from '@/core';
 import { startSession, useStudy, type ChoiceLevel } from '@/session/store';
-import { colors, font, fonts, radius, spacing, touchMin } from '@/theme';
+import { colors, font, fonts, radius, spacing, touchMin, overline } from '@/theme';
 
 const LEVELS: { level: 1 | 2 | 3 | 4; name: string; detail: string; enabled: boolean }[] = [
   { level: 1, name: 'Fácil', detail: '4 opciones muy diferentes', enabled: true },
@@ -126,13 +126,7 @@ export default function LevelScreen() {
 
 const styles = StyleSheet.create({
   group: { gap: spacing.md },
-  section: {
-    fontSize: font.small,
-    fontFamily: fonts.bodyBold,
-    color: colors.textMuted,
-    textTransform: 'uppercase',
-    marginTop: spacing.sm,
-  },
+  section: { ...overline, marginTop: spacing.sm },
   pressed: { opacity: 0.75 },
   sizes: { flexDirection: 'row', gap: spacing.sm },
   size: {
