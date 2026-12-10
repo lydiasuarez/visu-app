@@ -19,6 +19,9 @@ export function cleanCode(text: string): string {
 
 export const isCompleteCode = (code: string) => cleanCode(code).length === CODE_LENGTH;
 
+/** Minutos que sirve un código (Supabase: mailer_otp_exp = 600 s, ver docs/09). */
+export const CODE_MINUTES = 10;
+
 /** Supabase deja pedir un código por minuto para el mismo email. */
 export const RESEND_SECONDS = 60;
 

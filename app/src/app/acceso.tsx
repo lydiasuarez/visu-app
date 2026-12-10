@@ -8,6 +8,7 @@ import { IconArt, IntroLayout, IntroText } from '@/components/IntroLayout';
 import { TextField } from '@/components/TextField';
 import {
   CODE_LENGTH,
+  CODE_MINUTES,
   RESEND_SECONDS,
   authErrorMessage,
   cleanCode,
@@ -147,7 +148,7 @@ export default function AccessScreen() {
         <IntroText
           eyebrow="Revisa tu email"
           title={['Escribe el ', 'código', '']}
-          lead={`Te lo hemos enviado a ${email.trim()}. Puede tardar un minuto: mira también en el correo no deseado. Sirve durante una hora.`}
+          lead={`Te lo hemos enviado a ${email.trim()}. Puede tardar un minuto: mira también en el correo no deseado. Sirve durante ${CODE_MINUTES} minutos.`}
         />
       ) : (
         <IntroText

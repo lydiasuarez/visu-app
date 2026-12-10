@@ -32,6 +32,7 @@ export { RANKS, RANK_LABELS_ES, sharedDepth, type Rank } from './taxonomy';
 export { mulberry32, shuffle } from './rng';
 export {
   CODE_LENGTH,
+  CODE_MINUTES,
   DELETE_ACCOUNT_WARNING,
   RESEND_SECONDS,
   authErrorMessage,

@@ -52,7 +52,9 @@ test('cuenta nueva: errores en español, código por email y después la bienven
   await page.getByLabel('Tu email').fill('  Ana@Correo.es ');
   await page.getByRole('button', { name: 'Enviarme un código' }).click();
   await expect(title(page, 'Escribe el código')).toBeVisible();
-  await expect(page.getByText(/Te lo hemos enviado a Ana@Correo\.es\./)).toBeVisible();
+  await expect(
+    page.getByText(/Te lo hemos enviado a Ana@Correo\.es\..*Sirve durante 10 minutos\./),
+  ).toBeVisible();
   const otp = fake.calls.find((c) => c.path === '/auth/v1/otp');
   expect(otp?.body).toMatchObject({ email: 'ana@correo.es', create_user: true });
 
