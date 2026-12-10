@@ -28,7 +28,7 @@ additional_redirect_urls = ["visu://**", "http://localhost:8081/**"]
 enable_signup = true
 
 [auth.email]
-enable_signup = true
+enabled = true
 enable_confirmations = true
 
 [storage]

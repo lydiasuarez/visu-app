@@ -300,7 +300,26 @@ lo que necesitan ya existe en `session/account.ts`:
 - **Authentication → SMTP Settings:** un SMTP propio (Resend o Brevo, ver
   «Coste»). Sin él, solo te llegarán códigos a ti.
 
-## Aplicar al proyecto de Supabase (cuando lo decidas)
+## Aplicar al proyecto de Supabase
+
+**Hecho el 10/12/2026** en `visu_project` (Irlanda, PostgreSQL 17): las 10
+migraciones, el catálogo (versión 1: 62 especies) y las 78 fotos en el bucket
+`catalog-images`. Comprobado con la clave pública: sin cuenta se lee el
+catálogo y todo lo demás se rechaza.
+
+Para repetirlo, por ejemplo con migraciones nuevas, la CLI va en `tools/db`
+y usa la clave de acceso guardada en `app/.env`:
+
+```bash
+export SUPABASE_ACCESS_TOKEN=…            # clave de acceso (sbp_…), nunca en git
+CLI=tools/db/node_modules/.bin/supabase
+$CLI link --project-ref qriddmyhuqhuxopqfaey
+$CLI db push --remote --dry-run           # ensayo: qué se aplicaría
+node tools/db/build-catalog-sql.mjs && $CLI db push --remote --include-seed
+$CLI storage cp -r catalog/images ss:///catalog-images/images --remote --experimental
+```
+
+### Antes, en la versión inicial (referencia)
 
 En tu ordenador, con la CLI de Supabase instalada, desde la raíz del repositorio:
 
