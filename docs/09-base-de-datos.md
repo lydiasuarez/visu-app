@@ -306,9 +306,17 @@ lo que necesitan ya existe en `session/account.ts`:
 
 - **Authentication → Email Templates:** en **Magic Link** (cuentas que ya
   existen) y en **Confirm signup** (cuentas nuevas), incluir el código con
-  `{{ .Token }}`. Por ejemplo: «Tu código para entrar en VISU es
-  {{ .Token }}». Si no, el correo solo trae un enlace y desde el móvil no se
-  puede entrar.
+  `{{ .Token }}`. Si no, el correo solo trae un enlace y desde el móvil no se
+  puede entrar. El código va **en el asunto y al principio del texto**: así el
+  móvil (iOS y Android) lo propone solo al escribirlo. Asunto de las dos:
+  `Tu código de VISU: {{ .Token }}`. Primera línea del texto:
+  `<p>Tu código de VISU: <strong>{{ .Token }}</strong></p>`.
+- **Authentication → Sign In / Providers → Email:** «Email OTP Length» = **6**
+  (la app pide 6 cifras; Supabase trae 8) y «Email OTP Expiration» = 600
+  segundos (10 minutos).
+- **Authentication → URL Configuration:** «Site URL» = `http://localhost:8081`
+  mientras se prueba en la web (Supabase trae `localhost:3000`, que no existe)
+  y en «Redirect URLs» `visu://**` y `http://localhost:8081/**`.
 - **Authentication → SMTP Settings:** un SMTP propio (Resend o Brevo, ver
   «Coste»). Sin él, solo te llegarán códigos a ti.
 
