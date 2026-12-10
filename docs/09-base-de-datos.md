@@ -320,6 +320,11 @@ Decidido el 10/12/2026: acceso con código por email, cuenta obligatoria e
 integración aprobada.
 
 1. Configurar el SMTP y la plantilla del email en el panel (ver arriba).
-2. Más adelante: exportar los datos del usuario (portabilidad, RGPD art. 20)
+2. **Idea en pausa (10/12/2026): una demo antes de registrarse**, para ver
+   cómo se usa la app sin cuenta. Encaja con lo hecho: sin cuenta no se guarda
+   ni se sube nada (`saveFinishedSession` solo encola con sesión iniciada),
+   así que la demo podría ser un test corto con el catálogo empaquetado.
+   Falta decidir qué incluye.
+3. Más adelante: exportar los datos del usuario (portabilidad, RGPD art. 20)
    y redactar la política de privacidad, aceptando también el acuerdo de
    tratamiento de datos (DPA) de Supabase.
