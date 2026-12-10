@@ -9,6 +9,7 @@ App móvil (Expo / React Native, carpeta `app/`) para opositores que entrenan la
   - Estado: `app/src/session/store.ts`.
   - Componentes de interfaz: `app/src/components/` (`Screen`, `Button`, `OptionButton`, `Chip`, `QuizPhoto`, `FeedbackPanel`…).
   - Colores, espaciados, radios y fuentes: `app/src/theme.ts`. No escribas colores ni tamaños a mano en las pantallas.
+- **Colores:** antes de crear o cambiar cualquier pantalla o componente, lee `docs/paletas.md` (paleta en uso, reglas de uso y paletas ya descartadas). Los colores solo se definen en `theme.ts` y se importan de ahí (`colors.*`); lo comprueba `app/src/__tests__/colors.test.ts`. Un color nuevo se añade a `theme.ts` y a la tabla de `docs/paletas.md`.
 - Prefiere **ampliar** un componente existente (una prop o variante nueva) antes que crear otro parecido.
 - Si un trozo de código se repite en dos sitios, extráelo a un componente o función compartida.
 - La lógica va en `core/` (TypeScript puro, sin React Native) para poder probarla; las pantallas de `src/app/` solo la usan.

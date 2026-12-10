@@ -203,6 +203,22 @@ def encode_image(data: bytes) -> tuple[bytes, int, int, str]:
 # ---------------------------------------------------------------- carga de staging
 
 
+# Filos que el temario escribe en latín: en la app van en español, como el resto.
+PHYLUM_ES = {"Porifera": "Poríferos"}
+
+
+def phylum_es(name: str | None) -> str | None:
+    """Nombre en español de un filo ("Porifera" → "Poríferos"); el resto, igual."""
+    return PHYLUM_ES.get(name, name) if name else name
+
+
+def _spanish_phyla(fichas: list[dict[str, Any]], index: dict[str, Any] | None) -> None:
+    for f in fichas:
+        f["phylum_es"] = phylum_es(f.get("phylum_es"))
+    for p in (index or {}).get("phyla", []):
+        p["name"] = phylum_es(p.get("name"))
+
+
 @dataclass
 class _Doc:
     slug: str
@@ -227,6 +243,7 @@ def _load_docs(staging_dir: Path, report: PublishReport) -> list[_Doc]:
             report.warnings.append(f"{d.name}: falta gbif.json")
         index_path = d / "indice.json"
         index = _read_json(index_path) if index_path.is_file() else None
+        _spanish_phyla(fichas, index)
         docs.append(_Doc(nfc(d.name), d, sorted(fichas, key=lambda f: f["id"]), gbif, index))
     return docs
 

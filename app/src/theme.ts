@@ -3,6 +3,9 @@
  * interfaz. Paleta "Verde C + rosa bebé": verde como color principal, rosa
  * bebé para lo destacado y amarillo mantequilla para rachas y logros.
  *
+ * Antes de tocar colores, ver docs/paletas.md (paleta en uso, reglas y
+ * paletas ya descartadas). Ningún otro archivo escribe colores a mano.
+ *
  * Los colores `*Ink` son las versiones oscuras para usar como texto (cumplen
  * WCAG AA, 4,5:1, sobre su fondo; ver src/__tests__/theme.test.ts).
  */
@@ -48,6 +51,8 @@ export const colors = {
   photoBackground: '#0E1114',
   /** Velo oscuro sobre fotos para que se lea el texto blanco encima. */
   scrim: 'rgba(14, 17, 20, 0.45)',
+  /** Sombra del marco de "móvil" en la web. */
+  frameShadow: 'rgba(20, 32, 43, 0.18)',
   outside: '#DCE1E6', // fondo alrededor del "móvil" en la web
 } as const;
 

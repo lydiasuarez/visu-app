@@ -33,7 +33,7 @@ test('si se piden más preguntas de las que hay, avisa y usa todas las especies'
   page,
 }) => {
   await openTopics(page);
-  const row = page.getByRole('button', { name: /^Porifera\. \d+ especies?$/ });
+  const row = page.getByRole('button', { name: /^Poríferos\. \d+ especies?$/ });
   const available = Number((await row.getAttribute('aria-label'))?.match(/(\d+) especies?$/)?.[1]);
   expect(available).toBeLessThan(30);
   await row.click();

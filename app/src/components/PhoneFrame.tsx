@@ -40,6 +40,6 @@ const styles = StyleSheet.create({
     borderLeftWidth: StyleSheet.hairlineWidth,
     borderRightWidth: StyleSheet.hairlineWidth,
     borderColor: colors.border,
-    boxShadow: '0 0 32px rgba(20, 32, 43, 0.18)',
+    boxShadow: `0 0 32px ${colors.frameShadow}`,
   },
 });

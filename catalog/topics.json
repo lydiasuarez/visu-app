@@ -21,8 +21,8 @@
     "order": 2
   },
   {
-    "id": "animales-i-porifera",
-    "name": "Porifera",
+    "id": "animales-i-poriferos",
+    "name": "Poríferos",
     "block": "animales",
     "parent_id": "animales-i",
     "order": 1

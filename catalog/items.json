@@ -313,14 +313,14 @@
       "genus": "Aplysina"
     },
     "taxonomy_es": {
-      "phylum": "Porifera",
+      "phylum": "Poríferos",
       "class": "Demosponjas",
       "order": "Veróngidos",
       "family": "Aplysinidae"
     },
     "gbif_key": 2239334,
     "topic_ids": [
-      "animales-i-porifera"
+      "animales-i-poriferos"
     ],
     "regions": [
       "andalucia"
@@ -768,14 +768,14 @@
       "genus": "Clathrina"
     },
     "taxonomy_es": {
-      "phylum": "Porifera",
+      "phylum": "Poríferos",
       "class": "Calcárea",
       "order": "Clatrinidos",
       "family": "Clathrinidaes"
     },
     "gbif_key": 5180465,
     "topic_ids": [
-      "animales-i-porifera"
+      "animales-i-poriferos"
     ],
     "regions": [
       "andalucia"
@@ -823,14 +823,14 @@
       "genus": "Cliona"
     },
     "taxonomy_es": {
-      "phylum": "Porifera",
+      "phylum": "Poríferos",
       "class": "Demosponjas",
       "order": "Adroméridos",
       "family": "Clionaidae"
     },
     "gbif_key": 5183631,
     "topic_ids": [
-      "animales-i-porifera"
+      "animales-i-poriferos"
     ],
     "regions": [
       "andalucia"
@@ -1240,14 +1240,14 @@
       "genus": "Euplectella"
     },
     "taxonomy_es": {
-      "phylum": "Porifera",
+      "phylum": "Poríferos",
       "class": "Hexactinélidos",
       "order": "Lisacinósidos",
       "family": "Euplectellidae"
     },
     "gbif_key": 5180237,
     "topic_ids": [
-      "animales-i-porifera"
+      "animales-i-poriferos"
     ],
     "regions": [
       "andalucia"
@@ -1386,14 +1386,14 @@
       "genus": "Halichondria"
     },
     "taxonomy_es": {
-      "phylum": "Porifera",
+      "phylum": "Poríferos",
       "class": "Demosponjas",
       "order": "Halicóndridos",
       "family": "Halichondriidae"
     },
     "gbif_key": 2249942,
     "topic_ids": [
-      "animales-i-porifera"
+      "animales-i-poriferos"
     ],
     "regions": [
       "andalucia"
@@ -1526,14 +1526,14 @@
       "genus": "Hippospongia"
     },
     "taxonomy_es": {
-      "phylum": "Porifera",
+      "phylum": "Poríferos",
       "class": "Demosponjas",
       "order": "Dictiocerátidos",
       "family": "Spongiidae"
     },
     "gbif_key": 2238339,
     "topic_ids": [
-      "animales-i-porifera"
+      "animales-i-poriferos"
     ],
     "regions": [
       "andalucia"
@@ -1823,14 +1823,14 @@
       "genus": "Oscarella"
     },
     "taxonomy_es": {
-      "phylum": "Porifera",
+      "phylum": "Poríferos",
       "class": "Demosponjas",
       "order": "Homosclerofóridas",
       "family": "Oscarellidae"
     },
     "gbif_key": 2244594,
     "topic_ids": [
-      "animales-i-porifera"
+      "animales-i-poriferos"
     ],
     "regions": [
       "andalucia"
@@ -2503,14 +2503,14 @@
       "genus": "Spongia"
     },
     "taxonomy_es": {
-      "phylum": "Porifera",
+      "phylum": "Poríferos",
       "class": "Demosponjas",
       "order": "Dictiocerátidos",
       "family": "Spongiidae"
     },
     "gbif_key": 8234398,
     "topic_ids": [
-      "animales-i-porifera"
+      "animales-i-poriferos"
     ],
     "regions": [
       "andalucia"
@@ -2549,14 +2549,14 @@
       "genus": "Suberites"
     },
     "taxonomy_es": {
-      "phylum": "Porifera",
+      "phylum": "Poríferos",
       "class": "Demosponjas",
       "order": "Adroméridos",
       "family": "Suberitidae"
     },
     "gbif_key": 2251254,
     "topic_ids": [
-      "animales-i-porifera"
+      "animales-i-poriferos"
     ],
     "regions": [
       "andalucia"
@@ -2593,14 +2593,14 @@
       "genus": "Sycon"
     },
     "taxonomy_es": {
-      "phylum": "Porifera",
+      "phylum": "Poríferos",
       "class": "Calcárea",
       "order": "Leucosolénidos",
       "family": "Sycettidae"
     },
     "gbif_key": 2237798,
     "topic_ids": [
-      "animales-i-porifera"
+      "animales-i-poriferos"
     ],
     "regions": [
       "andalucia"
@@ -2731,14 +2731,14 @@
       "genus": "Tethya"
     },
     "taxonomy_es": {
-      "phylum": "Porifera",
+      "phylum": "Poríferos",
       "class": "Demosponjas",
       "order": "Adroméridos",
       "family": "Tethydae"
     },
     "gbif_key": 5183451,
     "topic_ids": [
-      "animales-i-porifera"
+      "animales-i-poriferos"
     ],
     "regions": [
       "andalucia"

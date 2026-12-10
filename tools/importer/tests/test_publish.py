@@ -8,7 +8,13 @@ from pathlib import Path
 from PIL import Image as PILImage
 from PIL import ImageDraw
 
-from visu_importer.publish import doc_topic_from_source, publish, slugify, split_answer
+from visu_importer.publish import (
+    doc_topic_from_source,
+    phylum_es,
+    publish,
+    slugify,
+    split_answer,
+)
 
 DOC = "visu-animales-ii-test"
 SOURCE = "Visu. Animales II. Ctenóforos y Platelmintos.pdf"
@@ -107,6 +113,9 @@ def test_helpers():
     assert split_answer("Meandrina sp.").epithet is None
     assert split_answer("Cestum veneris").epithet == "veneris"
     assert split_answer("Abc def ghi").epithet is None
+    assert phylum_es("Porifera") == "Poríferos"
+    assert phylum_es("Cnidarios") == "Cnidarios"
+    assert phylum_es(None) is None
     assert doc_topic_from_source("Visu. Animales II. Ctenóforos, Platelmintos y Anélidos.pdf") == (
         "animales-ii", "Animales II: Ctenóforos, Platelmintos y Anélidos", 2)
 
@@ -248,3 +257,19 @@ def test_dry_run(tmp_path):
     rep = publish(staging, catalog, dry_run=True)
     assert rep.ok and rep.exam == 1
     assert not catalog.exists()
+
+
+def test_phylum_in_latin_is_published_in_spanish(tmp_path):
+    staging = make_staging(tmp_path)
+    for name in ("fichas.json", "indice.json"):
+        path = staging / DOC / name
+        path.write_text(path.read_text("utf-8").replace("Platelmintos", "Porifera"), "utf-8")
+    catalog = tmp_path / "catalog"
+    assert publish(staging, catalog).ok
+
+    topics = {t["id"]: t for t in json.loads((catalog / "topics.json").read_text("utf-8"))}
+    assert topics["animales-ii-poriferos"]["name"] == "Poríferos"
+    assert "animales-ii-porifera" not in topics
+    mea = _items(catalog)["meandrina-sp"]
+    assert mea["topic_ids"] == ["animales-ii-poriferos"]
+    assert mea["taxonomy_es"]["phylum"] == "Poríferos"

@@ -64,7 +64,6 @@ export default function RootLayout() {
           <Stack.Protected guard={!hasRegions} redirectTo="/">
             <Stack.Screen name="bienvenida" />
           </Stack.Protected>
-          <Stack.Screen name="design" />
         </Stack>
       </PhoneFrame>
     </SafeAreaProvider>
