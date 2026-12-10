@@ -12,6 +12,7 @@ import { useSyncExternalStore } from 'react';
 import {
   buildChoiceQuestion,
   buildDailyQuestion,
+  buildDemoSession,
   buildSession,
   examItems,
   getCatalog,
@@ -170,7 +171,8 @@ export function getUserId(): string | null {
   return state.userId;
 }
 
-function getEmail(): string | null {
+/** Email de la cuenta con sesión iniciada (null = ninguna o sin email). */
+export function getEmail(): string | null {
   return state.email;
 }
 
@@ -223,6 +225,28 @@ export function startSession(params: {
       topicId: params.topicId,
       level: params.level,
       feedback: params.feedback,
+      questions,
+      results: [],
+    },
+  });
+  return questions.length;
+}
+
+/**
+ * Demo antes de registrarse: 5 preguntas fáciles con corrección al momento.
+ * No se guarda en ningún sitio (ni en el móvil ni en la nube).
+ */
+export function startDemo(): number {
+  const { regionIds, questions } = buildDemoSession(getCatalog());
+  setState({
+    session: {
+      id: nextSessionId++,
+      uuid: uuidV4(),
+      startedAt: Date.now(),
+      origin: 'demo',
+      regionIds,
+      level: 1,
+      feedback: 'immediate',
       questions,
       results: [],
     },

@@ -144,13 +144,17 @@ export function onAuthChange(
   return () => data.subscription.unsubscribe();
 }
 
-/** Envía un código de acceso al email (crea la cuenta si no existe). */
-export async function sendEmailCode(email: string): Promise<AuthResult> {
+/**
+ * Envía un código de acceso al email (crea la cuenta si no existe).
+ * `captchaToken`: solo cuando se active la protección contra bots en Supabase
+ * (Cloudflare Turnstile, ver docs/09-base-de-datos.md); hasta entonces, sin él.
+ */
+export async function sendEmailCode(email: string, captchaToken?: string): Promise<AuthResult> {
   const supabase = db();
   if (!supabase) return OFFLINE;
   const { error } = await supabase.auth.signInWithOtp({
     email,
-    options: { shouldCreateUser: true },
+    options: { shouldCreateUser: true, ...(captchaToken ? { captchaToken } : {}) },
   });
   return error ? authFailure(error) : { ok: true };
 }
@@ -177,6 +181,14 @@ export async function deleteAccountRemote(): Promise<boolean> {
 }
 
 // ------------------------------------------------------------- datos del usuario
+
+/** Todo lo que la nube guarda de esta cuenta (export_my_data). null: no se pudo. */
+export async function fetchMyData(): Promise<unknown> {
+  const supabase = db();
+  if (!supabase) return null;
+  const { data, error } = await supabase.rpc('export_my_data').abortSignal(timeoutSignal(30000));
+  return error ? null : data;
+}
 
 /** Comunidades guardadas en la cuenta (null: no se pudo leer). */
 export async function fetchUserRegions(): Promise<string[] | null> {

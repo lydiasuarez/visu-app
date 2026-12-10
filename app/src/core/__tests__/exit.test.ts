@@ -16,4 +16,9 @@ describe('sessionExit', () => {
   it('una práctica sin tema (reto rápido) vuelve a Practicar', () => {
     expect(sessionExit('practice')).toEqual({ route: '/practicar', label: 'Volver a practicar' });
   });
+
+  it('la demo (sin cuenta) acaba en crear la cuenta', () => {
+    expect(sessionExit('demo')).toEqual({ route: '/acceso', label: 'Crear mi cuenta' });
+    expect(sessionExit('demo', 'aves')).toEqual({ route: '/acceso', label: 'Crear mi cuenta' });
+  });
 });

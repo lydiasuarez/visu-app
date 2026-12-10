@@ -3,17 +3,20 @@
  * cuenta. Lo usarán las pantallas de acceso y de perfil (ver
  * docs/09-base-de-datos.md, «Pantallas pendientes»).
  */
+import { buildDataExport, type DataExportFile } from '@/core/dataExport';
+
 import { flushOutbox, pendingSessions } from './cloud';
 import {
   deleteAccountRemote,
+  fetchMyData,
   sendEmailCode,
   signOutRemote,
   verifyEmailCode,
   type AuthResult,
 } from './remote';
-import { clearUserState, getUserId } from './store';
+import { clearUserState, getEmail, getUserId } from './store';
 
-export type { AuthResult };
+export type { AuthResult, DataExportFile };
 export { useAccount } from './store';
 
 /** Tiempo máximo para subir lo pendiente al cerrar sesión. */
@@ -21,9 +24,12 @@ const SIGN_OUT_FLUSH_MS = 8000;
 
 const normalizeEmail = (email: string) => email.trim().toLowerCase();
 
-/** Paso 1 del acceso: envía un código al email (crea la cuenta si no existe). */
-export function requestEmailCode(email: string): Promise<AuthResult> {
-  return sendEmailCode(normalizeEmail(email));
+/**
+ * Paso 1 del acceso: envía un código al email (crea la cuenta si no existe).
+ * `captchaToken`: solo con la protección contra bots activada (docs/09).
+ */
+export function requestEmailCode(email: string, captchaToken?: string): Promise<AuthResult> {
+  return sendEmailCode(normalizeEmail(email), captchaToken);
 }
 
 /** Paso 2 del acceso: comprueba el código. Al acertar, la sesión queda iniciada. */
@@ -62,4 +68,26 @@ export async function deleteAccount(): Promise<boolean> {
   await clearUserState();
   signOutRemote().catch(() => {});
   return true;
+}
+
+export interface MyDataExport {
+  file: DataExportFile;
+  /** Sesiones que siguen en el móvil sin subir: no van en el archivo (avisar). */
+  unsent: number;
+}
+
+/**
+ * «Descargar mis datos» (RGPD): primero intenta subir lo pendiente, para que
+ * vaya todo, y luego pide a la nube lo de esta cuenta. Devuelve el archivo
+ * (nombre y texto JSON) para guardarlo o compartirlo, o null si no se pudo
+ * (sin conexión). Puede tardar hasta unos 40 s: la pantalla debe mostrar que
+ * está trabajando.
+ */
+export async function exportMyData(): Promise<MyDataExport | null> {
+  const userId = getUserId();
+  if (!userId) return null;
+  const unsent = await uploadPending();
+  const raw = await fetchMyData().catch(() => null);
+  const file = buildDataExport(raw, { id: userId, email: getEmail() });
+  return file ? { file, unsent } : null;
 }
