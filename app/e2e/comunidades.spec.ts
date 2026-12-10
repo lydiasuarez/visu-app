@@ -45,3 +45,13 @@ test('cambiar comunidades se puede cancelar sin perder la selección', async ({ 
   await expect(page.getByText('Andalucía', { exact: true })).toBeVisible();
   await expect(page.getByText(/especies? de examen/)).toBeVisible();
 });
+
+test('la comunidad elegida se recuerda al recargar la página', async ({ page }) => {
+  await chooseAndalucia(page);
+  await page.getByText('Estudiar', { exact: true }).click();
+  await expect(page.getByText('Elige un tema o estudia un bloque entero.')).toBeVisible();
+
+  // Antes, recargar aquí devolvía al selector de comunidades.
+  await page.reload();
+  await expect(page.getByText('Elige un tema o estudia un bloque entero.')).toBeVisible();
+});

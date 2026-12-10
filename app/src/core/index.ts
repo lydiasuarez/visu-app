@@ -4,6 +4,7 @@ export { getCatalog, getImageSource } from './bundled';
 export {
   examItems,
   getItem,
+  parseSavedRegions,
   toggleRegion,
   topicTree,
   topicDescendants,

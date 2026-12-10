@@ -1,11 +1,19 @@
 /**
- * Estado de estudio en memoria (sin persistencia: llegará en la Etapa 4).
- * Un store a nivel de módulo + useSyncExternalStore: no hace falta Provider y
+ * Estado de estudio. Las comunidades elegidas se guardan en el dispositivo
+ * (sobreviven a recargar la página o cerrar la app); la sesión, no. Un store a nivel de módulo + useSyncExternalStore: no hace falta Provider y
  * cualquier pantalla puede leerlo o modificarlo.
  */
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useSyncExternalStore } from 'react';
 
-import { buildChoiceQuestion, buildSession, examItems, getCatalog, setResultAt } from '@/core';
+import {
+  buildChoiceQuestion,
+  buildSession,
+  examItems,
+  getCatalog,
+  parseSavedRegions,
+  setResultAt,
+} from '@/core';
 import type { ChoiceQuestion, FeedbackMode, QuestionResult } from '@/core/types';
 
 export type ChoiceLevel = 1 | 2;
@@ -21,12 +29,25 @@ export interface StudySession {
 }
 
 interface StudyState {
+  /** false hasta leer lo guardado: antes no se sabe si ya eligió comunidades. */
+  ready: boolean;
   /** Comunidades a las que se presenta (vacío = aún sin elegir). */
   regionIds: string[];
   session: StudySession | null;
 }
 
-let state: StudyState = { regionIds: [], session: null };
+let state: StudyState = { ready: false, regionIds: [], session: null };
+
+const REGIONS_KEY = 'visu.regionIds';
+let loading: Promise<void> | null = null;
+
+/** Lee las comunidades guardadas (una sola vez). Si falla, se empieza sin ellas. */
+export function loadSaved(): Promise<void> {
+  loading ??= AsyncStorage.getItem(REGIONS_KEY)
+    .catch(() => null)
+    .then((raw) => setState({ ready: true, regionIds: parseSavedRegions(getCatalog(), raw) }));
+  return loading;
+}
 let nextSessionId = 1;
 const listeners = new Set<() => void>();
 
@@ -55,6 +76,8 @@ export function setRegions(regionIds: string[]): void {
     regionIds.length === state.regionIds.length &&
     regionIds.every((id) => state.regionIds.includes(id));
   setState(same ? { regionIds } : { regionIds, session: null });
+  // Si no se puede guardar, la app sigue funcionando; solo se pedirá otra vez.
+  AsyncStorage.setItem(REGIONS_KEY, JSON.stringify(regionIds)).catch(() => {});
 }
 
 function onlyChoice(questions: ReturnType<typeof buildSession>): ChoiceQuestion[] {

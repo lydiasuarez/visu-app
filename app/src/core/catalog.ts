@@ -49,6 +49,22 @@ export function toggleRegion(catalog: Catalog, regionIds: readonly string[], id:
   return catalog.regions.map((r) => r.id).filter((r) => next.includes(r));
 }
 
+/**
+ * Lee las comunidades guardadas en el dispositivo. Descarta lo que no se
+ * entienda o ya no exista en el catálogo (p. ej. tras una actualización).
+ */
+export function parseSavedRegions(catalog: Catalog, raw: string | null): string[] {
+  if (!raw) return [];
+  let saved: unknown;
+  try {
+    saved = JSON.parse(raw);
+  } catch {
+    return [];
+  }
+  if (!Array.isArray(saved)) return [];
+  return catalog.regions.map((r) => r.id).filter((id) => saved.includes(id));
+}
+
 /** Busca un item por id (lanza error si no existe). */
 export function getItem(catalog: Catalog, itemId: string): Item {
   const item = catalog.items.find((i) => i.id === itemId);

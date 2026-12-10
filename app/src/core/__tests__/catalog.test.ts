@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { examItems, toggleRegion, topicTree } from '../catalog';
+import { examItems, parseSavedRegions, toggleRegion, topicTree } from '../catalog';
 import { REGION, loadCatalog } from './fixtures';
 
 const catalog = loadCatalog();
@@ -65,6 +65,15 @@ describe('toggleRegion', () => {
     );
     expect(marked).toEqual(['andalucia', 'aragon', 'asturias']);
     expect(toggleRegion(ordered, marked, 'aragon')).toEqual(['andalucia', 'asturias']);
+  });
+});
+
+describe('parseSavedRegions', () => {
+  it('recupera lo guardado y descarta lo roto o lo que ya no existe', () => {
+    expect(parseSavedRegions(catalog, JSON.stringify([REGION, 'nowhere']))).toEqual([REGION]);
+    expect(parseSavedRegions(catalog, null)).toEqual([]);
+    expect(parseSavedRegions(catalog, '{roto')).toEqual([]);
+    expect(parseSavedRegions(catalog, '"andalucia"')).toEqual([]);
   });
 });
 

@@ -10,7 +10,10 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { useEffect } from 'react';
+
 import { PhoneFrame } from '@/components/PhoneFrame';
+import { loadSaved, useStudy } from '@/session/store';
 import { colors } from '@/theme';
 
 /** Navegación raíz: una pila sin cabecera nativa (cada pantalla dibuja la suya). */
@@ -24,8 +27,14 @@ export default function RootLayout() {
     Nunito_900Black,
   });
 
-  // Sin esto, el texto aparecería un instante con la fuente del sistema.
-  if (!fontsLoaded && !fontError) return null;
+  const { ready } = useStudy();
+  useEffect(() => {
+    loadSaved();
+  }, []);
+
+  // Sin esto, el texto aparecería un instante con la fuente del sistema, y
+  // tras recargar se volvería al inicio antes de leer las comunidades guardadas.
+  if ((!fontsLoaded && !fontError) || !ready) return null;
 
   return (
     <SafeAreaProvider>
