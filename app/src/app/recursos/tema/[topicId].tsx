@@ -1,4 +1,4 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
@@ -15,6 +15,7 @@ import { openSheet, openTopic } from '@/features/recursos/navigation';
 import { SpeciesGrid } from '@/features/recursos/SpeciesGrid';
 import { useStudy } from '@/session/store';
 import { colors, font, fonts, spacing } from '@/theme';
+import { goBack } from '@/components/navigation';
 
 const SORTS = [
   { value: 'az', label: 'A–Z' },
@@ -44,7 +45,7 @@ export default function AtlasTopicScreen() {
   );
   const sections = useMemo(() => atlasSections(items, sort), [items, sort]);
 
-  const back = () => router.back();
+  const back = () => goBack('/recursos');
   if (!topic) {
     return (
       <Screen title="Recursos" onBack={back}>

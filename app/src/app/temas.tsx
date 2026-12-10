@@ -12,6 +12,7 @@ import { photoSource } from '@/components/imageSource';
 import { examItems, getCatalog, topicTree, type TopicNode } from '@/core';
 import { useStudy } from '@/session/store';
 import { colors, font, fonts, overline, radius, solidShadow, spacing } from '@/theme';
+import { goBack } from '@/components/navigation';
 
 const COVER_HEIGHT = 200;
 
@@ -29,7 +30,7 @@ export default function TopicsScreen() {
   const { regionIds } = useStudy();
   const catalog = useMemo(() => getCatalog(), []);
   const blocks = useMemo(() => topicTree(catalog), [catalog]);
-  const back = () => (router.canGoBack() ? router.back() : router.replace('/practicar'));
+  const back = () => goBack('/practicar');
 
   return (
     <Screen title="Elige qué practicar" onBack={back}>

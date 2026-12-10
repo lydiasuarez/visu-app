@@ -12,6 +12,7 @@ import { SegmentedControl } from '@/components/SegmentedControl';
 import { examItems, getCatalog, type FeedbackMode } from '@/core';
 import { startSession, useStudy, type ChoiceLevel } from '@/session/store';
 import { colors, font, fonts, radius, solidShadow, spacing, touchMin } from '@/theme';
+import { goBack } from '@/components/navigation';
 
 const LEVELS: { level: 1 | 2 | 3 | 4; name: string; detail: string; enabled: boolean }[] = [
   { level: 1, name: 'Fácil', detail: '4 opciones muy diferentes', enabled: true },
@@ -48,7 +49,7 @@ export default function LevelScreen() {
 
   if (regionIds.length === 0) return <Redirect href="/" />;
 
-  const close = () => (router.canGoBack() ? router.back() : router.replace('/practicar'));
+  const close = () => goBack('/practicar');
 
   const start = () => {
     const count = Math.min(size, available);

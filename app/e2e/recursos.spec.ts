@@ -81,3 +81,14 @@ test('el buscador encuentra por nombre común sin tildes y la ficha sugiere pare
   await page.getByRole('button', { name: 'Borrar búsqueda' }).click();
   await expect(page.getByRole('heading', { name: 'Explora por bloques' })).toBeVisible();
 });
+
+test('una ficha que no existe, abierta por enlace, avisa y "Atrás" lleva a Recursos', async ({
+  page,
+}) => {
+  await chooseAndalucia(page);
+  await page.goto('/recursos/especie/no-existe');
+  await expect(page.getByText('No se ha encontrado esta ficha.')).toBeVisible();
+  // Sin historial: antes "Atrás" no hacía nada.
+  await page.getByRole('button', { name: 'Atrás', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Todo el temario' })).toBeVisible();
+});

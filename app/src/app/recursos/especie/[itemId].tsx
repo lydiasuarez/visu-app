@@ -1,4 +1,4 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
@@ -14,6 +14,7 @@ import { TaxonomyTree } from '@/features/recursos/TaxonomyTree';
 import { openSheet } from '@/features/recursos/navigation';
 import { useStudy } from '@/session/store';
 import { colors, font, fonts, overline, spacing } from '@/theme';
+import { goBack } from '@/components/navigation';
 
 /** Ficha de una especie: fotos, nombres, taxonomía y especies parecidas. */
 export default function SpeciesSheetScreen() {
@@ -31,7 +32,7 @@ export default function SpeciesSheetScreen() {
     [catalog, item, regionIds],
   );
 
-  const back = () => router.back();
+  const back = () => goBack('/recursos');
   if (!item) {
     return (
       <Screen title="Ficha" onBack={back}>

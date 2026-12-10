@@ -1,4 +1,3 @@
-import { router } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
@@ -11,6 +10,7 @@ import { SegmentedControl } from '@/components/SegmentedControl';
 import { annualSavingsPercent, planSummary, TRIAL_DAYS, type BillingPeriod } from '@/core/plans';
 import { IconBadge } from '@/features/perfil/IconBadge';
 import { colors, font, fonts, lineHeight, overline, radius, solidShadow, spacing } from '@/theme';
+import { goBack } from '@/components/navigation';
 
 const BENEFITS: { icon: IconName; title: string; text: string; soon?: boolean }[] = [
   { icon: 'study', title: 'Atlas completo', text: 'Todas las fichas y fotografías.' },
@@ -30,7 +30,7 @@ const BENEFITS: { icon: IconName; title: string; text: string; soon?: boolean }[
 
 const SOON_MESSAGE = 'Las suscripciones llegarán pronto. Mientras tanto, todo está abierto.';
 
-const back = () => (router.canGoBack() ? router.back() : router.replace('/perfil'));
+const back = () => goBack('/perfil');
 
 /** Qué incluirá Premium. Solo informativa: durante la beta no se cobra nada. */
 export default function PremiumScreen() {

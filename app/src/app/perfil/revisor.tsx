@@ -1,4 +1,3 @@
-import { router } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
@@ -7,6 +6,7 @@ import { Screen } from '@/components/Screen';
 import { SegmentedControl } from '@/components/SegmentedControl';
 import { IconBadge } from '@/features/perfil/IconBadge';
 import { colors, font, fonts, lineHeight, overline, radius, solidShadow, spacing } from '@/theme';
+import { goBack } from '@/components/navigation';
 
 type Filter = 'new' | 'review' | 'resolved';
 
@@ -22,7 +22,7 @@ const EMPTY: Record<Filter, string> = {
   resolved: 'Todavía no hay incidencias resueltas',
 };
 
-const back = () => (router.canGoBack() ? router.back() : router.replace('/perfil'));
+const back = () => goBack('/perfil');
 
 /**
  * Bandeja del revisor. Aún no hay servidor que recoja los avisos, así que
