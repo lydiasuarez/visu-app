@@ -1,6 +1,9 @@
 /**
  * Estado de estudio. Las comunidades elegidas se guardan en el dispositivo
- * (sobreviven a recargar la página o cerrar la app); la sesión, no. Un store a nivel de módulo + useSyncExternalStore: no hace falta Provider y
+ * (sobreviven a recargar la página o cerrar la app); la sesión en curso, no.
+ * Con cuenta, además se sincroniza con la nube (session/cloud.ts): las
+ * sesiones terminadas se suben y el catálogo se actualiza solo.
+ * Un store a nivel de módulo + useSyncExternalStore: no hace falta Provider y
  * cualquier pantalla puede leerlo o modificarlo.
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -16,12 +19,20 @@ import {
   setResultAt,
 } from '@/core';
 import type { SessionOrigin } from '@/core';
+import { uuidV4 } from '@/core/sync';
 import type { ChoiceQuestion, FeedbackMode, QuestionResult } from '@/core/types';
+
+import { applyCatalog, clearLocalUserData, pushRegions, readCachedCatalog } from './cloud';
+import { remoteEnabled, storedAccount } from './remote';
+import { saveFinishedSession, startCloudSync } from './sync';
 
 export type ChoiceLevel = 1 | 2;
 
 export interface StudySession {
   id: number;
+  /** Id con el que se guarda en la nube (lo crea el móvil). */
+  uuid: string;
+  startedAt: number;
   origin: SessionOrigin;
   regionIds: string[];
   topicId?: string;
@@ -31,15 +42,27 @@ export interface StudySession {
   results: QuestionResult[];
 }
 
-interface StudyState {
+export interface StudyState {
   /** false hasta leer lo guardado: antes no se sabe si ya eligió comunidades. */
   ready: boolean;
   /** Comunidades a las que se presenta (vacío = aún sin elegir). */
   regionIds: string[];
   session: StudySession | null;
+  /** Cuenta con sesión iniciada (id y email); null = sin iniciar sesión. */
+  userId: string | null;
+  email: string | null;
+  /** Cambia cuando se pone en uso un catálogo descargado (para repintar). */
+  catalogVersion: number;
 }
 
-let state: StudyState = { ready: false, regionIds: [], session: null };
+let state: StudyState = {
+  ready: false,
+  regionIds: [],
+  session: null,
+  userId: null,
+  email: null,
+  catalogVersion: 0,
+};
 
 const REGIONS_KEY = 'visu.regionIds';
 let loading: Promise<void> | null = null;
@@ -47,28 +70,43 @@ let loading: Promise<void> | null = null;
 /** Si el almacenamiento no responde en este tiempo, se empieza sin lo guardado. */
 const LOAD_TIMEOUT_MS = 2000;
 
+/** Lo que tarde más que LOAD_TIMEOUT_MS (o falle) se da por vacío. */
+function withTimeout<T>(promise: Promise<T>, fallback: T): Promise<T> {
+  const timeout = new Promise<T>((resolve) => setTimeout(() => resolve(fallback), LOAD_TIMEOUT_MS));
+  return Promise.race([promise.catch(() => fallback), timeout]);
+}
+
 /**
- * Lee las comunidades guardadas (una sola vez). Pase lo que pase (error,
- * datos rotos o sin respuesta), al terminar la app queda lista: nunca en blanco.
+ * Lee lo guardado en el móvil (una sola vez): comunidades, cuenta y catálogo
+ * descargado. Todo es local (no espera a la red) y cada lectura tiene su
+ * propio límite: pase lo que pase, al terminar la app queda lista.
  */
 export function loadSaved(): Promise<void> {
   loading ??= (async () => {
-    let regionIds: string[] = [];
-    try {
-      const timeout = new Promise<null>((resolve) =>
-        setTimeout(() => resolve(null), LOAD_TIMEOUT_MS),
-      );
-      const raw = await Promise.race([AsyncStorage.getItem(REGIONS_KEY), timeout]);
-      regionIds = parseSavedRegions(getCatalog(), raw);
-    } catch {
-      // Sin datos guardados: se vuelve a pedir la comunidad.
-    } finally {
-      // Si ya eligió algo mientras tanto, no se pisa.
-      if (!state.ready) setState({ ready: true, regionIds });
+    const [rawRegions, account, cached] = await Promise.all([
+      withTimeout(AsyncStorage.getItem(REGIONS_KEY), null),
+      withTimeout(storedAccount(), null),
+      withTimeout(readCachedCatalog(), null),
+    ]);
+    // Antes de estar lista: aún no puede haber ninguna sesión en curso.
+    if (cached) applyCatalog(cached);
+    const regionIds = parseSavedRegions(getCatalog(), rawRegions);
+    // Si ya eligió algo mientras tanto, no se pisa.
+    if (!state.ready) {
+      setState({ ready: true, regionIds, userId: account?.id ?? null, email: account?.email ?? null });
+    }
+    if (remoteEnabled) {
+      startCloudSync({
+        get: () => state,
+        set: setState,
+        setRegions,
+        clearUserState,
+      });
     }
   })();
   return loading;
 }
+
 let nextSessionId = 1;
 const listeners = new Set<() => void>();
 
@@ -95,6 +133,25 @@ function getReady(): boolean {
   return state.ready;
 }
 
+/**
+ * Cuenta: `enabled` = hay base de datos configurada; `signedIn` = sesión
+ * iniciada. Con `enabled && !signedIn` hay que mostrar la pantalla de acceso.
+ */
+export function useAccount(): { enabled: boolean; signedIn: boolean; email: string | null } {
+  const userId = useSyncExternalStore(subscribe, getUserId, getUserId);
+  const email = useSyncExternalStore(subscribe, getEmail, getEmail);
+  return { enabled: remoteEnabled, signedIn: userId !== null, email };
+}
+
+/** Id de la cuenta con sesión iniciada (null = ninguna). */
+export function getUserId(): string | null {
+  return state.userId;
+}
+
+function getEmail(): string | null {
+  return state.email;
+}
+
 /** Si ya eligió alguna comunidad (la raíz decide con esto qué pantallas se pueden abrir). */
 export function useHasRegions(): boolean {
   return useSyncExternalStore(subscribe, getHasRegions, getHasRegions);
@@ -110,13 +167,14 @@ export function useStudy(): StudyState {
 }
 
 /** Cambia las comunidades. Si cambian, la sesión en curso deja de valer. */
-export function setRegions(regionIds: string[]): void {
+export function setRegions(regionIds: string[], options: { push?: boolean } = {}): void {
   const same =
     regionIds.length === state.regionIds.length &&
     regionIds.every((id) => state.regionIds.includes(id));
   setState(same ? { regionIds } : { regionIds, session: null });
   // Si no se puede guardar, la app sigue funcionando; solo se pedirá otra vez.
   AsyncStorage.setItem(REGIONS_KEY, JSON.stringify(regionIds)).catch(() => {});
+  if (state.userId && options.push !== false) pushRegions(() => state.regionIds);
 }
 
 function onlyChoice(questions: ReturnType<typeof buildSession>): ChoiceQuestion[] {
@@ -136,6 +194,8 @@ export function startSession(params: {
   setState({
     session: {
       id: nextSessionId++,
+      uuid: uuidV4(),
+      startedAt: Date.now(),
       origin: 'practice',
       regionIds: params.regionIds,
       topicId: params.topicId,
@@ -155,6 +215,8 @@ export function startDaily(itemId: string): boolean {
   setState({
     session: {
       id: nextSessionId++,
+      uuid: uuidV4(),
+      startedAt: Date.now(),
       origin: 'daily',
       regionIds: state.regionIds,
       level: 1,
@@ -181,7 +243,14 @@ export function repeatMistakes(): number {
     .map((item) => buildChoiceQuestion(catalog, item, current.level, pool))
     .sort(() => Math.random() - 0.5);
   setState({
-    session: { ...current, id: nextSessionId++, questions, results: [] },
+    session: {
+      ...current,
+      id: nextSessionId++,
+      uuid: uuidV4(),
+      startedAt: Date.now(),
+      questions,
+      results: [],
+    },
   });
   return questions.length;
 }
@@ -190,5 +259,18 @@ export function repeatMistakes(): number {
 export function recordResult(index: number, result: QuestionResult): void {
   const current = state.session;
   if (!current) return;
-  setState({ session: { ...current, results: setResultAt(current.results, index, result) } });
+  const session = { ...current, results: setResultAt(current.results, index, result) };
+  setState({ session });
+  const answered = session.results.filter((r) => r !== undefined).length;
+  if (answered === session.questions.length) saveFinishedSession(state.userId, session);
+}
+
+/**
+ * Al cerrar sesión o borrar la cuenta (session/account.ts): nada del usuario
+ * queda en el móvil ni en pantalla.
+ */
+export async function clearUserState(options: { keepPending?: boolean } = {}): Promise<void> {
+  setState({ userId: null, email: null, regionIds: [], session: null });
+  if (options.keepPending) await AsyncStorage.removeItem(REGIONS_KEY).catch(() => {});
+  else await clearLocalUserData([REGIONS_KEY]);
 }

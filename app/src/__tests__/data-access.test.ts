@@ -3,7 +3,14 @@ import { describe, expect, it } from 'vitest';
 import { sourceFiles } from './sourceFiles';
 
 /** Los únicos archivos que saben de dónde vienen los datos (ver docs/08-…). */
-const DATA_LAYER = ['core/bundled.ts', 'session/store.ts'];
+const DATA_LAYER = [
+  'core/bundled.ts',
+  'session/store.ts',
+  'session/account.ts',
+  'session/cloud.ts',
+  'session/remote.ts',
+  'session/sync.ts',
+];
 
 // Módulos de almacenamiento, red o datos que solo puede importar la capa de datos.
 const FORBIDDEN_IMPORT =
@@ -34,7 +41,7 @@ describe('acceso a datos', () => {
     expect(accessesData("import { getCatalog } from '@/core';")).toBe(false);
   });
 
-  it('solo pasa por core/bundled.ts y session/store.ts (para cambiar a base de datos sin tocar pantallas)', () => {
+  it('solo pasa por core/bundled.ts y session/ (store, account, cloud, remote, sync) (para cambiar a base de datos sin tocar pantallas)', () => {
     const offenders = sourceFiles()
       .filter(({ file }) => !DATA_LAYER.includes(file))
       .filter(({ code }) => accessesData(code))

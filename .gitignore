@@ -14,3 +14,10 @@ __pycache__/
 # Secretos locales (tokens, claves)
 .env
 .env.*
+
+# Plantilla de variables (sin valores reales): sí se sube
+!.env.example
+
+# Generado a partir de catalog/ (tools/db: npm run catalog-sql)
+supabase/seed.sql
+supabase/.temp/
