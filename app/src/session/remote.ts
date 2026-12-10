@@ -54,9 +54,15 @@ export interface Account {
   email: string | null;
 }
 
-export type AuthResult = { ok: true } | { ok: false; message: string };
+export type AuthResult = { ok: true } | { ok: false; message: string; code?: string };
 
-const OFFLINE: AuthResult = { ok: false, message: 'Sin conexión con el servidor' };
+const OFFLINE: AuthResult = { ok: false, message: 'Sin conexión con el servidor', code: 'offline' };
+
+/** Error de Supabase → resultado, con su código (o 'offline' si no hubo red). */
+function authFailure(error: { message: string; code?: string; name?: string }): AuthResult {
+  const offline = error.name === 'AuthRetryableFetchError';
+  return { ok: false, message: error.message, code: offline ? 'offline' : error.code };
+}
 
 /** Tiempo máximo de cada petición: una red colgada no puede bloquear la app. */
 const REQUEST_TIMEOUT_MS = 15000;
@@ -112,7 +118,9 @@ export async function storedAccount(): Promise<Account | null> {
   if (!remoteEnabled) return null;
   try {
     const raw = await AsyncStorage.getItem(AUTH_STORAGE_KEY);
-    const user = raw ? (JSON.parse(raw) as { user?: { id?: unknown; email?: unknown } }).user : null;
+    const user = raw
+      ? (JSON.parse(raw) as { user?: { id?: unknown; email?: unknown } }).user
+      : null;
     if (typeof user?.id !== 'string') return null;
     return { id: user.id, email: typeof user.email === 'string' ? user.email : null };
   } catch {
@@ -124,7 +132,9 @@ export async function storedAccount(): Promise<Account | null> {
  * Avisa de cada cambio de la cuenta. `signedOut` = la sesión ha terminado
  * (cerrada aquí, caducada o la cuenta borrada en otro sitio).
  */
-export function onAuthChange(listener: (account: Account | null, signedOut: boolean) => void): () => void {
+export function onAuthChange(
+  listener: (account: Account | null, signedOut: boolean) => void,
+): () => void {
   const supabase = db();
   if (!supabase) return () => {};
   const { data } = supabase.auth.onAuthStateChange((event, session) => {
@@ -138,8 +148,11 @@ export function onAuthChange(listener: (account: Account | null, signedOut: bool
 export async function sendEmailCode(email: string): Promise<AuthResult> {
   const supabase = db();
   if (!supabase) return OFFLINE;
-  const { error } = await supabase.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
-  return error ? { ok: false, message: error.message } : { ok: true };
+  const { error } = await supabase.auth.signInWithOtp({
+    email,
+    options: { shouldCreateUser: true },
+  });
+  return error ? authFailure(error) : { ok: true };
 }
 
 /** Comprueba el código recibido por email e inicia la sesión. */
@@ -147,7 +160,7 @@ export async function verifyEmailCode(email: string, code: string): Promise<Auth
   const supabase = db();
   if (!supabase) return OFFLINE;
   const { error } = await supabase.auth.verifyOtp({ email, token: code, type: 'email' });
-  return error ? { ok: false, message: error.message } : { ok: true };
+  return error ? authFailure(error) : { ok: true };
 }
 
 /** Cierra la sesión en este móvil. */

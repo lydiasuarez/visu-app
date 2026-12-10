@@ -44,7 +44,7 @@ export function startCloudSync(store: StoreAccess): void {
       if (account.email !== email) store.set({ email: account.email });
       return;
     }
-    store.set({ userId: account.id, email: account.email });
+    store.set({ userId: account.id, email: account.email, restoring: true });
     onSignedIn(store, account.id).catch(() => {});
   });
 
@@ -69,8 +69,13 @@ export function startCloudSync(store: StoreAccess): void {
 
 /** Al iniciar sesión: comunidades de la cuenta y subida de lo pendiente. */
 async function onSignedIn(store: StoreAccess, userId: string): Promise<void> {
-  const regionIds = knownRegions(await regionsForSignIn(store.get().regionIds));
-  if (regionIds.length > 0) store.setRegions(regionIds, { push: false });
+  try {
+    const regionIds = knownRegions(await regionsForSignIn(store.get().regionIds));
+    if (regionIds.length > 0) store.setRegions(regionIds, { push: false });
+  } finally {
+    // Con o sin comunidades (o sin red), la app ya puede abrirse.
+    if (store.get().userId === userId) store.set({ restoring: false });
+  }
   await flushOutbox(userId);
 }
 

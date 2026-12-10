@@ -11,9 +11,8 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-
 import { PhoneFrame } from '@/components/PhoneFrame';
-import { loadSaved, useHasRegions, useReady } from '@/session/store';
+import { loadSaved, useAccount, useHasRegions, useReady } from '@/session/store';
 import { colors } from '@/theme';
 
 /** Navegación raíz: una pila sin cabecera nativa (cada pantalla dibuja la suya). */
@@ -29,6 +28,12 @@ export default function RootLayout() {
 
   const ready = useReady();
   const hasRegions = useHasRegions();
+  const account = useAccount();
+  // Con base de datos, la cuenta es obligatoria: sin sesión solo se ve el acceso
+  // (y sigue ahí mientras llegan las comunidades de la cuenta recién iniciada).
+  const needsAccount = account.enabled && (!account.signedIn || account.restoring);
+  const app = !needsAccount && hasRegions;
+  const welcome = !needsAccount && !hasRegions;
   useEffect(() => {
     void loadSaved();
   }, []);
@@ -47,9 +52,10 @@ export default function RootLayout() {
             contentStyle: { backgroundColor: colors.background },
           }}
         >
-          {/* Sin comunidad elegida solo se puede ver la bienvenida (también si se
-              entra por un enlace directo); con ella, la bienvenida ya no aparece. */}
-          <Stack.Protected guard={hasRegions} redirectTo="/bienvenida">
+          {/* Primero la cuenta (si hay base de datos), luego la comunidad: sin
+              comunidad elegida solo se ve la bienvenida (también por un enlace
+              directo); con ella, la bienvenida ya no aparece. */}
+          <Stack.Protected guard={app} redirectTo={needsAccount ? '/acceso' : '/bienvenida'}>
             <Stack.Screen name="(tabs)" />
             <Stack.Screen name="comunidades" options={{ presentation: 'modal' }} />
             <Stack.Screen name="level" options={{ presentation: 'modal' }} />
@@ -61,8 +67,11 @@ export default function RootLayout() {
             <Stack.Screen name="perfil/premium" />
             <Stack.Screen name="perfil/revisor" />
           </Stack.Protected>
-          <Stack.Protected guard={!hasRegions} redirectTo="/">
+          <Stack.Protected guard={welcome} redirectTo={needsAccount ? '/acceso' : '/'}>
             <Stack.Screen name="bienvenida" />
+          </Stack.Protected>
+          <Stack.Protected guard={needsAccount} redirectTo={hasRegions ? '/' : '/bienvenida'}>
+            <Stack.Screen name="acceso" />
           </Stack.Protected>
         </Stack>
       </PhoneFrame>

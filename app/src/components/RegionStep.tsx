@@ -1,15 +1,14 @@
 import { Image } from 'expo-image';
 import { useEffect, useState } from 'react';
-import { BackHandler, StyleSheet, Text, View } from 'react-native';
+import { BackHandler, StyleSheet, View } from 'react-native';
 
 import { type Catalog, toggleRegion } from '@/core';
-import { colors, font, fonts, lineHeight, overline, radius, spacing } from '@/theme';
+import { colors, radius, spacing } from '@/theme';
 
 import { Announcer } from './Announcer';
 import { Button } from './Button';
-import { heading } from './heading';
 import { photoSource } from './imageSource';
-import { IntroLayout, MapArt } from './IntroLayout';
+import { IntroLayout, IntroText, MapArt } from './IntroLayout';
 import { RegionPicker } from './RegionPicker';
 
 // Fotos de especies del catálogo para las primeras pantallas.
@@ -103,13 +102,7 @@ export function RegionStep(props: {
           ))}
         </View>
       )}
-      <Text style={styles.eyebrow}>{slide.eyebrow}</Text>
-      <Text style={styles.introTitle} {...heading(1)}>
-        {slide.title[0]}
-        <Text style={styles.introHighlight}>{slide.title[1]}</Text>
-        {slide.title[2]}
-      </Text>
-      <Text style={styles.introLead}>{slide.lead}</Text>
+      <IntroText eyebrow={slide.eyebrow} title={slide.title} lead={slide.lead} />
       {choosing && (
         <RegionPicker
           label={QUESTION}
@@ -131,21 +124,4 @@ const styles = StyleSheet.create({
   dots: { flexDirection: 'row', gap: spacing.sm, alignItems: 'center', height: spacing.xl },
   dot: { width: DOT, height: DOT, borderRadius: radius.pill, backgroundColor: colors.border },
   dotOn: { width: DOT_ACTIVE, backgroundColor: colors.primary },
-  eyebrow: { ...overline, fontFamily: fonts.black, color: colors.primaryInk },
-  introTitle: {
-    fontFamily: fonts.titleBold,
-    fontSize: font.display,
-    lineHeight: lineHeight.display,
-    color: colors.text,
-    textAlign: 'center',
-  },
-  introHighlight: { color: colors.primaryInk },
-  introLead: {
-    fontFamily: fonts.body,
-    fontSize: font.body,
-    lineHeight: lineHeight.body,
-    color: colors.textMuted,
-    textAlign: 'center',
-    marginBottom: spacing.sm,
-  },
 });

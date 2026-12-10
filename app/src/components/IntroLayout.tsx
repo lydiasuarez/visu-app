@@ -11,9 +11,10 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { colors, font, fonts, radius, solidShadow, spacing } from '@/theme';
+import { colors, font, fonts, lineHeight, overline, radius, solidShadow, spacing } from '@/theme';
 
-import { Icon } from './Icon';
+import { heading } from './heading';
+import { Icon, type IconName } from './Icon';
 import { RoundIconButton } from './RoundIconButton';
 
 const APP_ICON = require('../../assets/icon.png');
@@ -68,14 +69,43 @@ export function IntroLayout({ art, onClose, footer, scrollKey, children }: Props
   );
 }
 
-/** Tarjeta "España · Tu temario, a medida" del paso de elegir comunidad. */
-export function MapArt() {
+/** Ilustración con un icono y dos líneas (p. ej. "España · Tu temario, a medida"). */
+export function IconArt({ icon, small, title }: { icon: IconName; small: string; title: string }) {
   return (
     <View style={styles.map}>
-      <Icon name="target" size={MAP_ICON} color={colors.primaryText} />
-      <Text style={styles.mapSmall}>España</Text>
-      <Text style={styles.mapTitle}>Tu temario, a medida</Text>
+      <Icon name={icon} size={MAP_ICON} color={colors.primaryText} />
+      <Text style={styles.mapSmall}>{small}</Text>
+      <Text style={styles.mapTitle}>{title}</Text>
     </View>
+  );
+}
+
+/** Tarjeta del paso de elegir comunidad. */
+export const MapArt = () => <IconArt icon="target" small="España" title="Tu temario, a medida" />;
+
+/**
+ * Texto de las pantallas de entrada: antetítulo, título principal (nivel 1, con
+ * la palabra del medio resaltada) y entradilla.
+ */
+export function IntroText({
+  eyebrow,
+  title,
+  lead,
+}: {
+  eyebrow: string;
+  title: readonly [string, string, string];
+  lead: string;
+}) {
+  return (
+    <>
+      <Text style={styles.eyebrow}>{eyebrow}</Text>
+      <Text style={styles.introTitle} {...heading(1)}>
+        {title[0]}
+        <Text style={styles.introHighlight}>{title[1]}</Text>
+        {title[2]}
+      </Text>
+      <Text style={styles.introLead}>{lead}</Text>
+    </>
   );
 }
 
@@ -124,4 +154,21 @@ const styles = StyleSheet.create({
   map: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.sm },
   mapSmall: { fontFamily: fonts.body, fontSize: font.small, color: colors.primaryText },
   mapTitle: { fontFamily: fonts.title, fontSize: font.title, color: colors.primaryText },
+  eyebrow: { ...overline, fontFamily: fonts.black, color: colors.primaryInk },
+  introTitle: {
+    fontFamily: fonts.titleBold,
+    fontSize: font.display,
+    lineHeight: lineHeight.display,
+    color: colors.text,
+    textAlign: 'center',
+  },
+  introHighlight: { color: colors.primaryInk },
+  introLead: {
+    fontFamily: fonts.body,
+    fontSize: font.body,
+    lineHeight: lineHeight.body,
+    color: colors.textMuted,
+    textAlign: 'center',
+    marginBottom: spacing.sm,
+  },
 });

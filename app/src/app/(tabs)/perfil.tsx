@@ -5,9 +5,10 @@ import { Chip } from '@/components/Chip';
 import { Icon } from '@/components/Icon';
 import { Screen } from '@/components/Screen';
 import { getCatalog } from '@/core';
+import { AccountSection } from '@/features/perfil/AccountSection';
 import { PremiumCard } from '@/features/perfil/PremiumCard';
 import { SettingsList, SettingsRow } from '@/features/perfil/SettingsList';
-import { useStudy } from '@/session/store';
+import { useAccount, useStudy } from '@/session/store';
 import { border, colors, font, fonts, solidShadow, spacing } from '@/theme';
 
 const AVATAR = 76;
@@ -15,6 +16,7 @@ const AVATAR = 76;
 /** Pestaña Perfil: comunidades, plan (todo abierto en la beta) y ajustes. */
 export default function ProfileScreen() {
   const { regionIds } = useStudy();
+  const account = useAccount();
   const catalog = getCatalog();
   const regionText = catalog.regions
     .filter((r) => regionIds.includes(r.id))
@@ -59,6 +61,8 @@ export default function ProfileScreen() {
           last
         />
       </SettingsList>
+
+      {account.enabled && <AccountSection email={account.email} />}
     </Screen>
   );
 }

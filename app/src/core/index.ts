@@ -30,3 +30,13 @@ export { sessionScore, type SessionScore } from './score';
 export { explainMistake, type Explanation } from './explain';
 export { RANKS, RANK_LABELS_ES, sharedDepth, type Rank } from './taxonomy';
 export { mulberry32, shuffle } from './rng';
+export {
+  CODE_LENGTH,
+  DELETE_ACCOUNT_WARNING,
+  authErrorMessage,
+  cleanCode,
+  isCompleteCode,
+  isValidEmail,
+  signOutWarning,
+  type AuthError,
+} from './auth';

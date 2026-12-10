@@ -79,7 +79,11 @@ export async function refreshCatalog(canApply: () => boolean): Promise<boolean> 
   const catalog = catalogFromRows(snapshot);
   if (!isUsableCatalog(catalog)) return false;
   await prefetchImages(catalog.images.filter((m) => !isBundledImage(m.id)).map((m) => m.file));
-  const cached: CachedCatalog = { version: snapshot.version, bundled: bundledFingerprint(), catalog };
+  const cached: CachedCatalog = {
+    version: snapshot.version,
+    bundled: bundledFingerprint(),
+    catalog,
+  };
   await AsyncStorage.setItem(CATALOG_KEY, JSON.stringify(cached));
   if (!canApply()) return false;
   applyCatalog(cached);

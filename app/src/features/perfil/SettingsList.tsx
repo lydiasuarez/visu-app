@@ -19,23 +19,39 @@ interface RowProps {
   onPress?: () => void;
   /** Última fila: sin línea separadora debajo. */
   last?: boolean;
+  /** Acción que borra algo (en rojo de fallo). */
+  danger?: boolean;
+  /** Ocupada (p. ej. guardando antes de cerrar sesión): no se puede pulsar otra vez. */
+  busy?: boolean;
 }
 
 /** Fila de ajustes: icono, título, valor y flecha (o "Próximamente" si aún no existe). */
-export function SettingsRow({ icon, title, detail, onPress, last = false }: RowProps) {
+export function SettingsRow({
+  icon,
+  title,
+  detail,
+  onPress,
+  last = false,
+  danger = false,
+  busy = false,
+}: RowProps) {
   const soon = !onPress;
+  const ink = soon ? colors.disabled : danger ? colors.wrong : colors.primaryInk;
   return (
     <Pressable
       onPress={onPress}
-      disabled={soon}
+      disabled={soon || busy}
+      aria-busy={busy}
       accessibilityRole="button"
       accessibilityLabel={[title, soon ? 'Próximamente' : detail].filter(Boolean).join('. ')}
       style={({ pressed }) => [styles.row, !last && styles.separator, pressed && styles.pressed]}
     >
-      <Icon name={icon} color={soon ? colors.disabled : colors.primaryInk} />
+      <Icon name={icon} color={ink} />
       <View style={styles.text}>
         {/* Desactivada: gris de control desactivado (WCAG lo exime del contraste). */}
-        <Text style={[styles.title, soon && styles.titleSoon]}>{title}</Text>
+        <Text style={[styles.title, soon && styles.titleSoon, danger && styles.titleDanger]}>
+          {title}
+        </Text>
         {!soon && detail ? <Text style={styles.detail}>{detail}</Text> : null}
       </View>
       {soon ? <SoonTag /> : <Icon name="arrow" size={18} color={colors.textMuted} />}
@@ -66,5 +82,6 @@ const styles = StyleSheet.create({
   text: { flex: 1, gap: spacing.xxs },
   title: { fontFamily: fonts.bodyBold, fontSize: font.body, color: colors.text },
   titleSoon: { color: colors.disabled },
+  titleDanger: { color: colors.wrong },
   detail: { fontFamily: fonts.body, fontSize: font.small, color: colors.textMuted },
 });

@@ -51,6 +51,11 @@ export interface StudyState {
   /** Cuenta con sesión iniciada (id y email); null = sin iniciar sesión. */
   userId: string | null;
   email: string | null;
+  /**
+   * Recién iniciada la sesión, mientras llegan las comunidades de la cuenta:
+   * la raíz sigue en la pantalla de acceso (si no, se vería la bienvenida un instante).
+   */
+  restoring: boolean;
   /** Cambia cuando se pone en uso un catálogo descargado (para repintar). */
   catalogVersion: number;
 }
@@ -61,6 +66,7 @@ let state: StudyState = {
   session: null,
   userId: null,
   email: null,
+  restoring: false,
   catalogVersion: 0,
 };
 
@@ -93,7 +99,12 @@ export function loadSaved(): Promise<void> {
     const regionIds = parseSavedRegions(getCatalog(), rawRegions);
     // Si ya eligió algo mientras tanto, no se pisa.
     if (!state.ready) {
-      setState({ ready: true, regionIds, userId: account?.id ?? null, email: account?.email ?? null });
+      setState({
+        ready: true,
+        regionIds,
+        userId: account?.id ?? null,
+        email: account?.email ?? null,
+      });
     }
     if (remoteEnabled) {
       startCloudSync({
@@ -135,12 +146,23 @@ function getReady(): boolean {
 
 /**
  * Cuenta: `enabled` = hay base de datos configurada; `signedIn` = sesión
- * iniciada. Con `enabled && !signedIn` hay que mostrar la pantalla de acceso.
+ * iniciada; `restoring` = entrando (llegan las comunidades de la cuenta).
+ * Con `enabled && (!signedIn || restoring)` se muestra la pantalla de acceso.
  */
-export function useAccount(): { enabled: boolean; signedIn: boolean; email: string | null } {
+export function useAccount(): {
+  enabled: boolean;
+  signedIn: boolean;
+  restoring: boolean;
+  email: string | null;
+} {
   const userId = useSyncExternalStore(subscribe, getUserId, getUserId);
   const email = useSyncExternalStore(subscribe, getEmail, getEmail);
-  return { enabled: remoteEnabled, signedIn: userId !== null, email };
+  const restoring = useSyncExternalStore(subscribe, getRestoring, getRestoring);
+  return { enabled: remoteEnabled, signedIn: userId !== null, restoring, email };
+}
+
+function getRestoring(): boolean {
+  return state.restoring;
 }
 
 /** Id de la cuenta con sesión iniciada (null = ninguna). */
@@ -270,7 +292,7 @@ export function recordResult(index: number, result: QuestionResult): void {
  * queda en el móvil ni en pantalla.
  */
 export async function clearUserState(options: { keepPending?: boolean } = {}): Promise<void> {
-  setState({ userId: null, email: null, regionIds: [], session: null });
+  setState({ userId: null, email: null, restoring: false, regionIds: [], session: null });
   if (options.keepPending) await AsyncStorage.removeItem(REGIONS_KEY).catch(() => {});
   else await clearLocalUserData([REGIONS_KEY]);
 }

@@ -28,13 +28,12 @@ const declared = (block: string) =>
   [...block.matchAll(/<Stack\.Screen\s+name="([^"]+)"/g)].map((m) => m[1]);
 
 describe('rutas protegidas', () => {
-  it('sin comunidad elegida solo se puede ver la bienvenida; todo lo demás está protegido', () => {
-    const withRegions = declared(protectedBlock('hasRegions'));
-    const withoutRegions = declared(protectedBlock('!hasRegions'));
-    expect(withoutRegions).toEqual(['bienvenida']);
-    expect([...withRegions].sort()).toEqual(
+  it('sin cuenta solo el acceso, sin comunidad solo la bienvenida; todo lo demás está protegido', () => {
+    expect(declared(protectedBlock('needsAccount'))).toEqual(['acceso']);
+    expect(declared(protectedBlock('welcome'))).toEqual(['bienvenida']);
+    expect([...declared(protectedBlock('app'))].sort()).toEqual(
       rootRoutes()
-        .filter((r) => r !== 'bienvenida')
+        .filter((r) => r !== 'bienvenida' && r !== 'acceso')
         .sort(),
     );
   });
