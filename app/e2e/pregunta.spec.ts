@@ -45,6 +45,31 @@ test('al momento: elegir corrige ya, bloquea las opciones y solo queda "Siguient
   await expect(markedCorrect(page)).toHaveCount(0);
 });
 
+test('la foto y las respuestas ocupan siempre el mismo sitio de una pregunta a otra', async ({
+  page,
+}) => {
+  await openQuestion(page, 'Al final');
+  // Posición y tamaño de la foto y de cada opción (las fotos y los nombres cambian).
+  const layout = async () => {
+    // Medir con las fotos ya cargadas (antes, la tarjeta cambiaba de tamaño al cargar).
+    await page.waitForFunction(() => [...document.images].every((img) => img.complete));
+    await page.waitForTimeout(300);
+    const boxes = [
+      await page.getByRole('img', { name: 'Foto de la especie a identificar' }).boundingBox(),
+    ];
+    for (const option of await page.getByRole('radio').all())
+      boxes.push(await option.boundingBox());
+    return boxes;
+  };
+  const first = await layout();
+  for (let n = 2; n <= 10; n++) {
+    await page.getByRole('radio').first().click();
+    await nextButton(page).click();
+    await expect(progress(page, n)).toBeVisible();
+    expect(await layout()).toEqual(first);
+  }
+});
+
 test('al momento: sesión completa con "Ver por qué", nota exacta y "Repetir fallos"', async ({
   page,
 }) => {

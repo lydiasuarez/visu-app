@@ -1,8 +1,7 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Animated, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { colors, font, fonts, radius, solidShadow, spacing, touchMin } from '@/theme';
-
-import { Icon } from './Icon';
 
 interface Props<T extends string> {
   /** Nombre accesible del grupo. */
@@ -13,14 +12,45 @@ interface Props<T extends string> {
 }
 
 const TRACK_PADDING = spacing.xs;
+const SLIDE_MS = 180;
 
 /**
  * Interruptor de dos o más posiciones, como "Sonido / Silencio" del iPhone:
- * una sola pista y siempre hay exactamente una opción activa.
+ * una sola pista y siempre una opción activa. Solo se desliza la pastilla de
+ * fondo; los textos no se mueven (solo cambian de color).
  */
 export function SegmentedControl<T extends string>({ label, options, value, onChange }: Props<T>) {
+  const index = Math.max(
+    options.findIndex((o) => o.value === value),
+    0,
+  );
+  const [trackWidth, setTrackWidth] = useState(0);
+  const segment = trackWidth > 0 ? (trackWidth - TRACK_PADDING * 2) / options.length : 0;
+  const [x] = useState(() => new Animated.Value(index));
+
+  useEffect(() => {
+    Animated.timing(x, {
+      toValue: index,
+      duration: SLIDE_MS,
+      useNativeDriver: Platform.OS !== 'web',
+    }).start();
+  }, [index, x]);
+
   return (
-    <View style={styles.track} accessibilityRole="radiogroup" accessibilityLabel={label}>
+    <View
+      style={styles.track}
+      onLayout={(e) => setTrackWidth(e.nativeEvent.layout.width)}
+      accessibilityRole="radiogroup"
+      accessibilityLabel={label}
+    >
+      {segment > 0 && (
+        <Animated.View
+          style={[
+            styles.thumb,
+            { width: segment, transform: [{ translateX: Animated.multiply(x, segment) }] },
+          ]}
+        />
+      )}
       {options.map((o) => {
         const on = o.value === value;
         return (
@@ -30,9 +60,8 @@ export function SegmentedControl<T extends string>({ label, options, value, onCh
             accessibilityRole="radio"
             accessibilityLabel={o.label}
             aria-checked={on}
-            style={[styles.segment, on && styles.segmentOn]}
+            style={styles.segment}
           >
-            {on && <Icon name="check" size={18} color={colors.primaryInk} />}
             <Text style={[styles.text, on && styles.textOn]}>{o.label}</Text>
           </Pressable>
         );
@@ -48,22 +77,23 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
     backgroundColor: colors.disabledSoft,
   },
+  // La elegida no se distingue solo por el color: la pastilla lleva borde verde.
+  thumb: {
+    position: 'absolute',
+    top: TRACK_PADDING,
+    bottom: TRACK_PADDING,
+    left: TRACK_PADDING,
+    borderRadius: radius.pill,
+    borderWidth: 2,
+    borderColor: colors.primaryInk,
+    backgroundColor: colors.primarySoft,
+    ...solidShadow(2, colors.primaryBorder),
+  },
   segment: {
     flex: 1,
     minHeight: touchMin,
-    flexDirection: 'row',
-    gap: spacing.xs,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: radius.pill,
-    borderWidth: 2,
-    borderColor: 'transparent',
-  },
-  // La elegida no se distingue solo por el color: borde verde y marca.
-  segmentOn: {
-    backgroundColor: colors.primarySoft,
-    borderColor: colors.primaryInk,
-    ...solidShadow(2, colors.primaryBorder),
   },
   text: { fontSize: font.body, fontFamily: fonts.bodyBold, color: colors.textMuted },
   textOn: { color: colors.primaryInk },

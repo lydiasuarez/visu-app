@@ -1,5 +1,4 @@
 import { Image } from 'expo-image';
-import { useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { colors, radius, solidShadow, spacing } from '@/theme';
@@ -12,34 +11,37 @@ interface Props {
   regions: string[];
 }
 
-/** Proporción mientras carga la foto. */
-const DEFAULT_ASPECT = 4 / 3;
-/** La foto ocupa como mucho el 40 % del alto de pantalla y 400 px. */
-const MAX_HEIGHT_RATIO = 0.4;
-const MAX_HEIGHT = 400;
+/** Alto fijo: 30 % de la pantalla, como mucho 340 px. */
+const HEIGHT_RATIO = 0.3;
+const MAX_HEIGHT = 340;
+const BLUR = 24;
 
 /**
- * Foto de la pregunta en una tarjeta redondeada. Se muestra entera (`contain`)
- * sobre fondo oscuro: recortarla podría ocultar el rasgo que identifica la especie.
+ * Foto de la pregunta en una tarjeta de tamaño fijo (igual en todas las
+ * preguntas, para que nada salte al pasar a la siguiente). La foto se ve entera
+ * (`contain`: recortarla podría ocultar el rasgo que identifica la especie) y el
+ * hueco que sobra se rellena con la misma foto desenfocada, sin bandas negras.
  */
 export function QuizPhoto({ imageId, regions }: Props) {
   const { height } = useWindowDimensions();
-  const maxHeight = Math.round(Math.min(height * MAX_HEIGHT_RATIO, MAX_HEIGHT));
-  const [aspect, setAspect] = useState(DEFAULT_ASPECT);
+  const photoHeight = Math.round(Math.min(height * HEIGHT_RATIO, MAX_HEIGHT));
+  const source = photoSource(imageId);
   return (
     // La sombra va en un contenedor aparte: `overflow: hidden` la recortaría.
-    // Ancho máximo = alto máximo × proporción: así las fotos verticales dan una
-    // tarjeta estrecha y centrada en vez de bandas a los lados.
-    <View style={[styles.card, { aspectRatio: aspect, maxHeight, maxWidth: maxHeight * aspect }]}>
+    <View style={[styles.card, { height: photoHeight }]}>
       <View style={styles.box}>
         <Image
-          source={photoSource(imageId)}
+          source={source}
+          style={StyleSheet.absoluteFill}
+          contentFit="cover"
+          blurRadius={BLUR}
+          accessible={false}
+        />
+        <Image
+          source={source}
           style={StyleSheet.absoluteFill}
           contentFit="contain"
           transition={150}
-          onLoad={({ source }) => {
-            if (source.width > 0 && source.height > 0) setAspect(source.width / source.height);
-          }}
           accessibilityLabel="Foto de la especie a identificar"
         />
         <View style={styles.badges}>
@@ -53,7 +55,7 @@ export function QuizPhoto({ imageId, regions }: Props) {
 }
 
 const styles = StyleSheet.create({
-  card: { width: '100%', alignSelf: 'center', borderRadius: radius.xxl, ...solidShadow(6) },
+  card: { width: '100%', borderRadius: radius.xxl, ...solidShadow(6) },
   box: {
     flex: 1,
     borderRadius: radius.xxl,

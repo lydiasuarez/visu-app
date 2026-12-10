@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { OptionState } from '@/core';
-import { buttonHeight, colors, font, fonts, radius, solidShadow, spacing } from '@/theme';
+import { colors, font, fonts, radius, solidShadow, spacing } from '@/theme';
 
 import { Icon } from './Icon';
 
@@ -20,6 +20,8 @@ interface Props {
 const SHADOW = 4;
 const SHADOW_PRESSED = 1;
 const BADGE_SIZE = 32;
+/** Alto fijo (caben dos líneas): todas las opciones miden igual en cada pregunta. */
+const OPTION_HEIGHT = 60;
 
 /** Lo que oye un lector de pantalla además del nombre. */
 const SPOKEN: Partial<Record<OptionState, string>> = {
@@ -49,15 +51,20 @@ export function OptionButton({ letter, label, state, chosen, locked, onPress }: 
           <Text style={[styles.letter, state === 'selected' && styles.letterOn]}>{letter}</Text>
         )}
       </View>
-      <Text style={[styles.label, labelStyles[state]]}>{label}</Text>
-      {state === 'selected' && <Icon name="check" size={20} color={colors.primaryInk} />}
+      <Text style={[styles.label, labelStyles[state]]} numberOfLines={2}>
+        {label}
+      </Text>
+      {/* Hueco fijo para la marca: el nombre no se mueve al elegir. */}
+      <View style={styles.mark}>
+        {state === 'selected' && <Icon name="check" size={20} color={colors.primaryInk} />}
+      </View>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   base: {
-    minHeight: buttonHeight,
+    height: OPTION_HEIGHT,
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.md,
@@ -75,6 +82,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  mark: { width: 20 },
   letter: { fontFamily: fonts.black, fontSize: font.small, color: colors.textMuted },
   letterOn: { color: colors.primaryText },
   label: { flex: 1, fontSize: font.large, fontFamily: fonts.italic, color: colors.text },
