@@ -1,7 +1,7 @@
 import { Image } from 'expo-image';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colors, font, fonts, overline, radius, solidShadow, spacing } from '@/theme';
+import { border, colors, font, fonts, overline, radius, solidShadow, spacing } from '@/theme';
 
 const MASCOT = require('../../../assets/icon.png');
 const MASCOT_SIZE = 72;
@@ -29,13 +29,13 @@ const styles = StyleSheet.create({
     gap: spacing.md,
     padding: spacing.md,
     borderRadius: radius.xl,
-    borderWidth: 2,
+    borderWidth: border.regular,
     borderColor: colors.accent,
     backgroundColor: colors.accentSoft,
     ...solidShadow(4, colors.accent),
   },
   mascot: { width: MASCOT_SIZE, height: MASCOT_SIZE, borderRadius: radius.lg },
-  coachText: { flex: 1, gap: 2 },
+  coachText: { flex: 1, gap: spacing.xxs },
   coachEyebrow: { ...overline, fontFamily: fonts.black, color: colors.accentInk },
   coachTitle: { fontFamily: fonts.title, fontSize: font.body, color: colors.text },
   coachDetail: { fontFamily: fonts.body, fontSize: font.small, color: colors.textMuted },

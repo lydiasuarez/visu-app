@@ -3,8 +3,16 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Icon } from '@/components/Icon';
 import { ItemThumb } from '@/components/ItemThumb';
 import type { Item } from '@/core/types';
-import { colors, font, fonts, radius, solidShadow, spacing, touchMin } from '@/theme';
-
+import {
+  colors,
+  font,
+  fonts,
+  pressedShadow,
+  radius,
+  solidShadow,
+  spacing,
+  touchMin,
+} from '@/theme';
 
 interface Props {
   item: Item;
@@ -49,7 +57,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     ...solidShadow(SHADOW),
   },
-  pressed: { transform: [{ translateY: SHADOW - 1 }], ...solidShadow(1) },
+  pressed: pressedShadow(SHADOW),
   // Esquinas propias en lugar de `overflow: hidden` en la fila, que recortaría la sombra.
   thumb: {
     width: THUMB,
@@ -58,7 +66,7 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: radius.lg - BORDER,
     borderBottomLeftRadius: radius.lg - BORDER,
   },
-  text: { flex: 1, gap: 2, paddingVertical: spacing.sm },
+  text: { flex: 1, gap: spacing.xxs, paddingVertical: spacing.sm },
   name: { fontFamily: fonts.italic, fontSize: font.body, color: colors.text },
   detail: { fontFamily: fonts.body, fontSize: font.small, color: colors.textMuted },
 });

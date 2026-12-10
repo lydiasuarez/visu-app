@@ -1,7 +1,7 @@
 import { Image } from 'expo-image';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
-import { colors, radius, solidShadow, spacing } from '@/theme';
+import { border, colors, radius, solidShadow, spacing } from '@/theme';
 
 import { Chip } from './Chip';
 import { photoSource } from './imageSource';
@@ -59,7 +59,7 @@ const styles = StyleSheet.create({
   box: {
     flex: 1,
     borderRadius: radius.xxl,
-    borderWidth: 3,
+    borderWidth: border.thick,
     borderColor: colors.surface,
     overflow: 'hidden',
     backgroundColor: colors.photoBackground,

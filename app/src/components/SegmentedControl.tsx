@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Animated, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colors, font, fonts, radius, solidShadow, spacing, touchMin } from '@/theme';
+import { border, colors, font, fonts, radius, solidShadow, spacing, touchMin } from '@/theme';
 
 interface Props<T extends string> {
   /** Nombre accesible del grupo. */
@@ -84,7 +84,7 @@ const styles = StyleSheet.create({
     bottom: TRACK_PADDING,
     left: TRACK_PADDING,
     borderRadius: radius.pill,
-    borderWidth: 2,
+    borderWidth: border.regular,
     borderColor: colors.primaryInk,
     backgroundColor: colors.primarySoft,
     ...solidShadow(2, colors.primaryBorder),

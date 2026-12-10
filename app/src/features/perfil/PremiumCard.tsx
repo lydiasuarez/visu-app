@@ -1,7 +1,16 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Icon } from '@/components/Icon';
-import { colors, font, fonts, radius, solidShadow, spacing, touchMin } from '@/theme';
+import {
+  colors,
+  font,
+  fonts,
+  pressedShadow,
+  radius,
+  solidShadow,
+  spacing,
+  touchMin,
+} from '@/theme';
 
 interface Props {
   title: string;
@@ -42,11 +51,8 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primary,
     ...solidShadow(SHADOW, colors.primaryShadow),
   },
-  pressed: {
-    transform: [{ translateY: SHADOW - SHADOW_PRESSED }],
-    ...solidShadow(SHADOW_PRESSED, colors.primaryShadow),
-  },
-  text: { flex: 1, gap: 2 },
+  pressed: pressedShadow(SHADOW, SHADOW_PRESSED, colors.primaryShadow),
+  text: { flex: 1, gap: spacing.xxs },
   title: { fontFamily: fonts.title, fontSize: font.large, color: colors.primaryText },
   detail: { fontFamily: fonts.body, fontSize: font.small, color: colors.primaryText },
 });

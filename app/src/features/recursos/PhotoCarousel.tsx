@@ -5,7 +5,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Chip } from '@/components/Chip';
 import { photoSource } from '@/components/imageSource';
 import { RoundIconButton } from '@/components/RoundIconButton';
-import { colors, font, fonts, radius, solidShadow, spacing, touchMin } from '@/theme';
+import { border, colors, font, fonts, radius, solidShadow, spacing, touchMin } from '@/theme';
 
 interface Props {
   imageIds: readonly string[];
@@ -84,7 +84,7 @@ const styles = StyleSheet.create({
   box: {
     flex: 1,
     borderRadius: radius.xxl,
-    borderWidth: 3,
+    borderWidth: border.thick,
     borderColor: colors.surface,
     overflow: 'hidden',
     backgroundColor: colors.photoBackground,

@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colors, font, fonts, overline, radius, spacing, touchMin } from '@/theme';
+import { border, colors, font, fonts, overline, radius, spacing, touchMin } from '@/theme';
 
 import { Icon } from './Icon';
 import { SoonTag } from './SoonTag';
@@ -99,7 +99,7 @@ const styles = StyleSheet.create({
     gap: spacing.md,
     padding: spacing.lg,
     borderRadius: radius.lg,
-    borderWidth: 2,
+    borderWidth: border.regular,
     borderColor: colors.border,
     backgroundColor: colors.surface,
   },
@@ -129,7 +129,7 @@ const styles = StyleSheet.create({
   mark: {
     width: MARK,
     height: MARK,
-    borderWidth: 2,
+    borderWidth: border.regular,
     borderColor: colors.textMuted,
     alignItems: 'center',
     justifyContent: 'center',

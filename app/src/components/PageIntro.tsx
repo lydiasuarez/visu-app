@@ -1,29 +1,56 @@
+import type { ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { colors, font, fonts, overline, spacing } from '@/theme';
+
+type Tone = 'primary' | 'accent' | 'correct' | 'neutral';
 
 interface Props {
   eyebrow: string;
   title: string;
   text?: string;
+  /** Centrado y con un icono encima (cabeceras de resumen, Premium…). */
+  align?: 'start' | 'center';
+  badge?: ReactNode;
+  /** Color del antetítulo. */
+  tone?: Tone;
 }
 
-/** Cabecera de página del diseño: antetítulo verde, título grande y una línea de ayuda. */
-export function PageIntro({ eyebrow, title, text }: Props) {
+/** Cabecera de página del diseño: antetítulo de color, título grande y una línea de ayuda. */
+export function PageIntro({
+  eyebrow,
+  title,
+  text,
+  align = 'start',
+  badge,
+  tone = 'primary',
+}: Props) {
+  const center = align === 'center';
   return (
-    <View style={styles.intro}>
-      <Text style={styles.eyebrow}>{eyebrow}</Text>
-      <Text style={styles.title} accessibilityRole="header">
+    <View style={[styles.intro, center && styles.center]}>
+      {badge && <View style={styles.badge}>{badge}</View>}
+      <Text style={[styles.eyebrow, { color: EYEBROW[tone] }]}>{eyebrow}</Text>
+      <Text style={[styles.title, center && styles.textCenter]} accessibilityRole="header">
         {title}
       </Text>
-      {text && <Text style={styles.text}>{text}</Text>}
+      {text && <Text style={[styles.text, center && styles.textCenter]}>{text}</Text>}
     </View>
   );
 }
 
+const EYEBROW: Record<Tone, string> = {
+  primary: colors.primaryInk,
+  accent: colors.accentInk,
+  correct: colors.correct,
+  neutral: colors.textMuted,
+};
+
 const styles = StyleSheet.create({
   intro: { gap: spacing.xs },
-  eyebrow: { ...overline, fontFamily: fonts.black, color: colors.primaryInk },
+  center: { alignItems: 'center', paddingVertical: spacing.md },
+  badge: { marginBottom: spacing.sm },
+  eyebrow: { ...overline, fontFamily: fonts.black },
   title: { fontFamily: fonts.titleBold, fontSize: font.heading, color: colors.text },
   text: { fontFamily: fonts.body, fontSize: font.body, color: colors.textMuted },
+  textCenter: { textAlign: 'center' },
 });

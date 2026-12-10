@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { OptionState } from '@/core';
-import { colors, font, fonts, radius, solidShadow, spacing } from '@/theme';
+import { border, colors, font, fonts, pressedShadow, radius, solidShadow, spacing } from '@/theme';
 
 import { Icon } from './Icon';
 
@@ -71,10 +71,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
     borderRadius: radius.xl,
-    borderWidth: 2,
+    borderWidth: border.regular,
     backgroundColor: colors.surface,
   },
-  pressed: { transform: [{ translateY: SHADOW - SHADOW_PRESSED }], ...solidShadow(SHADOW_PRESSED) },
+  pressed: pressedShadow(SHADOW, SHADOW_PRESSED),
   badge: {
     width: BADGE_SIZE,
     height: BADGE_SIZE,

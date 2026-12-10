@@ -3,12 +3,23 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { showMessage } from '@/components/dialogs';
 import { Icon } from '@/components/Icon';
+import { IconTile } from '@/components/IconTile';
 import { NavRow } from '@/components/NavRow';
 import { PageIntro } from '@/components/PageIntro';
 import { Screen } from '@/components/Screen';
 import { SectionHead } from '@/components/SectionHead';
 import { startSession, useStudy } from '@/session/store';
-import { colors, font, fonts, overline, radius, solidShadow, spacing } from '@/theme';
+import {
+  border,
+  colors,
+  font,
+  fonts,
+  overline,
+  pressedShadow,
+  radius,
+  solidShadow,
+  spacing,
+} from '@/theme';
 
 const QUICK_SIZE = 10;
 const FEATURE_ICON = 52;
@@ -37,9 +48,7 @@ export default function PracticeScreen() {
         accessibilityLabel="Práctica personalizada. Todo el temario: elige dificultad y número de preguntas"
         style={({ pressed }) => [styles.featured, pressed && styles.featuredPressed]}
       >
-        <View style={styles.featuredIcon}>
-          <Icon name="settings" size={26} color={colors.primaryText} />
-        </View>
+        <IconTile icon="settings" tone="solid" size={FEATURE_ICON} tilted />
         <View style={styles.featuredText}>
           <Text style={styles.featuredEyebrow}>Sesión a tu medida</Text>
           <Text style={styles.featuredTitle}>Práctica personalizada</Text>
@@ -80,25 +89,12 @@ const styles = StyleSheet.create({
     padding: spacing.xl,
     marginTop: spacing.sm,
     borderRadius: radius.xxl,
-    borderWidth: 2,
+    borderWidth: border.regular,
     borderColor: colors.primaryBorder,
     backgroundColor: colors.primarySoft,
     ...solidShadow(FEATURE_SHADOW, colors.primaryBorder),
   },
-  featuredPressed: {
-    transform: [{ translateY: FEATURE_SHADOW - 2 }],
-    ...solidShadow(2, colors.primaryBorder),
-  },
-  featuredIcon: {
-    width: FEATURE_ICON,
-    height: FEATURE_ICON,
-    borderRadius: radius.lg,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.primary,
-    transform: [{ rotate: '-4deg' }],
-    ...solidShadow(4, colors.primaryShadow),
-  },
+  featuredPressed: pressedShadow(FEATURE_SHADOW, 2, colors.primaryBorder),
   featuredText: { flex: 1, gap: spacing.xs },
   featuredEyebrow: { ...overline, fontFamily: fonts.black, color: colors.primaryInk },
   featuredTitle: { fontFamily: fonts.titleBold, fontSize: font.title, color: colors.text },

@@ -8,7 +8,7 @@ import { getCatalog } from '@/core';
 import { PremiumCard } from '@/features/perfil/PremiumCard';
 import { SettingsList, SettingsRow } from '@/features/perfil/SettingsList';
 import { useStudy } from '@/session/store';
-import { colors, font, fonts, solidShadow, spacing } from '@/theme';
+import { border, colors, font, fonts, solidShadow, spacing } from '@/theme';
 
 const AVATAR = 76;
 
@@ -69,7 +69,7 @@ const styles = StyleSheet.create({
     width: AVATAR,
     height: AVATAR,
     borderRadius: AVATAR / 2,
-    borderWidth: 3,
+    borderWidth: border.thick,
     borderColor: colors.surface,
     backgroundColor: colors.primarySoft,
     alignItems: 'center',

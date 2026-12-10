@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet } from 'react-native';
 
-import { colors, solidShadow, touchMin } from '@/theme';
+import { border, colors, pressedShadow, solidShadow, touchMin } from '@/theme';
 
 import { Icon, type IconName } from './Icon';
 
@@ -36,9 +36,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.surface,
-    borderWidth: 2,
+    borderWidth: border.regular,
     borderColor: colors.border,
     ...solidShadow(SHADOW),
   },
-  pressed: { transform: [{ translateY: SHADOW - SHADOW_PRESSED }], ...solidShadow(SHADOW_PRESSED) },
+  pressed: pressedShadow(SHADOW, SHADOW_PRESSED),
 });

@@ -58,7 +58,7 @@ export const colors = {
   outside: '#DCE1E6', // fondo alrededor del "móvil" en la web
 } as const;
 
-export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as const;
+export const spacing = { xxs: 2, xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as const;
 
 export const radius = { sm: 8, md: 12, lg: 16, xl: 20, xxl: 28, pill: 999 } as const;
 
@@ -109,3 +109,17 @@ export const overline = {
 export function solidShadow(offset: number, color: string = colors.shadow) {
   return { boxShadow: `0 ${offset}px 0 ${color}` };
 }
+
+/**
+ * Estilo al pulsar un elemento con `solidShadow(offset)`: baja lo que encoge la
+ * sombra, como un botón físico que se hunde.
+ */
+export function pressedShadow(offset: number, pressed = 1, color: string = colors.shadow) {
+  return { transform: [{ translateY: offset - pressed }], ...solidShadow(pressed, color) };
+}
+
+/** Grosor de bordes: fino (separadores), normal (tarjetas) y grueso (marcos de foto). */
+export const border = { thin: 1, regular: 2, thick: 3 } as const;
+
+/** Giro leve de iconos y recuadros decorativos (estilo del diseño). */
+export const tilt = '-4deg';

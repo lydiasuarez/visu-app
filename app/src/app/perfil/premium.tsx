@@ -4,13 +4,14 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Button } from '@/components/Button';
 import { showMessage } from '@/components/dialogs';
 import { Icon, type IconName } from '@/components/Icon';
+import { IconTile } from '@/components/IconTile';
 import { goBack } from '@/components/navigation';
+import { PageIntro } from '@/components/PageIntro';
 import { Screen } from '@/components/Screen';
 import { SegmentedControl } from '@/components/SegmentedControl';
 import { SoonTag } from '@/components/SoonTag';
 import { annualSavingsPercent, planSummary, TRIAL_DAYS, type BillingPeriod } from '@/core/plans';
-import { IconBadge } from '@/features/perfil/IconBadge';
-import { colors, font, fonts, lineHeight, overline, radius, solidShadow, spacing } from '@/theme';
+import { border, colors, font, fonts, overline, radius, solidShadow, spacing } from '@/theme';
 
 const BENEFITS: { icon: IconName; title: string; text: string; soon?: boolean }[] = [
   { icon: 'study', title: 'Atlas completo', text: 'Todas las fichas y fotografías.' },
@@ -40,16 +41,13 @@ export default function PremiumScreen() {
 
   return (
     <Screen title="VISU Premium" onBack={back}>
-      <View style={styles.hero}>
-        <IconBadge icon="crown" size={64} tilted />
-        <Text style={styles.eyebrow}>Aprende sin límites</Text>
-        <Text style={styles.title} accessibilityRole="header">
-          Todo VISU, a tu ritmo
-        </Text>
-        <Text style={styles.lead}>
-          Desbloquea el atlas completo y practica hasta escribir cada respuesta sin ayuda.
-        </Text>
-      </View>
+      <PageIntro
+        align="center"
+        badge={<IconTile icon="crown" size={64} tilted />}
+        eyebrow="Aprende sin límites"
+        title="Todo VISU, a tu ritmo"
+        text="Desbloquea el atlas completo y practica hasta escribir cada respuesta sin ayuda."
+      />
 
       <View style={styles.beta}>
         <Icon name="check" color={colors.primaryInk} />
@@ -61,7 +59,7 @@ export default function PremiumScreen() {
       <View style={styles.benefits}>
         {BENEFITS.map((b) => (
           <View key={b.title} style={styles.benefit}>
-            <IconBadge icon={b.icon} />
+            <IconTile icon={b.icon} />
             <View style={styles.benefitText}>
               <Text style={styles.benefitTitle}>{b.title}</Text>
               <Text style={styles.small}>{b.text}</Text>
@@ -83,7 +81,7 @@ export default function PremiumScreen() {
 
       <View style={styles.price}>
         <View style={styles.priceText}>
-          <Text style={styles.eyebrow}>{plan.name}</Text>
+          <Text style={styles.planName}>{plan.name}</Text>
           <Text style={styles.priceLine}>
             <Text style={styles.priceAmount}>{plan.perMonth}</Text> / mes
           </Text>
@@ -113,28 +111,14 @@ export default function PremiumScreen() {
 }
 
 const styles = StyleSheet.create({
-  hero: { alignItems: 'center', gap: spacing.sm, paddingVertical: spacing.md },
-  eyebrow: { ...overline, color: colors.primaryInk },
-  title: {
-    fontFamily: fonts.titleBold,
-    fontSize: font.hero,
-    color: colors.text,
-    textAlign: 'center',
-  },
-  lead: {
-    fontFamily: fonts.body,
-    fontSize: font.body,
-    lineHeight: lineHeight.body,
-    color: colors.textMuted,
-    textAlign: 'center',
-  },
+  planName: { ...overline, color: colors.primaryInk },
   beta: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.md,
     padding: spacing.lg,
     borderRadius: radius.lg,
-    borderWidth: 2,
+    borderWidth: border.regular,
     borderColor: colors.primaryBorder,
     backgroundColor: colors.primarySoft,
   },
@@ -146,11 +130,11 @@ const styles = StyleSheet.create({
     gap: spacing.md,
     padding: spacing.md,
     borderRadius: radius.lg,
-    borderWidth: 2,
+    borderWidth: border.regular,
     borderColor: colors.border,
     backgroundColor: colors.surface,
   },
-  benefitText: { flex: 1, gap: 2 },
+  benefitText: { flex: 1, gap: spacing.xxs },
   benefitTitle: { fontFamily: fonts.title, fontSize: font.body, color: colors.text },
   small: { fontFamily: fonts.body, fontSize: font.small, color: colors.textMuted },
   price: {
@@ -159,12 +143,12 @@ const styles = StyleSheet.create({
     gap: spacing.md,
     padding: spacing.lg,
     borderRadius: radius.xl,
-    borderWidth: 2,
+    borderWidth: border.regular,
     borderColor: colors.primaryBorder,
     backgroundColor: colors.primarySoft,
     ...solidShadow(4, colors.primaryBorder),
   },
-  priceText: { flex: 1, gap: 2 },
+  priceText: { flex: 1, gap: spacing.xxs },
   priceLine: { fontFamily: fonts.body, fontSize: font.body, color: colors.text },
   priceAmount: { fontFamily: fonts.titleBold, fontSize: font.title },
   priceCheck: {

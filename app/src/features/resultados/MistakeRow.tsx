@@ -4,7 +4,7 @@ import { FeedbackPanel } from '@/components/FeedbackPanel';
 import { Icon } from '@/components/Icon';
 import { ItemThumb } from '@/components/ItemThumb';
 import { explainMistake, findItem, getCatalog, type QuestionResult } from '@/core';
-import { colors, font, fonts, radius, spacing, touchMin } from '@/theme';
+import { border, colors, font, fonts, radius, spacing, touchMin } from '@/theme';
 
 interface Props {
   result: QuestionResult;
@@ -76,7 +76,7 @@ const styles = StyleSheet.create({
     gap: spacing.md,
     padding: spacing.sm,
     borderRadius: radius.lg,
-    borderWidth: 2,
+    borderWidth: border.regular,
     borderColor: colors.border,
     backgroundColor: colors.surface,
   },
@@ -86,10 +86,10 @@ const styles = StyleSheet.create({
     width: THUMB,
     height: THUMB,
     borderRadius: radius.md,
-    borderWidth: 2,
+    borderWidth: border.regular,
     borderColor: colors.wrongBorder,
   },
-  text: { flex: 1, gap: 2 },
+  text: { flex: 1, gap: spacing.xxs },
   name: { fontFamily: fonts.italic, fontSize: font.body, color: colors.text },
   detail: { fontFamily: fonts.body, fontSize: font.small, color: colors.wrong },
   italic: { fontFamily: fonts.italic },

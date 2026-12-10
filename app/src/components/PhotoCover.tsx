@@ -2,7 +2,7 @@ import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colors, font, fonts, overline, radius, solidShadow, spacing } from '@/theme';
+import { border, colors, font, fonts, overline, radius, solidShadow, spacing } from '@/theme';
 
 import { photoSource } from './imageSource';
 
@@ -48,7 +48,7 @@ export function PhotoCover({ imageId, eyebrow, title, italicTitle, detail, heigh
 const styles = StyleSheet.create({
   cover: {
     borderRadius: radius.xxl,
-    borderWidth: 3,
+    borderWidth: border.thick,
     borderColor: colors.surface,
     overflow: 'hidden',
     backgroundColor: colors.photoBackground,

@@ -2,7 +2,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { ScoreRing } from '@/components/ScoreRing';
 import type { SessionScore } from '@/core';
-import { colors, font, fonts, radius, solidShadow, spacing } from '@/theme';
+import { border, colors, font, fonts, radius, solidShadow, spacing } from '@/theme';
 
 /** Tarjeta de resultado: anillo de precisión, aciertos y fallos (sin puntos ni XP). */
 export function ScoreCard({ score }: { score: SessionScore }) {
@@ -41,13 +41,13 @@ const styles = StyleSheet.create({
     gap: spacing.lg,
     padding: spacing.lg,
     borderRadius: radius.xl,
-    borderWidth: 2,
+    borderWidth: border.regular,
     borderColor: colors.border,
     backgroundColor: colors.surface,
     ...solidShadow(4),
   },
   stats: { flex: 1, flexDirection: 'row', alignItems: 'center' },
-  stat: { flex: 1, alignItems: 'center', gap: 2 },
+  stat: { flex: 1, alignItems: 'center', gap: spacing.xxs },
   divider: { width: 1, alignSelf: 'stretch', backgroundColor: colors.border },
   value: { fontFamily: fonts.titleBold, fontSize: font.title, color: colors.text },
   label: { fontFamily: fonts.body, fontSize: font.small, color: colors.textMuted },

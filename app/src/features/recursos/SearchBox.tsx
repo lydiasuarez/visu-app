@@ -2,7 +2,7 @@ import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 
 import { Icon } from '@/components/Icon';
-import { colors, font, fonts, radius, solidShadow, spacing, touchMin } from '@/theme';
+import { border, colors, font, fonts, radius, solidShadow, spacing, touchMin } from '@/theme';
 
 interface Props {
   value: string;
@@ -66,7 +66,7 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
     paddingLeft: spacing.md,
     borderRadius: radius.lg,
-    borderWidth: 2,
+    borderWidth: border.regular,
     borderColor: colors.border,
     backgroundColor: colors.surface,
     ...solidShadow(3),

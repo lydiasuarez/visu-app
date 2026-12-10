@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colors, font, fonts, radius, spacing } from '@/theme';
+import { border, colors, font, fonts, radius, spacing } from '@/theme';
 
 type Tone = 'light' | 'accent' | 'warm';
 
@@ -25,7 +25,7 @@ const styles = StyleSheet.create({
   chip: {
     alignSelf: 'flex-start',
     borderRadius: radius.pill,
-    borderWidth: 2,
+    borderWidth: border.regular,
     paddingHorizontal: spacing.md,
     paddingVertical: 5,
   },

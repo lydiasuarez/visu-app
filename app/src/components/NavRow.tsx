@@ -1,8 +1,19 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colors, font, fonts, radius, solidShadow, spacing, touchMin } from '@/theme';
+import {
+  border,
+  colors,
+  font,
+  fonts,
+  pressedShadow,
+  radius,
+  solidShadow,
+  spacing,
+  touchMin,
+} from '@/theme';
 
 import { Icon, type IconName } from './Icon';
+import { IconTile } from './IconTile';
 
 type Tone = 'primary' | 'accent' | 'warm';
 
@@ -29,11 +40,7 @@ export function NavRow({ title, detail, icon, tone = 'primary', number, onPress 
       accessibilityLabel={detail ? `${title}. ${detail}` : title}
       style={({ pressed }) => [styles.row, pressed && styles.pressed]}
     >
-      {icon && (
-        <View style={[styles.tile, tileStyles[tone]]}>
-          <Icon name={icon} color={inkColors[tone]} />
-        </View>
-      )}
+      {icon && <IconTile icon={icon} tone={tone} size={TILE} />}
       {number && <Text style={styles.number}>{number}</Text>}
       <View style={styles.text}>
         <Text style={styles.title}>{title}</Text>
@@ -52,19 +59,12 @@ const styles = StyleSheet.create({
     gap: spacing.md,
     padding: spacing.md,
     borderRadius: radius.xl,
-    borderWidth: 2,
+    borderWidth: border.regular,
     borderColor: colors.border,
     backgroundColor: colors.surface,
     ...solidShadow(SHADOW),
   },
-  pressed: { transform: [{ translateY: SHADOW - 1 }], ...solidShadow(1) },
-  tile: {
-    width: TILE,
-    height: TILE,
-    borderRadius: radius.md,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  pressed: pressedShadow(SHADOW),
   number: {
     width: TILE,
     textAlign: 'center',
@@ -72,19 +72,7 @@ const styles = StyleSheet.create({
     fontSize: font.body,
     color: colors.textMuted,
   },
-  text: { flex: 1, gap: 2 },
+  text: { flex: 1, gap: spacing.xxs },
   title: { fontFamily: fonts.title, fontSize: font.large, color: colors.text },
   detail: { fontFamily: fonts.body, fontSize: font.small, color: colors.textMuted },
 });
-
-const tileStyles = StyleSheet.create({
-  primary: { backgroundColor: colors.primarySoft },
-  accent: { backgroundColor: colors.accentSoft },
-  warm: { backgroundColor: colors.warmSoft },
-});
-
-const inkColors: Record<Tone, string> = {
-  primary: colors.primaryInk,
-  accent: colors.accentInk,
-  warm: colors.warmInk,
-};

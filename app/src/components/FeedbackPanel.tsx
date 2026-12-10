@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import type { explainMistake } from '@/core';
 import type { Item } from '@/core/types';
-import { colors, font, fonts, radius, solidShadow, spacing } from '@/theme';
+import { border, colors, font, fonts, radius, solidShadow, spacing } from '@/theme';
 
 import { commonNames, sharedRankText, taxonomySummary } from './format';
 import { photoSource } from './imageSource';
@@ -105,7 +105,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.xl,
     padding: spacing.lg,
     gap: spacing.xs,
-    borderWidth: 2,
+    borderWidth: border.regular,
     borderColor: colors.border,
     backgroundColor: colors.surface,
     ...solidShadow(5),
@@ -122,7 +122,7 @@ const styles = StyleSheet.create({
   common: { fontFamily: fonts.body, fontSize: font.body, color: colors.text },
   taxonomy: { fontFamily: fonts.body, fontSize: font.small, color: colors.textMuted },
   compare: { flexDirection: 'row', gap: spacing.sm },
-  compareItem: { flex: 1, gap: 2 },
+  compareItem: { flex: 1, gap: spacing.xxs },
   comparePhoto: {
     width: '100%',
     aspectRatio: 4 / 3,

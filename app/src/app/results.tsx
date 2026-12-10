@@ -4,14 +4,15 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { commonNames, countOf } from '@/components/format';
+import { IconTile } from '@/components/IconTile';
 import { NoSession } from '@/components/NoSession';
+import { PageIntro } from '@/components/PageIntro';
 import { PhotoCover } from '@/components/PhotoCover';
 import { Screen } from '@/components/Screen';
 import { SectionHead } from '@/components/SectionHead';
 import { findItem, getCatalog, sessionExit, sessionScore, topicLabel } from '@/core';
 import { openSheet } from '@/features/recursos/navigation';
 import { MistakeRow } from '@/features/resultados/MistakeRow';
-import { ResultHero } from '@/features/resultados/ResultHero';
 import { ScoreCard } from '@/features/resultados/ScoreCard';
 import { repeatMistakes, useStudy } from '@/session/store';
 import { colors, font, fonts, spacing } from '@/theme';
@@ -54,8 +55,9 @@ export default function ResultsScreen() {
         <DailyReveal hit={session.results[0].correct} itemId={session.questions[0].itemId} />
       ) : (
         <>
-          <ResultHero
-            icon="spark"
+          <PageIntro
+            align="center"
+            badge={<IconTile icon="spark" tone="accent" size={64} tilted />}
             tone="accent"
             eyebrow="Práctica completada"
             title="Este ha sido tu resultado"
@@ -94,8 +96,16 @@ function DailyReveal({ hit, itemId }: { hit: boolean; itemId: string }) {
   const item = findItem(getCatalog(), itemId);
   return (
     <>
-      <ResultHero
-        icon={hit ? 'check' : 'close'}
+      <PageIntro
+        align="center"
+        badge={
+          <IconTile
+            icon={hit ? 'check' : 'close'}
+            tone={hit ? 'correct' : 'neutral'}
+            size={64}
+            tilted
+          />
+        }
         tone={hit ? 'correct' : 'neutral'}
         eyebrow="Reto completado"
         title={hit ? '¡Buen ojo!' : 'Hoy se te ha escapado'}

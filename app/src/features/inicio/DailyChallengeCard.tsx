@@ -4,7 +4,18 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Icon } from '@/components/Icon';
 import { photoSource } from '@/components/imageSource';
-import { colors, font, fonts, overline, radius, solidShadow, spacing } from '@/theme';
+import {
+  border,
+  colors,
+  font,
+  fonts,
+  overline,
+  pressedShadow,
+  radius,
+  solidShadow,
+  spacing,
+  tilt,
+} from '@/theme';
 
 const CHALLENGE_HEIGHT = 300;
 const CHALLENGE_BLUR = 18;
@@ -65,14 +76,11 @@ export function DailyChallengeCard({ imageId, onPress }: Props) {
 
 const styles = StyleSheet.create({
   challenge: { borderRadius: radius.xxl, ...solidShadow(CHALLENGE_SHADOW) },
-  challengePressed: {
-    transform: [{ translateY: CHALLENGE_SHADOW - 2 }],
-    ...solidShadow(2),
-  },
+  challengePressed: pressedShadow(CHALLENGE_SHADOW, 2),
   challengeBox: {
     height: CHALLENGE_HEIGHT,
     borderRadius: radius.xxl,
-    borderWidth: 3,
+    borderWidth: border.thick,
     borderColor: colors.surface,
     overflow: 'hidden',
     backgroundColor: colors.photoBackground,
@@ -109,11 +117,11 @@ const styles = StyleSheet.create({
     width: MYSTERY,
     height: MYSTERY,
     borderRadius: radius.xl,
-    transform: [{ rotate: '-4deg' }],
+    transform: [{ rotate: tilt }],
     backgroundColor: colors.scrimStrong,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 3,
+    borderWidth: border.thick,
     borderColor: colors.primaryText,
   },
   mysteryText: { fontFamily: fonts.titleBold, fontSize: font.hero, color: colors.primaryText },
@@ -122,7 +130,7 @@ const styles = StyleSheet.create({
     left: spacing.lg,
     right: spacing.lg,
     bottom: spacing.lg,
-    gap: 2,
+    gap: spacing.xxs,
   },
   challengeEyebrow: { ...overline, color: colors.primaryText },
   challengeTitle: { fontFamily: fonts.titleBold, fontSize: font.title, color: colors.primaryText },

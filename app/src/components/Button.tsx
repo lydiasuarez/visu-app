@@ -1,6 +1,17 @@
 import { Pressable, StyleSheet, Text } from 'react-native';
 
-import { buttonHeight, colors, font, fonts, radius, solidShadow, spacing, touchMin } from '@/theme';
+import {
+  border,
+  buttonHeight,
+  colors,
+  font,
+  fonts,
+  pressedShadow,
+  radius,
+  solidShadow,
+  spacing,
+  touchMin,
+} from '@/theme';
 
 import { Icon, type IconName } from './Icon';
 
@@ -71,7 +82,7 @@ const styles = StyleSheet.create({
   },
   secondary: {
     backgroundColor: colors.surface,
-    borderWidth: 2,
+    borderWidth: border.regular,
     borderColor: colors.primaryBorder,
   },
   text: { backgroundColor: 'transparent' },
@@ -83,10 +94,7 @@ const styles = StyleSheet.create({
     boxShadow: 'none',
   },
   pressed: { backgroundColor: colors.primarySoft },
-  pressedPrimary: {
-    transform: [{ translateY: SHADOW - SHADOW_PRESSED }],
-    ...solidShadow(SHADOW_PRESSED, colors.primaryShadow),
-  },
+  pressedPrimary: pressedShadow(SHADOW, SHADOW_PRESSED, colors.primaryShadow),
   label: { fontSize: font.large, fontFamily: fonts.black },
   labelDisabled: { color: colors.textMuted },
 });

@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Icon, type IconName } from '@/components/Icon';
 import { SoonTag } from '@/components/SoonTag';
-import { colors, font, fonts, radius, solidShadow, spacing, touchMin } from '@/theme';
+import { border, colors, font, fonts, radius, solidShadow, spacing, touchMin } from '@/theme';
 
 /** Tarjeta que agrupa filas de ajustes, separadas por una línea. */
 export function SettingsList({ children }: { children: ReactNode }) {
@@ -46,7 +46,7 @@ export function SettingsRow({ icon, title, detail, onPress, last = false }: RowP
 const styles = StyleSheet.create({
   list: {
     borderRadius: radius.xl,
-    borderWidth: 2,
+    borderWidth: border.regular,
     borderColor: colors.border,
     backgroundColor: colors.surface,
     overflow: 'hidden',
@@ -63,7 +63,7 @@ const styles = StyleSheet.create({
   },
   separator: { borderBottomWidth: 2, borderBottomColor: colors.border },
   pressed: { backgroundColor: colors.primarySoft },
-  text: { flex: 1, gap: 2 },
+  text: { flex: 1, gap: spacing.xxs },
   title: { fontFamily: fonts.bodyBold, fontSize: font.body, color: colors.text },
   titleSoon: { color: colors.disabled },
   detail: { fontFamily: fonts.body, fontSize: font.small, color: colors.textMuted },

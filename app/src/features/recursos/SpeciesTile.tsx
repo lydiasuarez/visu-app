@@ -3,8 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { commonNames } from '@/components/format';
 import { ItemThumb } from '@/components/ItemThumb';
 import type { Item } from '@/core/types';
-import { colors, font, fonts, radius, solidShadow, spacing } from '@/theme';
-
+import { colors, font, fonts, radius, solidShadow, spacing, pressedShadow } from '@/theme';
 
 interface Props {
   item: Item;
@@ -47,7 +46,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     ...solidShadow(SHADOW),
   },
-  pressed: { transform: [{ translateY: SHADOW - 1 }], ...solidShadow(1) },
+  pressed: pressedShadow(SHADOW),
   // Esquinas propias en lugar de `overflow: hidden` en la tarjeta, que recortaría la sombra.
   thumb: {
     height: THUMB_HEIGHT,

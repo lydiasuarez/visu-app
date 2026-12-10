@@ -2,11 +2,21 @@ import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Chip } from '@/components/Chip';
+import { IconTile } from '@/components/IconTile';
 import { goBack } from '@/components/navigation';
 import { Screen } from '@/components/Screen';
 import { SegmentedControl } from '@/components/SegmentedControl';
-import { IconBadge } from '@/features/perfil/IconBadge';
-import { colors, font, fonts, lineHeight, overline, radius, solidShadow, spacing } from '@/theme';
+import {
+  border,
+  colors,
+  font,
+  fonts,
+  lineHeight,
+  overline,
+  radius,
+  solidShadow,
+  spacing,
+} from '@/theme';
 
 type Filter = 'new' | 'review' | 'resolved';
 
@@ -53,7 +63,7 @@ export default function CuratorScreen() {
       />
 
       <View style={styles.empty}>
-        <IconBadge icon="shield" size={64} />
+        <IconTile icon="shield" size={64} />
         <Text style={styles.emptyTitle}>{EMPTY[filter]}</Text>
         <Text style={styles.emptyText}>
           Cuando alguien avise de un error en una foto o en una ficha, aparecerá aquí para
@@ -74,7 +84,7 @@ const styles = StyleSheet.create({
     gap: spacing.md,
     padding: spacing.xl,
     borderRadius: radius.xl,
-    borderWidth: 2,
+    borderWidth: border.regular,
     borderColor: colors.border,
     backgroundColor: colors.surface,
     ...solidShadow(5),
