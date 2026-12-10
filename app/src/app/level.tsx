@@ -5,11 +5,13 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Button } from '@/components/Button';
 import { ChoiceCard } from '@/components/ChoiceCard';
 import { showMessage } from '@/components/dialogs';
+import { PageIntro } from '@/components/PageIntro';
 import { Screen } from '@/components/Screen';
+import { SectionHead } from '@/components/SectionHead';
 import { SegmentedControl } from '@/components/SegmentedControl';
 import { examItems, getCatalog, type FeedbackMode } from '@/core';
 import { startSession, useStudy, type ChoiceLevel } from '@/session/store';
-import { colors, font, fonts, radius, spacing, touchMin, overline } from '@/theme';
+import { colors, font, fonts, radius, solidShadow, spacing, touchMin } from '@/theme';
 
 const LEVELS: { level: 1 | 2 | 3 | 4; name: string; detail: string; enabled: boolean }[] = [
   { level: 1, name: 'Fácil', detail: '4 opciones muy diferentes', enabled: true },
@@ -28,10 +30,10 @@ const FEEDBACK_DETAIL: Record<FeedbackMode, string> = {
   end: 'Respondes todo y ves los aciertos al terminar.',
 };
 
-type SizeChoice = 10 | 20 | 'all';
-const SIZES: SizeChoice[] = [10, 20, 'all'];
+type SizeChoice = 10 | 20 | 30;
+const SIZES: SizeChoice[] = [10, 20, 30];
 
-/** Selector de nivel y tamaño de sesión (modal en iOS/Android, ruta en la web). */
+/** Configurar práctica: dificultad, número de preguntas y cuándo corregir (como en el diseño). */
 export default function LevelScreen() {
   const { topicId, topicName } = useLocalSearchParams<{ topicId?: string; topicName?: string }>();
   const { regionIds } = useStudy();
@@ -49,7 +51,7 @@ export default function LevelScreen() {
   const close = () => (router.canGoBack() ? router.back() : router.replace('/practicar'));
 
   const start = () => {
-    const count = size === 'all' ? available : Math.min(size, available);
+    const count = Math.min(size, available);
     const created = startSession({ regionIds, topicId, level, feedback, size: count });
     if (created === 0) {
       showMessage('No hay preguntas', 'Este tema todavía no tiene especies de examen.');
@@ -60,20 +62,25 @@ export default function LevelScreen() {
 
   return (
     <Screen
-      title={topicName ?? 'Nivel'}
+      title="Configurar práctica"
       backLabel="Cancelar"
       backIcon="close"
       onBack={close}
-      footer={<Button label="Empezar" onPress={start} disabled={available === 0} />}
+      footer={<Button label="Empezar práctica" onPress={start} disabled={available === 0} />}
     >
-      <Text style={styles.section} accessibilityRole="header">
-        Nivel
-      </Text>
-      <View style={styles.group} accessibilityRole="radiogroup" accessibilityLabel="Nivel">
+      <PageIntro
+        eyebrow="Antes de empezar"
+        title="Prepara tu sesión"
+        text={`${topicName ?? 'Todo el temario'} · ${available} ${available === 1 ? 'especie' : 'especies'}`}
+      />
+
+      <SectionHead title="Dificultad" />
+      <View style={styles.group} accessibilityRole="radiogroup" accessibilityLabel="Dificultad">
         {LEVELS.map((l) => (
           <ChoiceCard
             key={l.level}
-            title={`Nivel ${l.level} · ${l.name}`}
+            number={l.level}
+            title={l.name}
             detail={l.detail}
             selected={l.enabled && l.level === level}
             locked={!l.enabled}
@@ -82,27 +89,17 @@ export default function LevelScreen() {
         ))}
       </View>
 
-      <Text style={styles.section} accessibilityRole="header">
-        Corrección
-      </Text>
-      <SegmentedControl
-        label="Corrección"
-        options={FEEDBACK}
-        value={feedback}
-        onChange={setFeedback}
-      />
-      <Text style={styles.note}>{FEEDBACK_DETAIL[feedback]}</Text>
-
-      <Text style={styles.section} accessibilityRole="header">
-        Preguntas
-      </Text>
-      <View style={styles.sizes} accessibilityRole="radiogroup" accessibilityLabel="Preguntas">
+      <SectionHead title="Número de preguntas" />
+      <View
+        style={styles.sizes}
+        accessibilityRole="radiogroup"
+        accessibilityLabel="Número de preguntas"
+      >
         {SIZES.map((s) => {
           const selected = s === size;
-          const label = s === 'all' ? `Todas (${available})` : String(s);
           return (
             <Pressable
-              key={String(s)}
+              key={s}
               onPress={() => setSize(s)}
               accessibilityRole="radio"
               aria-checked={selected}
@@ -112,35 +109,65 @@ export default function LevelScreen() {
                 pressed && styles.pressed,
               ]}
             >
-              <Text style={[styles.sizeText, selected && styles.sizeTextSelected]}>{label}</Text>
+              <Text style={[styles.sizeText, selected && styles.sizeTextSelected]}>{s}</Text>
             </Pressable>
           );
         })}
       </View>
-      {typeof size === 'number' && size > available && (
+      {size > available && (
         <Text style={styles.note}>Este tema tiene {available} especies: se usarán todas.</Text>
       )}
+
+      <View style={styles.card}>
+        <Text style={styles.cardTitle} accessibilityRole="header">
+          ¿Cuándo quieres ver el resultado?
+        </Text>
+        <SegmentedControl
+          label="Corrección"
+          options={FEEDBACK}
+          value={feedback}
+          onChange={setFeedback}
+        />
+        <Text style={styles.note}>{FEEDBACK_DETAIL[feedback]}</Text>
+      </View>
     </Screen>
   );
 }
 
+const SIZE_SHADOW = 3;
+
 const styles = StyleSheet.create({
-  group: { gap: spacing.md },
-  section: { ...overline, marginTop: spacing.sm },
+  group: { gap: spacing.sm },
   pressed: { opacity: 0.75 },
   sizes: { flexDirection: 'row', gap: spacing.sm },
   size: {
     flex: 1,
-    minHeight: touchMin + 4,
+    minHeight: touchMin,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: radius.md,
+    borderRadius: radius.lg,
     borderWidth: 2,
     borderColor: colors.border,
     backgroundColor: colors.surface,
+    ...solidShadow(SIZE_SHADOW),
   },
-  sizeSelected: { borderColor: colors.primary, backgroundColor: colors.primary },
-  sizeText: { fontSize: font.body, fontFamily: fonts.bodyBold, color: colors.text },
-  sizeTextSelected: { color: colors.primaryText },
+  sizeSelected: {
+    borderColor: colors.primaryInk,
+    backgroundColor: colors.primarySoft,
+    ...solidShadow(SIZE_SHADOW, colors.primaryBorder),
+  },
+  sizeText: { fontSize: font.large, fontFamily: fonts.black, color: colors.textMuted },
+  sizeTextSelected: { color: colors.primaryInk },
   note: { fontFamily: fonts.body, fontSize: font.small, color: colors.textMuted },
+  card: {
+    gap: spacing.md,
+    marginTop: spacing.md,
+    padding: spacing.lg,
+    borderRadius: radius.xl,
+    borderWidth: 2,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+    ...solidShadow(4),
+  },
+  cardTitle: { fontFamily: fonts.title, fontSize: font.large, color: colors.text },
 });

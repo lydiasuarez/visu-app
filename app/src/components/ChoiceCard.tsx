@@ -8,6 +8,8 @@ interface Props {
   title: string;
   /** Texto pequeño en mayúsculas sobre el título (p. ej. "Comunidad autónoma"). */
   eyebrow?: string;
+  /** Número en una baldosa a la izquierda (p. ej. el nivel de dificultad). */
+  number?: number;
   /** Texto de ayuda bajo el título. Sin él, la tarjeta es una fila más baja. */
   detail?: string;
   selected: boolean;
@@ -22,6 +24,7 @@ interface Props {
 export function ChoiceCard({
   title,
   eyebrow,
+  number,
   detail,
   selected,
   kind = 'radio',
@@ -44,6 +47,11 @@ export function ChoiceCard({
         pressed && styles.pressed,
       ]}
     >
+      {number !== undefined && (
+        <View style={[styles.number, selected && styles.numberOn]}>
+          <Text style={[styles.numberText, selected && styles.numberTextOn]}>{number}</Text>
+        </View>
+      )}
       <View style={styles.text}>
         {eyebrow && <Text style={styles.eyebrow}>{eyebrow}</Text>}
         <Text
@@ -83,6 +91,7 @@ export function ChoiceCard({
 }
 
 const MARK = 24;
+const NUMBER = 38;
 
 const styles = StyleSheet.create({
   card: {
@@ -101,6 +110,17 @@ const styles = StyleSheet.create({
   locked: { backgroundColor: colors.disabledSoft, borderColor: colors.disabledSoft },
   pressed: { opacity: 0.75 },
   text: { flex: 1, gap: spacing.xs },
+  number: {
+    width: NUMBER,
+    height: NUMBER,
+    borderRadius: radius.md,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: colors.disabledSoft,
+  },
+  numberOn: { backgroundColor: colors.primaryInk },
+  numberText: { fontFamily: fonts.titleBold, fontSize: font.body, color: colors.textMuted },
+  numberTextOn: { color: colors.primaryText },
   title: { fontSize: font.large, fontFamily: fonts.bodyBold, color: colors.text },
   eyebrow: overline,
   titleCompact: { fontSize: font.body, fontFamily: fonts.body },

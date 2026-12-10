@@ -1,20 +1,14 @@
 import { expect, test } from '@playwright/test';
 
-import { chooseAndalucia } from './helpers';
+import { openTopics, wholeBlock } from './helpers';
 
 test('elegir comunidad, tema y nivel, y responder una pregunta', async ({ page }) => {
-  await chooseAndalucia(page);
-  await page.getByText('Estudiar', { exact: true }).click();
+  // Practicar → Práctica personalizada: se puede practicar un bloque entero.
+  await openTopics(page);
+  await wholeBlock(page).click();
 
-  // Temas: se puede estudiar un bloque entero.
-  await expect(page.getByText('Elige un tema o estudia un bloque entero.')).toBeVisible();
-  await page
-    .getByText(/^Todo /)
-    .first()
-    .click();
-
-  // Nivel: el nivel 1 viene elegido por defecto.
-  await page.getByText('Empezar', { exact: true }).click();
+  // Configurar práctica: la dificultad fácil viene elegida por defecto.
+  await page.getByText('Empezar práctica', { exact: true }).click();
 
   // Pregunta: 4 opciones; por defecto se corrige al momento al elegir.
   await expect(page.getByText('¿Qué especie es?')).toBeVisible();

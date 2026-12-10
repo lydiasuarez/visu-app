@@ -10,5 +10,4 @@ test.describe('vista previa del diseño (/design)', () => {
     await page.getByRole('button', { name: 'Lavender dream', exact: true }).click();
     await expect(page.getByText('PALETA · LAVENDER DREAM')).toBeVisible();
   });
-
 });

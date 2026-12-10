@@ -1,23 +1,19 @@
 import { expect, test, type Page } from '@playwright/test';
 
-import { chooseAndalucia } from './helpers';
+import { openTopics, wholeBlock } from './helpers';
 
 type Correction = 'Al momento' | 'Al final';
 
 /** Abre la primera pregunta de una sesión de 10 (tamaño por defecto) del primer bloque. */
 async function openQuestion(page: Page, correction: Correction) {
-  await chooseAndalucia(page);
-  await page.getByText('Estudiar', { exact: true }).click();
-  await page
-    .getByText(/^Todo /)
-    .first()
-    .click();
+  await openTopics(page);
+  await wholeBlock(page).click();
   // Interruptor de corrección: al elegir una posición, la otra se desactiva.
   const other: Correction = correction === 'Al momento' ? 'Al final' : 'Al momento';
   await page.getByRole('radio', { name: correction, exact: true }).click();
   await expect(page.getByRole('radio', { name: correction, exact: true })).toBeChecked();
   await expect(page.getByRole('radio', { name: other, exact: true })).not.toBeChecked();
-  await page.getByText('Empezar', { exact: true }).click();
+  await page.getByText('Empezar práctica', { exact: true }).click();
   await expect(page.getByText('¿Qué especie es?')).toBeVisible();
 }
 
