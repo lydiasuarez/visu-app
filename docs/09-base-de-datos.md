@@ -309,6 +309,12 @@ lo que necesitan ya existe en `session/account.ts`:
   `{{ .Token }}`. Por ejemplo: «Tu código para entrar en VISU es
   {{ .Token }}». Si no, el correo solo trae un enlace y desde el móvil no se
   puede entrar.
+- **Authentication → Sign In / Providers → Email:** «Email OTP Length» = **6**
+  (la app pide 6 cifras; Supabase trae 8) y «Email OTP Expiration» = 600
+  segundos (10 minutos).
+- **Authentication → URL Configuration:** «Site URL» = `http://localhost:8081`
+  mientras se prueba en la web (Supabase trae `localhost:3000`, que no existe)
+  y en «Redirect URLs» `visu://**` y `http://localhost:8081/**`.
 - **Authentication → SMTP Settings:** un SMTP propio (Resend o Brevo, ver
   «Coste»). Sin él, solo te llegarán códigos a ti.
 
