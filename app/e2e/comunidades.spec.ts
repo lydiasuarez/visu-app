@@ -2,36 +2,39 @@ import { expect, test } from '@playwright/test';
 
 import { chooseAndalucia } from './helpers';
 
-test('se eligen comunidades con casillas y se pueden cambiar después', async ({ page }) => {
+test('la bienvenida lleva a elegir comunidades con casillas y se pueden cambiar después', async ({
+  page,
+}) => {
   await page.goto('/');
-  await expect(page.getByText('¿A qué comunidades te presentas?')).toBeVisible();
+  await expect(page.getByLabel('Paso 1 de 3')).toBeVisible();
+  await page.getByRole('button', { name: 'Continuar' }).click();
+  await expect(page.getByLabel('Paso 2 de 3')).toBeVisible();
+  await page.getByRole('button', { name: 'Continuar' }).click();
+  await expect(page.getByRole('heading', { name: '¿Dónde te presentas?' })).toBeVisible();
 
-  const continuar = page.getByRole('button', { name: 'Continuar' });
+  const empezar = page.getByRole('button', { name: 'Empezar a estudiar' });
   const andalucia = page.getByRole('checkbox', { name: 'Andalucía', exact: true });
-  await expect(continuar).toBeDisabled();
+  await expect(empezar).toBeDisabled();
 
-  // Marcar y desmarcar: sin ninguna marcada no se puede continuar.
+  // Marcar y desmarcar: sin ninguna marcada no se puede empezar.
   await andalucia.click();
   await expect(andalucia).toBeChecked();
-  await expect(continuar).toBeEnabled();
+  await expect(empezar).toBeEnabled();
   await andalucia.click();
   await expect(andalucia).not.toBeChecked();
-  await expect(continuar).toBeDisabled();
-
-  // Las no disponibles no se pueden marcar.
-  await expect(page.getByRole('checkbox', { name: 'Aragón. Próximamente' })).toBeDisabled();
+  await expect(empezar).toBeDisabled();
 
   await andalucia.click();
-  await continuar.click();
+  await empezar.click();
 
   // En inicio, la comunidad es una etiqueta (no se pulsa) y cambiarla es un botón aparte.
   await expect(page.getByText('Andalucía', { exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Andalucía' })).toHaveCount(0);
   await page.getByRole('button', { name: 'Cambiar comunidad' }).click();
 
-  // Al cambiar, se vuelve al selector con lo que ya estaba marcado.
+  // Al cambiar se va directo a elegir, con lo que ya estaba marcado.
   await expect(andalucia).toBeChecked();
-  await continuar.click();
+  await empezar.click();
   await expect(page.getByText(/especies? de examen/)).toBeVisible();
 });
 

@@ -1,14 +1,17 @@
 import { router } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
+import { Image } from 'expo-image';
 import { BackHandler, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { Chip } from '@/components/Chip';
+import { IntroLayout, MapArt } from '@/components/IntroLayout';
+import { photoSource } from '@/components/imageSource';
 import { RegionPicker } from '@/components/RegionPicker';
 import { Screen } from '@/components/Screen';
 import { examItems, getCatalog, toggleRegion, type Catalog } from '@/core';
 import { setRegions, useStudy } from '@/session/store';
-import { colors, font, fonts, spacing } from '@/theme';
+import { colors, font, fonts, radius, spacing } from '@/theme';
 
 /** Inicio: elegir comunidades (una o varias) y empezar a estudiar. */
 export default function HomeScreen() {
@@ -63,9 +66,33 @@ export default function HomeScreen() {
   );
 }
 
-const QUESTION = '¿A qué comunidades te presentas?';
+// Fotos de especies del catálogo para las primeras pantallas.
+const PHOTOS = ['img-f221372c94fc', 'img-110d9b3ae797'] as const;
 
-/** Paso de elegir comunidades: se marcan una o varias y se pulsa "Continuar". */
+const SLIDES = [
+  {
+    eyebrow: 'Tu plaza empieza aquí',
+    title: ['Domina el ', 'visu', ', especie a especie'],
+    lead: 'Entrena el reconocimiento visual como te lo encontrarás en el examen: una foto y un nombre exacto.',
+  },
+  {
+    eyebrow: 'Aprendizaje progresivo',
+    title: ['De reconocer a ', 'recordar', ''],
+    lead: 'Avanza por 4 niveles: elige entre opciones, completa el epíteto y escribe el binomio sin ayuda.',
+  },
+  {
+    eyebrow: 'Personaliza tu temario',
+    title: ['¿Dónde te ', 'presentas?', ''],
+    lead: 'Adaptaremos las especies y los repasos al temario oficial de tu comunidad.',
+  },
+] as const;
+
+const QUESTION = '¿Dónde te presentas?';
+
+/**
+ * Bienvenida del diseño (tres pasos) y elección de comunidades. Al cambiar de
+ * comunidad (`onCancel`), solo se muestra el último paso y se puede cancelar.
+ */
 function RegionStep(props: {
   catalog: Catalog;
   initial: string[];
@@ -73,8 +100,12 @@ function RegionStep(props: {
   onCancel?: () => void;
 }) {
   const { catalog, onCancel } = props;
+  const last = SLIDES.length - 1;
+  const [page, setPage] = useState(onCancel ? last : 0);
   const [selected, setSelected] = useState(props.initial);
   const toggle = (id: string) => setSelected((ids) => toggleRegion(catalog, ids, id));
+  const slide = SLIDES[page];
+  const choosing = page === last;
 
   // El botón atrás de Android cancela el cambio en vez de salir de la app.
   useEffect(() => {
@@ -87,28 +118,56 @@ function RegionStep(props: {
   }, [onCancel]);
 
   return (
-    <Screen
-      onBack={onCancel}
-      backIcon="close"
-      backLabel="Cancelar"
+    <IntroLayout
+      key={page}
+      onClose={onCancel}
+      art={
+        choosing ? (
+          <MapArt />
+        ) : (
+          <Image
+            source={photoSource(PHOTOS[page])}
+            style={styles.photo}
+            contentFit="cover"
+            accessible={false}
+          />
+        )
+      }
       footer={
         <Button
-          label="Continuar"
-          onPress={() => props.onDone(selected)}
-          disabled={selected.length === 0}
+          label={choosing ? 'Empezar a estudiar' : 'Continuar'}
+          onPress={() => (choosing ? props.onDone(selected) : setPage(page + 1))}
+          disabled={choosing && selected.length === 0}
         />
       }
     >
-      <Text style={styles.appTitle}>VISU Oposiciones</Text>
-      <Text style={styles.lead}>{QUESTION}</Text>
-      <Text style={styles.hint}>Marca al menos una. Puedes elegir varias.</Text>
-      <RegionPicker
-        label={QUESTION}
-        availableIds={catalog.regions.map((r) => r.id)}
-        selectedIds={selected}
-        onToggle={toggle}
-      />
-    </Screen>
+      {!onCancel && (
+        <View
+          style={styles.dots}
+          accessibilityLabel={`Paso ${page + 1} de ${SLIDES.length}`}
+          role="img"
+        >
+          {SLIDES.map((_, i) => (
+            <View key={i} style={[styles.dot, i === page && styles.dotOn]} />
+          ))}
+        </View>
+      )}
+      <Text style={styles.eyebrow}>{slide.eyebrow}</Text>
+      <Text style={styles.introTitle} accessibilityRole="header">
+        {slide.title[0]}
+        <Text style={styles.introHighlight}>{slide.title[1]}</Text>
+        {slide.title[2]}
+      </Text>
+      <Text style={styles.introLead}>{slide.lead}</Text>
+      {choosing && (
+        <RegionPicker
+          label={QUESTION}
+          regions={catalog.regions}
+          selectedIds={selected}
+          onToggle={toggle}
+        />
+      )}
+    </IntroLayout>
   );
 }
 
@@ -121,7 +180,33 @@ const styles = StyleSheet.create({
     marginTop: spacing.lg,
   },
   lead: { fontFamily: fonts.body, fontSize: font.large, color: colors.textMuted },
-  hint: { fontFamily: fonts.body, fontSize: font.small, color: colors.textMuted },
+  photo: { flex: 1 },
+  dots: { flexDirection: 'row', gap: spacing.xs + 2, alignItems: 'center', height: spacing.xl },
+  dot: { width: 8, height: 8, borderRadius: radius.pill, backgroundColor: colors.border },
+  dotOn: { width: 28, backgroundColor: colors.primary },
+  eyebrow: {
+    fontFamily: fonts.black,
+    fontSize: font.small,
+    color: colors.primaryInk,
+    textTransform: 'uppercase',
+    letterSpacing: 1.5,
+  },
+  introTitle: {
+    fontFamily: fonts.titleBold,
+    fontSize: 32,
+    lineHeight: 34,
+    color: colors.text,
+    textAlign: 'center',
+  },
+  introHighlight: { color: colors.primaryInk },
+  introLead: {
+    fontFamily: fonts.body,
+    fontSize: font.body,
+    lineHeight: 24,
+    color: colors.textMuted,
+    textAlign: 'center',
+    marginBottom: spacing.sm,
+  },
   regions: { gap: spacing.xs },
   caption: {
     fontFamily: fonts.bodyBold,

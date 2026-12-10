@@ -6,6 +6,8 @@ import { Icon } from './Icon';
 
 interface Props {
   title: string;
+  /** Texto pequeño en mayúsculas sobre el título (p. ej. "Comunidad autónoma"). */
+  eyebrow?: string;
   /** Texto de ayuda bajo el título. Sin él, la tarjeta es una fila más baja. */
   detail?: string;
   selected: boolean;
@@ -19,6 +21,7 @@ interface Props {
 /** Tarjeta elegible de un grupo (nivel, modo de corrección, comunidades…). */
 export function ChoiceCard({
   title,
+  eyebrow,
   detail,
   selected,
   kind = 'radio',
@@ -42,7 +45,8 @@ export function ChoiceCard({
       ]}
     >
       <View style={styles.text}>
-        <Text style={[styles.title, !detail && styles.titleCompact, locked && styles.titleLocked]}>
+        {eyebrow && <Text style={styles.eyebrow}>{eyebrow}</Text>}
+        <Text style={[styles.title, !detail && !eyebrow && styles.titleCompact, locked && styles.titleLocked]}>
           {title}
         </Text>
         {detail && <Text style={styles.detail}>{detail}</Text>}
@@ -92,6 +96,13 @@ const styles = StyleSheet.create({
   pressed: { opacity: 0.75 },
   text: { flex: 1, gap: spacing.xs },
   title: { fontSize: font.large, fontFamily: fonts.bodyBold, color: colors.text },
+  eyebrow: {
+    fontFamily: fonts.bodyBold,
+    fontSize: font.small,
+    color: colors.textMuted,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+  },
   titleCompact: { fontSize: font.body, fontFamily: fonts.body },
   // Solo en controles desactivados (WCAG los exime del contraste mínimo).
   titleLocked: { color: colors.disabled },
