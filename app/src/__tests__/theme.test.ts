@@ -29,6 +29,8 @@ const textPairs: [keyof typeof colors, keyof typeof colors][] = [
   ['wrong', 'wrongSoft'],
   ['wrong', 'surface'],
   ['accentInk', 'accentSoft'],
+  ['accentInk', 'background'], // antetítulo del resumen
+  ['correct', 'background'], // antetítulo del reto acertado
   ['warmInk', 'warmSoft'],
 ];
 

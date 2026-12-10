@@ -97,7 +97,7 @@ test('al momento: sesión completa con "Ver por qué", nota exacta y "Repetir fa
   }
 
   // Cada pregunta cuenta una vez: los aciertos marcados en verde = la nota.
-  await expect(page.getByText(`${10 - fails}/10`, { exact: true })).toBeVisible();
+  await expect(page.getByLabel(new RegExp(`^${10 - fails} de 10 aciertos`))).toBeVisible();
 
   // Eligiendo siempre la primera, acertar las 10 es casi imposible ((1/4)^10): habrá fallos.
   expect(fails).toBeGreaterThan(0);
@@ -150,9 +150,9 @@ test('al final: no corrige, guarda la última opción elegida y la nota cuenta u
     await next.click();
   }
 
-  const score = page.getByText(/^\d+\/10$/);
+  const score = page.getByLabel(/^\d+ de 10 aciertos/);
   await expect(score).toBeVisible();
-  const hits = Number((await score.textContent())!.split('/')[0]);
+  const hits = Number((await score.getAttribute('aria-label'))!.split(' ')[0]);
   // Los fallos listados son respuestas elegidas en último lugar.
   const answered = await page.getByText(/^Respondiste /).allTextContents();
   expect(answered).toHaveLength(10 - hits);

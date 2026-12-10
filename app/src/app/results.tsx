@@ -1,137 +1,128 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
-import { FeedbackPanel } from '@/components/FeedbackPanel';
-import { Icon } from '@/components/Icon';
+import { commonNames, countOf } from '@/components/format';
 import { NoSession } from '@/components/NoSession';
+import { PhotoCover } from '@/components/PhotoCover';
 import { Screen } from '@/components/Screen';
-import { explainMistake, getCatalog, sessionExit } from '@/core';
+import { SectionHead } from '@/components/SectionHead';
+import { getCatalog, getItem, sessionExit, sessionScore } from '@/core';
+import { openSheet } from '@/features/recursos/navigation';
+import { MistakeRow } from '@/features/resultados/MistakeRow';
+import { ResultHero } from '@/features/resultados/ResultHero';
+import { ScoreCard } from '@/features/resultados/ScoreCard';
 import { repeatMistakes, useStudy } from '@/session/store';
-import { colors, font, fonts, radius, spacing, touchMin, overline } from '@/theme';
+import { colors, font, fonts, spacing } from '@/theme';
 
-/** Resultados de la sesión: puntuación y lista de fallos. */
+/** Resumen de la sesión (como en el diseño): resultado, fallos explicados y adónde seguir. */
 export default function ResultsScreen() {
   const { session } = useStudy();
-  const catalog = getCatalog();
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
-  if (!session) {
-    return <NoSession title="Resultados" message="No hay resultados todavía." />;
-  }
+  if (!session) return <NoSession title="Resultados" message="No hay resultados todavía." />;
 
+  const catalog = getCatalog();
   const exit = sessionExit(session.origin, session.topicId);
-  const results = session.results;
-  const hits = results.filter((r) => r.correct).length;
-  const mistakes = results.filter((r) => !r.correct);
-  const pct = results.length ? Math.round((hits / results.length) * 100) : 0;
-  const nameOf = (id?: string) =>
-    (id && catalog.items.find((i) => i.id === id)?.answer.name) || '—';
+  const score = sessionScore(session.results);
+  const mistakes = session.results.filter((r) => !r.correct);
+  const daily = session.origin === 'daily';
 
   const repeat = () => {
     if (repeatMistakes() > 0) router.replace('/quiz');
   };
 
-  return (
-    <Screen
-      title="Resultados"
-      footer={
-        <>
-          {mistakes.length > 0 && <Button label="Repetir fallos" onPress={repeat} />}
-          <Button
-            label={exit.label}
-            variant="secondary"
-            onPress={() => router.dismissTo(exit.route)}
-          />
-        </>
-      }
-    >
-      <View style={styles.scoreBox}>
-        <Text style={styles.score}>
-          {hits}/{results.length}
-        </Text>
-        <Text style={styles.muted}>
-          {pct}% de aciertos · Nivel {session.level}
-        </Text>
-      </View>
+  const footer = (
+    <>
+      {daily ? (
+        <Button label="Descubrir la ficha" onPress={() => openSheet(session.questions[0].itemId)} />
+      ) : (
+        mistakes.length > 0 && <Button label="Repetir fallos" onPress={repeat} />
+      )}
+      <Button label={exit.label} variant="secondary" onPress={() => router.dismissTo(exit.route)} />
+    </>
+  );
 
-      {mistakes.length === 0 ? (
-        <Text style={styles.perfect}>¡Sin fallos! 🎉</Text>
+  return (
+    <Screen title={daily ? 'Reto del día' : 'Resumen de práctica'} footer={footer}>
+      {daily ? (
+        <DailyReveal hit={score.hits === 1} itemId={session.questions[0].itemId} />
       ) : (
         <>
-          <Text style={styles.section}>Fallos ({mistakes.length})</Text>
-          {mistakes.map((r, i) => {
-            const item = catalog.items.find((it) => it.id === r.question.itemId);
-            const open = openIndex === i;
-            const explanation =
-              open && item && r.answeredItemId
-                ? explainMistake(catalog, item.id, r.answeredItemId)
-                : undefined;
-            return (
-              <View key={`${r.question.itemId}-${i}`} style={styles.mistake}>
-                <Pressable
-                  onPress={() => setOpenIndex(open ? null : i)}
-                  accessibilityRole="button"
-                  aria-expanded={open}
-                  style={styles.mistakeHeader}
-                >
-                  <View style={styles.flex}>
-                    <Text style={styles.correctName}>{item?.answer.name ?? r.question.itemId}</Text>
-                    <Text style={styles.chosen}>
-                      Respondiste <Text style={styles.italic}>{nameOf(r.answeredItemId)}</Text>
-                    </Text>
-                  </View>
-                  <Icon name={open ? 'up' : 'down'} color={colors.textMuted} />
-                </Pressable>
-                {/* La misma explicación que "Ver por qué" durante el test. */}
-                {item && explanation && (
-                  <FeedbackPanel
-                    correctItem={item}
-                    correctImageId={r.question.imageId}
-                    explanation={explanation}
-                  />
-                )}
-              </View>
-            );
-          })}
+          <ResultHero
+            icon="spark"
+            tone="accent"
+            eyebrow="Práctica completada"
+            title="Este ha sido tu resultado"
+            text={`${topicName(session.topicId)} · ${countOf(score.total, 'pregunta', 'preguntas')}`}
+          />
+          <ScoreCard score={score} />
         </>
       )}
+
+      {mistakes.length > 0 ? (
+        <>
+          <SectionHead
+            title="Respuestas incorrectas"
+            right={countOf(mistakes.length, 'fallo', 'fallos')}
+          />
+          <View style={styles.list}>
+            {mistakes.map((r, i) => (
+              <MistakeRow
+                key={`${r.question.itemId}-${i}`}
+                result={r}
+                open={openIndex === i}
+                onToggle={() => setOpenIndex(openIndex === i ? null : i)}
+              />
+            ))}
+          </View>
+        </>
+      ) : (
+        !daily && <Text style={styles.perfect}>¡Sin fallos!</Text>
+      )}
     </Screen>
+  );
+
+  function topicName(topicId?: string): string {
+    return catalog.topics.find((t) => t.id === topicId)?.name ?? 'Todo el temario';
+  }
+}
+
+/** Reto del día: si se acertó y la especie revelada. */
+function DailyReveal({ hit, itemId }: { hit: boolean; itemId: string }) {
+  const item = getItem(getCatalog(), itemId);
+  return (
+    <>
+      <ResultHero
+        icon={hit ? 'check' : 'close'}
+        tone={hit ? 'correct' : 'neutral'}
+        eyebrow="Reto completado"
+        title={hit ? '¡Buen ojo!' : 'Hoy se te ha escapado'}
+        text={
+          hit
+            ? 'Has reconocido la especie de hoy.'
+            : 'No pasa nada: ahora ya tienes una pista más para recordarla.'
+        }
+      />
+      <PhotoCover
+        imageId={item.image_ids[0]}
+        eyebrow="La especie de hoy"
+        title={item.answer.name}
+        italicTitle
+        detail={commonNames(item)}
+        height={240}
+      />
+    </>
   );
 }
 
 const styles = StyleSheet.create({
-  flex: { flex: 1 },
-  scoreBox: {
-    alignItems: 'center',
-    paddingVertical: spacing.xl,
-    borderRadius: radius.lg,
-    backgroundColor: colors.surface,
-    gap: spacing.xs,
-  },
-  score: { fontSize: 48, fontFamily: fonts.titleBold, color: colors.primary },
-  muted: { fontFamily: fonts.body, fontSize: font.small, color: colors.textMuted },
+  list: { gap: spacing.sm },
   perfect: {
     fontSize: font.large,
     textAlign: 'center',
     color: colors.correct,
     fontFamily: fonts.bodyBold,
   },
-  section: { ...overline, marginTop: spacing.sm },
-  mistake: { gap: spacing.sm },
-  mistakeHeader: {
-    minHeight: touchMin + 8,
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: spacing.md,
-    gap: spacing.sm,
-    borderRadius: radius.md,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-  },
-  correctName: { fontSize: font.large, fontFamily: fonts.italic, color: colors.text },
-  chosen: { fontFamily: fonts.body, fontSize: font.small, color: colors.wrong },
-  italic: { fontFamily: fonts.italic },
 });

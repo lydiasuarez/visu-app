@@ -1,20 +1,16 @@
-import { Image } from 'expo-image';
-import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { especies } from '@/components/format';
-import { photoSource } from '@/components/imageSource';
 import { goBack } from '@/components/navigation';
 import { NavRow } from '@/components/NavRow';
+import { PhotoCover } from '@/components/PhotoCover';
 import { Screen } from '@/components/Screen';
 import { SectionHead } from '@/components/SectionHead';
 import { examItems, getCatalog, topicTree, withSpecies, type TopicNode } from '@/core';
 import { useStudy } from '@/session/store';
-import { colors, font, fonts, overline, radius, solidShadow, spacing } from '@/theme';
-
-const COVER_HEIGHT = 200;
+import { spacing } from '@/theme';
 
 function configure(node: TopicNode) {
   router.push({
@@ -37,27 +33,12 @@ export default function TopicsScreen() {
         const cover = examItems(catalog, { regionIds, topicId: block.topic.id })[0];
         return (
           <View key={block.topic.id} style={styles.block}>
-            <View style={styles.cover}>
-              {cover && (
-                <Image
-                  source={photoSource(cover.image_ids[0])}
-                  style={StyleSheet.absoluteFill}
-                  contentFit="cover"
-                  accessible={false}
-                />
-              )}
-              <LinearGradient
-                colors={['transparent', colors.scrim, colors.photoBackground]}
-                style={StyleSheet.absoluteFill}
-              />
-              <View style={styles.coverText}>
-                <Text style={styles.coverEyebrow}>Bloque</Text>
-                <Text style={styles.coverTitle} accessibilityRole="header">
-                  {block.topic.name}
-                </Text>
-                <Text style={styles.coverDetail}>{especies(block.examCount)}</Text>
-              </View>
-            </View>
+            <PhotoCover
+              imageId={cover?.image_ids[0]}
+              eyebrow="Bloque"
+              title={block.topic.name}
+              detail={especies(block.examCount)}
+            />
             <Button
               label={`Practicar todo ${block.topic.name}`}
               icon="study"
@@ -96,18 +77,5 @@ export default function TopicsScreen() {
 
 const styles = StyleSheet.create({
   block: { gap: spacing.md },
-  cover: {
-    height: COVER_HEIGHT,
-    borderRadius: radius.xxl,
-    borderWidth: 3,
-    borderColor: colors.surface,
-    overflow: 'hidden',
-    backgroundColor: colors.photoBackground,
-    ...solidShadow(6),
-  },
-  coverText: { position: 'absolute', left: spacing.lg, right: spacing.lg, bottom: spacing.lg },
-  coverEyebrow: { ...overline, color: colors.primaryText },
-  coverTitle: { fontFamily: fonts.titleBold, fontSize: font.heading, color: colors.primaryText },
-  coverDetail: { fontFamily: fonts.body, fontSize: font.small, color: colors.primaryText },
   group: { gap: spacing.sm },
 });

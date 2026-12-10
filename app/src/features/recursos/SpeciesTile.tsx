@@ -1,10 +1,10 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { commonNames } from '@/components/format';
+import { ItemThumb } from '@/components/ItemThumb';
 import type { Item } from '@/core/types';
 import { colors, font, fonts, radius, solidShadow, spacing } from '@/theme';
 
-import { ItemThumb } from './ItemThumb';
 
 interface Props {
   item: Item;
