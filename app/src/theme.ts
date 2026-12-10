@@ -1,7 +1,7 @@
 /**
  * Colores, espaciados, radios, sombras y fuentes compartidos por toda la
  * interfaz. Paleta "Verde C + rosa bebé": verde como color principal, rosa
- * bebé para lo destacado y amarillo mantequilla para rachas y logros.
+ * bebé para lo destacado y amarillo mantequilla para Premium y avisos.
  *
  * Antes de tocar colores, ver docs/paletas.md (paleta en uso, reglas y
  * paletas ya descartadas). Ningún otro archivo escribe colores a mano.
@@ -39,7 +39,7 @@ export const colors = {
   accent: '#F4B8CB',
   accentInk: '#A8476D',
   accentSoft: '#FDEEF3',
-  /** Amarillo mantequilla: rachas, XP y logros. */
+  /** Amarillo mantequilla: Premium y avisos. */
   warm: '#F8E7A8',
   warmInk: '#7D5F00',
   warmSoft: '#FDF7DF',

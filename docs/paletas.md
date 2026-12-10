@@ -16,7 +16,7 @@
 ## Paleta en uso: «Verde C + rosa bebé» (elegida por la usuaria, dic. 2026)
 
 Verde como color principal, rosa bebé para lo destacado y amarillo mantequilla
-para rachas y logros, sobre un fondo gris muy claro y neutro.
+para Premium y avisos, sobre un fondo gris muy claro y neutro.
 
 | Token | Color | Para qué |
 | --- | --- | --- |
@@ -41,7 +41,7 @@ para rachas y logros, sobre un fondo gris muy claro y neutro.
 | `accent` | `#F4B8CB` | Rosa bebé: reto del día, comunidad, destacados |
 | `accentInk` | `#A8476D` | Texto rosa (sobre `accentSoft` o blanco) |
 | `accentSoft` | `#FDEEF3` | Fondo rosa suave |
-| `warm` | `#F8E7A8` | Amarillo mantequilla: rachas, XP, logros, Premium |
+| `warm` | `#F8E7A8` | Amarillo mantequilla: Premium y avisos |
 | `warmInk` | `#7D5F00` | Texto amarillo oscuro (sobre `warmSoft`) |
 | `warmSoft` | `#FDF7DF` | Fondo amarillo suave |
 | `warmBorder` | `#EFD98A` | Borde amarillo |

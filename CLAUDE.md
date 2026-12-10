@@ -13,6 +13,8 @@ App móvil (Expo / React Native, carpeta `app/`) para opositores que entrenan la
 - Prefiere **ampliar** un componente existente (una prop o variante nueva) antes que crear otro parecido.
 - Si un trozo de código se repite en dos sitios, extráelo a un componente o función compartida.
 - La lógica va en `core/` (TypeScript puro, sin React Native) para poder probarla; las pantallas de `src/app/` solo la usan.
+- **Datos:** hoy todo es local, pero en el futuro irá a una base de datos. Las pantallas nunca leen JSON, almacenamiento ni red directamente: solo `core/` (catálogo, vía `core/bundled.ts`) y `session/store.ts` (lo que guarda el usuario). Ver `docs/08-datos-local-y-base-de-datos.md`.
+- **Sin experiencia (XP), puntos, niveles de usuario ni progreso inventado** en la app.
 
 ## Pruebas obligatorias
 
