@@ -1,0 +1,13 @@
+{
+  "name": "visu-db-tools",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node run-tests.mjs",
+    "catalog-sql": "node build-catalog-sql.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "@electric-sql/pglite-pgtap": "0.1.3"
+  }
+}

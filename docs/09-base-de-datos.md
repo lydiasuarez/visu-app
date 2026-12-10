@@ -1,0 +1,275 @@
+# Base de datos (Supabase): diseño
+
+Estado: **diseño y migraciones listos y probados en local. La app todavía no
+se conecta** (ver «Propuesta de integración», pendiente de tu aprobación).
+
+## En dos frases
+
+- El **catálogo** (especies, temas, comunidades, fotos y confusiones) está en
+  la base de datos con los **mismos ids** que en `catalog/`. Lo lee cualquiera
+  y solo lo cambian los revisores.
+- Lo de **cada usuario** (comunidades elegidas, sesiones, respuestas e
+  incidencias) solo lo ve y lo toca ese usuario. Al borrar la cuenta
+  desaparece todo de golpe.
+
+La app sigue funcionando **sin conexión**: el catálogo va dentro de la app,
+y la base de datos solo sirve para recibir novedades y guardar lo del usuario
+en la nube.
+
+## Decisiones
+
+| Decisión | Por qué |
+| --- | --- |
+| Supabase (PostgreSQL + Auth + Storage), región París `eu-west-3` | Ya decidido. Datos dentro de la UE (RGPD). |
+| Ids de texto estables (`cestum-veneris`, `andalucia`) como claves | Son los mismos que en el JSON y en la app: no hay que traducir nada. |
+| Las especies y las fotos no se borran: se **retiran** (`published = false`) | Las respuestas antiguas de los usuarios siguen apuntando a algo que existe. |
+| Taxonomía, procedencias y problemas en columnas `jsonb` | Tienen la misma forma que en `catalog/schema/catalog.schema.json`. No se buscan por dentro, así que no hace falta partirlas en tablas. |
+| El móvil crea el id de cada sesión (uuid) | Una sesión hecha sin conexión se sube más tarde sin duplicarse. |
+| Se guarda lo mínimo del usuario | Ni nombre ni email en nuestras tablas (el email lo guarda Auth). **Nada de XP, puntos ni niveles.** |
+| Revisores en una tabla aparte (`reviewers`) que solo cambia el administrador | Nadie puede nombrarse revisor desde la app. |
+
+## Tablas
+
+### Catálogo (`supabase/migrations/…_catalogo.sql`)
+
+| Tabla | Qué guarda | Clave | Equivale en `catalog/` |
+| --- | --- | --- | --- |
+| `regions` | Comunidades | `id` | `regions.json` |
+| `topics` | Temas en árbol (`parent_id` → otro tema) | `id` | `topics.json` (`order` → `sort_order`) |
+| `items` | Especies (y en el futuro rocas, minerales, fósiles) | `id` | `items.json` (`answer.*` → `answer_name`, `answer_genus`, `answer_epithet`) |
+| `item_topics` | Temas de cada especie, con su orden | `item_id` + `topic_id` | `topic_ids` |
+| `item_regions` | Comunidades de cada especie | `item_id` + `region_id` | `regions` |
+| `images` | Fotos: datos y ruta del archivo | `id` | `images.json` (+ `position` = orden en `image_ids`) |
+| `confusions` / `confusion_items` | Especies que se confunden | `id` / `confusion_id` + `item_id` | `confusions.json` |
+| `catalog_releases` | Una fila por publicación (versión, fecha y quién; esto último solo lo ve el administrador) | `version` | — |
+
+### Usuario
+
+| Tabla | Qué guarda | Clave |
+| --- | --- | --- |
+| `profiles` | Una fila por cuenta (se crea sola al registrarse). Para futuras preferencias. | `id` = id del usuario |
+| `user_regions` | Comunidades a las que se presenta | `user_id` + `region_id` |
+| `practice_sessions` | Cada sesión terminada: origen (práctica o reto del día), nivel, corrección, tema, comunidades, nº de preguntas, inicio y fin. No se modifica después. | `id` (uuid del móvil) |
+| `answers` | Cada respuesta: especie, foto, opciones mostradas, qué eligió o escribió, si acertó y cuánto tardó. Solo se añaden; no se cambian. | `id`; única por `session_id` + `position` |
+| `reports` | Incidencias: especie, foto, tipo, texto, estado (abierta, aceptada, rechazada, corregida) y nota del revisor | `id` |
+| `reviewers` | Quién es revisor | `user_id` |
+
+Todas las tablas de usuario apuntan a `auth.users` con **borrado en cascada**.
+Una respuesta solo puede ir en una sesión **del mismo usuario** (clave ajena
+doble `session_id` + `user_id`).
+
+### Índices
+
+Además de las claves primarias, hay un índice en cada columna por la que se
+filtra o se une:
+`topics(parent_id)`, `item_topics(topic_id)`, `item_regions(region_id)`,
+`images(item_id, position)`, `confusion_items(item_id)`,
+`practice_sessions(user_id, started_at)`, `answers(user_id, item_id)`,
+`reports(user_id, created_at)`, `reports(item_id)` y uno parcial con las
+incidencias abiertas (lo que verá el panel del revisor).
+
+## Seguridad por fila (RLS)
+
+Cada petición llega como **anon** (sin cuenta) o como **authenticated** (con
+cuenta, y `auth.uid()` es su id). En cada tabla primero se quitan todos los
+permisos y luego se da solo lo necesario. Además, cada política dice a qué
+rol se aplica.
+
+| | Sin cuenta | Usuario | Revisor |
+| --- | --- | --- | --- |
+| Catálogo | Leer lo publicado | Leer lo publicado | Leer todo; añadir y modificar. Las especies y fotos no se borran. |
+| Perfil, comunidades, sesiones, respuestas | Nada | Solo lo suyo. Las respuestas no se modifican. | Igual que un usuario |
+| Incidencias | Nada | Crear (siempre «abierta»), ver las suyas y retirarlas mientras estén abiertas | Ver todas; cambiar **solo** el estado y su nota, firmando con su propio id |
+| `get_catalog` (todo el catálogo de una vez) | Sí | Sí | Sí (también lo retirado) |
+| `publish_catalog` | No | No | Sí |
+| `delete_my_account` | No | Sí (solo su cuenta) | Sí (solo su cuenta) |
+| Fotos en Storage | Descargar | Descargar | Descargar (se suben con la CLI) |
+
+**Límites contra el abuso** (para no llenar los 500 MB del plan gratis):
+listas y textos con tamaño máximo, como mucho 200 sesiones al día (de hasta
+200 respuestas cada una) y 20 incidencias al día por usuario.
+
+Las funciones con permisos especiales (`security definer`) fijan
+`search_path` vacío, y las de ayuda viven en el esquema `private`, que la API
+no expone.
+
+## Borrar la cuenta (RGPD, derecho de supresión)
+
+La app llama a `delete_my_account()`. Esta función borra la fila del usuario
+en `auth.users` y la base de datos borra **en cascada** su perfil, sus
+comunidades, sus sesiones (y con ellas sus respuestas), sus incidencias, su
+permiso de revisor y sus inicios de sesión. Si revisó incidencias de otros,
+en esas solo se borra quién las revisó. El catálogo y los datos de otros
+usuarios no se tocan (lo comprueba `06_borrar_cuenta.test.sql`).
+
+Ojo con dos cosas:
+
+- El token de acceso que ya tenía el móvil sigue valiendo hasta que caduca
+  (por defecto, 1 hora), aunque ya no queden datos que leer. Tras borrar, la
+  app cierra la sesión y borra lo guardado en el móvil.
+- Supabase no deja borrar a un usuario que es dueño de archivos de Storage.
+  Por eso **nadie sube archivos desde la app** (no hay permisos para ello):
+  las fotos del catálogo se suben con la CLI o la clave secreta, sin dueño.
+- Supabase guarda registros técnicos (IP, intentos de inicio de sesión) que no
+  dependen de estas tablas. Hay que mencionarlos en la política de privacidad.
+
+## Publicar el catálogo desde `catalog/`
+
+Todo pasa por una función: `publish_catalog(catálogo)`. Recibe el catálogo
+entero, con la misma forma que `catalog/*.json` juntos, y:
+
+1. añade o actualiza comunidades, temas, especies, fotos y confusiones;
+2. retira las especies y fotos que ya no vienen;
+3. rehace los temas y comunidades de cada especie y las confusiones;
+4. guarda una fila en `catalog_releases` y devuelve la versión nueva.
+
+Es «todo o nada»: si algo falla, no cambia nada. Y se puede repetir sin
+problema.
+
+```bash
+# En local: seed.sql = el catálogo de catalog/ (lo carga `supabase db reset`)
+cd tools/db && npm install && npm run catalog-sql
+
+# En el proyecto real (cuando lo decidas):
+node tools/db/build-catalog-sql.mjs --out /tmp/publicar.sql
+psql "$SUPABASE_DB_URL" -f /tmp/publicar.sql
+# Fotos nuevas al bucket público catalog-images (misma ruta que `file`):
+supabase storage cp -r catalog/images ss:///catalog-images/images --experimental
+```
+
+## Sin conexión y sincronización
+
+**Catálogo: lo empaquetado manda hasta que llegue algo más nuevo.**
+
+1. Al arrancar se usa el último catálogo descargado o, si no hay ninguno, el
+   que va dentro de la app. Funciona sin red desde el primer momento.
+2. Con red, se pide solo la última versión (`catalog_releases`, una fila
+   pequeña). Si es la misma que ya tiene, no se descarga nada más.
+3. Si hay una versión nueva, se pide `get_catalog()`: todo el catálogo en una
+   sola respuesta (unos 100 KB). Así nunca llega un catálogo a medio publicar.
+   Se monta con `catalogFromRows` (`app/src/core/dbCatalog.ts`) y se guarda
+   en el móvil para la próxima vez.
+4. Fotos: las de la app ya están dentro. Solo se descargan las **nuevas**, una
+   vez, desde el bucket público, y se guardan en el móvil. Así se gasta muy
+   poco tráfico.
+
+**Datos del usuario: primero en el móvil y luego en la nube.**
+
+- Todo se guarda primero en el móvil, como hoy. Las sesiones terminadas van a
+  una cola de pendientes.
+- Con cuenta y red, la cola se sube: la sesión con `on conflict do nothing` y
+  sus respuestas con `on conflict (session_id, position) do nothing`. Si se
+  corta a medias, se reintenta sin duplicar nada. Lo que se sube bien sale de
+  la cola. Las filas se montan con `sessionToRows`
+  (`app/src/core/dbSession.ts`), que ya respeta los límites de la base de
+  datos.
+- Si la base de datos rechaza una fila por un dato imposible (códigos 23503
+  o 23514, p. ej. una especie que aún no está publicada), esa sesión se aparta
+  y no se reintenta, para que no atasque la cola. Por eso hay que **publicar el
+  catálogo antes de sacar una versión nueva de la app** con especies nuevas.
+- Comunidades: al iniciar sesión se leen de la nube; si allí no hay ninguna,
+  se suben las del móvil. Después, cada cambio se guarda en los dos sitios.
+
+## Coste (plan gratis)
+
+Límites aproximados del plan gratis (compruébalos en supabase.com/pricing):
+500 MB de base de datos, 1 GB en Storage y 5 GB de tráfico al mes. Además, el
+proyecto se **pausa tras una semana sin uso**: se reactiva desde el panel.
+
+- Catálogo: unos cientos de KB. Las fotos (9 MB) van en la app, y el bucket
+  limita cada foto a 2 MB y a JPEG, PNG o WebP.
+- La consulta de versión es diminuta y el catálogo solo se descarga cuando
+  cambia.
+- Cada respuesta ocupa unos 200 bytes. 100 usuarios × 2000 respuestas son
+  unos 40 MB. Si algún día crece mucho, se puede resumir lo antiguo.
+- **Email:** el envío de correo que trae Supabase solo llega a los miembros
+  del equipo del proyecto y con muy pocos envíos por hora. Para usuarios reales
+  hace falta un SMTP propio (Resend o Brevo tienen plan gratis). También
+  conviene activar el captcha de Auth (Turnstile o hCaptcha) contra los
+  registros masivos.
+- **Copias de seguridad:** el plan gratis no deja descargarlas. Conviene hacer
+  un `pg_dump` de vez en cuando.
+
+## Pruebas
+
+| Qué | Dónde | Cómo |
+| --- | --- | --- |
+| Seguridad por fila, publicación, cupos y borrado de cuenta (pgTAP, 85 comprobaciones) | `supabase/tests/database/*.test.sql` | Sin Docker: `cd tools/db && npm install && npm test` (PGlite, PostgreSQL en memoria). Con Docker: `supabase start && supabase test db`. |
+| Filas ↔ tipos de la app | `app/src/core/__tests__/dbCatalog.test.ts`, `dbSession.test.ts` | `cd app && npm test` |
+
+`tools/db/supabase-shim.sql` imita lo mínimo de Supabase (roles, permisos por
+defecto, `auth.users`, `auth.uid()`, `storage`) para que las mismas pruebas
+funcionen en PGlite. No es Supabase de verdad: **antes del primer despliegue
+hay que pasar `supabase test db` una vez con Docker**. Así se comprueba lo que
+PGlite no imita, como las cascadas reales de `auth` o los permisos del rol
+`postgres`.
+
+## Propuesta de integración (sin aplicar)
+
+Las pantallas **no cambian**: solo cambia el interior de los dos puntos de
+acceso a datos.
+
+### `core/bundled.ts`
+
+```ts
+let current: Catalog = catalog;               // el empaquetado, como hoy
+export function getCatalog(): Catalog { return current; }   // sigue siendo síncrona
+
+/** Al arrancar: copia guardada en el móvil y, si hay red, la versión nueva. */
+export async function refreshCatalog(): Promise<void> {
+  current = (await readCachedCatalog()) ?? current;
+  const remote = await fetchLatestVersion();           // catalog_releases
+  if (remote === null || remote === (await cachedVersion())) return;
+  const snapshot: CatalogSnapshot = await rpc('get_catalog');   // una sola petición
+  current = catalogFromRows(snapshot);
+  await saveCachedCatalog(snapshot.version, current);
+  await downloadMissingImages(current);                 // solo las que no van en la app
+}
+
+export function getImageSource(imageId: string) {
+  return imageSources[imageId] ?? { uri: cachedImageUri(imageId) };
+}
+```
+
+### `session/store.ts`
+
+- `loadSaved()` llama también a `refreshCatalog()` y, si hay sesión de Auth,
+  baja las comunidades y sube la cola pendiente. Nunca bloquea el arranque:
+  ya tiene un tiempo máximo.
+- `setRegions()` guarda en el móvil como hoy y, con cuenta, en `user_regions`.
+- Al terminar una sesión: `sessionToRows(...)` → cola → subida.
+- Funciones nuevas con nombre: `signIn…`, `signOut()` y `deleteAccount()`.
+  Esta última llama a `delete_my_account`, cierra la sesión y borra lo
+  guardado en el móvil. Sin red, avisa de que hace falta conexión.
+- El cliente de Supabase (`@supabase/supabase-js`) se crea solo aquí, con
+  `EXPO_PUBLIC_SUPABASE_URL` y `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (ver
+  `.env.example`). Antes de instalarlo hay que consultar la guía de Supabase
+  para Expo de la versión instalada.
+- `app/src/__tests__/data-access.test.ts` seguirá vigilando que nadie más
+  hable con la red. Habrá que añadir `supabase` a su lista de patrones.
+
+## Aplicar al proyecto de Supabase (cuando lo decidas)
+
+En tu ordenador, con la CLI de Supabase instalada, desde la raíz del repositorio:
+
+```bash
+supabase login                              # abre el navegador
+supabase link --project-ref <ref>           # <ref>: Project Settings → General
+supabase db push                            # aplica supabase/migrations/
+node tools/db/build-catalog-sql.mjs --out /tmp/publicar.sql
+psql "$SUPABASE_DB_URL" -f /tmp/publicar.sql   # carga el catálogo
+```
+
+Antes, comprueba en el panel que la región es París (`eu-west-3`) y, si
+puedes, pasa `supabase test db` con Docker.
+
+## Pendiente de decidir (usuaria)
+
+1. **Cómo se inicia sesión**: con enlace o código por email (lo más sencillo),
+   o con Apple y Google. Apple exige su botón si hay otros inicios sociales.
+2. **¿Se puede usar la app sin cuenta?** Propuesta: sí, todo en local, y la
+   cuenta sirve para guardar en la nube y cambiar de móvil.
+3. **Aplicar la integración** descrita arriba.
+4. Más adelante: exportar los datos del usuario (portabilidad, RGPD art. 20)
+   y redactar la política de privacidad, aceptando también el acuerdo de
+   tratamiento de datos (DPA) de Supabase.

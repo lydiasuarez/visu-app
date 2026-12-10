@@ -1,0 +1,36 @@
+# Configuración de la CLI de Supabase para desarrollo en local (supabase start).
+# No contiene secretos. El proyecto real (región París, eu-west-3) se enlaza
+# con `supabase link --project-ref <ref>`; ver docs/09-base-de-datos.md.
+project_id = "visu"
+
+[api]
+enabled = true
+port = 54321
+# Solo se expone el esquema public (private queda fuera de la API).
+schemas = ["public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 17
+
+[db.seed]
+enabled = true
+# No está en git: se genera desde catalog/ con  cd tools/db && npm run catalog-sql
+sql_paths = ["./seed.sql"]
+
+[auth]
+enabled = true
+site_url = "http://localhost:8081"
+# Enlaces de vuelta a la app (esquema "visu" de app.json) y a Expo web.
+additional_redirect_urls = ["visu://**", "http://localhost:8081/**"]
+enable_signup = true
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+
+[storage]
+enabled = true
+file_size_limit = "2MiB"
