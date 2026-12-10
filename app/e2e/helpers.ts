@@ -18,5 +18,6 @@ export async function openTopics(page: Page) {
   await expect(page.getByRole('heading', { name: 'Elige qué practicar' })).toBeVisible();
 }
 
-/** Botón que configura una práctica con todo el primer bloque. */
-export const wholeBlock = (page: Page) => page.getByRole('button', { name: /^Practicar todo / });
+/** Botón que configura una práctica con todo el bloque de Animales. */
+export const wholeBlock = (page: Page) =>
+  page.getByRole('button', { name: 'Practicar todo Animales', exact: true });

@@ -6,7 +6,7 @@ export interface ExamFilter {
   topicId?: string;
 }
 
-/** Nodo del árbol de temas. examCount: items de examen del tema y sus subtemas (todas las regiones). */
+/** Nodo del árbol de temas. examCount: items de examen del tema y sus subtemas (de las regiones pedidas, o de todas). */
 export interface TopicNode {
   topic: Topic;
   children: TopicNode[];
@@ -72,8 +72,11 @@ export function getItem(catalog: Catalog, itemId: string): Item {
   return item;
 }
 
-/** Árbol de temas ordenado por `order`, con el número de items de examen de cada rama. */
-export function topicTree(catalog: Catalog): TopicNode[] {
+/**
+ * Árbol de temas ordenado por `order`, con el número de items de examen de
+ * cada rama; con `regionIds`, solo cuenta los de esas comunidades.
+ */
+export function topicTree(catalog: Catalog, regionIds?: readonly string[]): TopicNode[] {
   const byOrder = (a: Topic, b: Topic) => a.order - b.order || a.name.localeCompare(b.name);
   const build = (parentId: string | null): TopicNode[] =>
     catalog.topics
@@ -82,9 +85,19 @@ export function topicTree(catalog: Catalog): TopicNode[] {
       .map((topic) => {
         const ids = topicDescendants(catalog, topic.id);
         const examCount = catalog.items.filter(
-          (i) => i.status === 'exam' && i.topic_ids.some((t) => ids.has(t)),
+          (i) =>
+            i.status === 'exam' &&
+            (!regionIds || i.regions.some((r) => regionIds.includes(r))) &&
+            i.topic_ids.some((t) => ids.has(t)),
         ).length;
         return { topic, children: build(topic.id), examCount };
       });
   return build(null);
+}
+
+/** Quita del árbol las ramas sin especies de examen (no hay nada que practicar). */
+export function withSpecies(nodes: readonly TopicNode[]): TopicNode[] {
+  return nodes
+    .filter((n) => n.examCount > 0)
+    .map((n) => ({ ...n, children: withSpecies(n.children) }));
 }

@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
@@ -12,7 +12,7 @@ import { OptionButton } from '@/components/OptionButton';
 import { ProgressBar } from '@/components/ProgressBar';
 import { QuizPhoto } from '@/components/QuizPhoto';
 import { Screen } from '@/components/Screen';
-import { checkChoice, choiceOptionState, explainMistake, getCatalog } from '@/core';
+import { checkChoice, choiceOptionState, explainMistake, getCatalog, sessionExit } from '@/core';
 import { recordResult, useStudy, type StudySession } from '@/session/store';
 import { colors, font, fonts, spacing } from '@/theme';
 
@@ -38,7 +38,7 @@ function msSince(start: number): number {
 }
 
 function QuizRunner({ session }: { session: StudySession }) {
-  const catalog = useMemo(() => getCatalog(), []);
+  const catalog = getCatalog();
   const [index, setIndex] = useState(0);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [showWhy, setShowWhy] = useState(false);
@@ -62,10 +62,8 @@ function QuizRunner({ session }: { session: StudySession }) {
   const immediate = session.feedback === 'immediate';
   const revealed = immediate && selectedId !== null;
   const failed = revealed && !checkChoice(question, selectedId);
-  const explanation = useMemo(
-    () => (failed && selectedId ? explainMistake(catalog, question.itemId, selectedId) : undefined),
-    [catalog, question, selectedId, failed],
-  );
+  const explanation =
+    failed && selectedId ? explainMistake(catalog, question.itemId, selectedId) : undefined;
 
   const record = (answerId: string) => {
     recordResult(index, {
@@ -101,7 +99,7 @@ function QuizRunner({ session }: { session: StudySession }) {
       'Se perderá el progreso de esta sesión.',
       'Salir',
     );
-    if (ok) router.dismissTo('/practicar');
+    if (ok) router.dismissTo(sessionExit(session.origin, session.topicId).route);
   };
 
   const report = () => showMessage('Gracias', 'Gracias, se guardará en una próxima versión.');

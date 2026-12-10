@@ -1,14 +1,14 @@
 import { useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { commonNames } from '@/components/format';
+import { commonNames, fichas } from '@/components/format';
 import { PageIntro } from '@/components/PageIntro';
 import { Screen } from '@/components/Screen';
 import { SectionHead } from '@/components/SectionHead';
 import { examItems, getCatalog } from '@/core';
 import { atlasBlocks, searchItems } from '@/core/atlas';
 import { BlockCard } from '@/features/recursos/BlockCard';
-import { chunk, fichas } from '@/features/recursos/blocks';
+import { chunk } from '@/features/recursos/blocks';
 import { openSheet, openTopic } from '@/features/recursos/navigation';
 import { SearchBox } from '@/features/recursos/SearchBox';
 import { SpeciesRow } from '@/features/recursos/SpeciesRow';

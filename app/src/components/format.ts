@@ -33,3 +33,11 @@ const RANK_TEXT: Record<string, string> = {
 export function sharedRankText(rank: string | null): string {
   return rank ? (RANK_TEXT[rank] ?? '') : 'No comparten ningún grupo taxonómico';
 }
+
+/** "1 especie" / "3 especies": el número con la palabra en singular o plural. */
+export function countOf(n: number, one: string, many: string): string {
+  return `${n} ${n === 1 ? one : many}`;
+}
+
+export const especies = (n: number) => countOf(n, 'especie', 'especies');
+export const fichas = (n: number) => countOf(n, 'ficha', 'fichas');

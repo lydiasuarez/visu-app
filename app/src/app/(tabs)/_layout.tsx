@@ -1,8 +1,7 @@
-import { Redirect, Tabs } from 'expo-router';
+import { Tabs } from 'expo-router';
 
 import { Icon, type IconName } from '@/components/Icon';
-import { useStudy } from '@/session/store';
-import { colors, fonts } from '@/theme';
+import { colors, font, fonts } from '@/theme';
 
 const TABS: { name: string; title: string; icon: IconName }[] = [
   { name: 'index', title: 'Inicio', icon: 'home' },
@@ -11,18 +10,15 @@ const TABS: { name: string; title: string; icon: IconName }[] = [
   { name: 'perfil', title: 'Perfil', icon: 'user' },
 ];
 
-/** Pestañas de abajo (como en el diseño). Sin comunidad elegida, primero la bienvenida. */
+/** Pestañas de abajo (como en el diseño). */
 export default function TabsLayout() {
-  const { regionIds } = useStudy();
-  if (regionIds.length === 0) return <Redirect href="/bienvenida" />;
-
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: colors.primaryInk,
         tabBarInactiveTintColor: colors.textMuted,
-        tabBarLabelStyle: { fontFamily: fonts.bodyBold },
+        tabBarLabelStyle: { fontFamily: fonts.bodyBold, fontSize: font.small },
         tabBarStyle: { backgroundColor: colors.surface, borderTopColor: colors.border },
       }}
     >

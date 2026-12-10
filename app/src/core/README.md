@@ -9,7 +9,7 @@ Sin React ni Expo: solo funciones que se pueden probar con tests. La interfaz (`
 getCatalog(): Catalog                                  // catálogo empaquetado (src/catalog/generated.ts)
 getImageSource(imageId: string): ImageSourcePropType   // para <Image source=…>
 examItems(catalog, { regionId, topicId? }): Item[]     // solo status "exam"; topicId incluye los subtemas
-topicTree(catalog): TopicNode[]                        // { topic, children, examCount }
+topicTree(catalog, regionIds?): TopicNode[]            // { topic, children, examCount }
 
 // ejercicios
 buildChoiceQuestion(catalog, item, level: 1|2, pool: Item[], rng?): ChoiceQuestion

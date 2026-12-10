@@ -4,7 +4,8 @@ import { Icon } from '@/components/Icon';
 import type { BlockSummary } from '@/core/atlas';
 import { colors, font, fonts, radius, solidShadow, spacing } from '@/theme';
 
-import { BLOCK_ICONS, fichas } from './blocks';
+import { BLOCK_ICONS } from './blocks';
+import { fichas } from '@/components/format';
 
 interface Props {
   block: BlockSummary;

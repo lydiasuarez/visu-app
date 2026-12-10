@@ -1,5 +1,4 @@
 import { router } from 'expo-router';
-import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
@@ -7,17 +6,17 @@ import { Chip } from '@/components/Chip';
 import { NavRow } from '@/components/NavRow';
 import { Screen } from '@/components/Screen';
 import { SectionHead } from '@/components/SectionHead';
-import { examItems, getCatalog } from '@/core';
-import { dailyItem } from '@/core/daily';
+import { dailyItem, examItems, getCatalog } from '@/core';
 import { DailyChallengeCard } from '@/features/inicio/DailyChallengeCard';
 import { StudyCoach } from '@/features/inicio/StudyCoach';
 import { startDaily, useStudy } from '@/session/store';
 import { colors, font, fonts, spacing } from '@/theme';
+import { especies } from '@/components/format';
 
 /** Pestaña Inicio: el reto visual del día y accesos para seguir aprendiendo (como en el diseño). */
 export default function HomeScreen() {
   const { regionIds } = useStudy();
-  const catalog = useMemo(() => getCatalog(), []);
+  const catalog = getCatalog();
   const regions = catalog.regions.filter((r) => regionIds.includes(r.id));
   const items = examItems(catalog, { regionIds });
   const daily = dailyItem(items, new Date());
@@ -40,7 +39,7 @@ export default function HomeScreen() {
         {regions.map((r) => (
           <Chip key={r.id} label={r.name} />
         ))}
-        <Text style={styles.count}>{items.length} especies de examen</Text>
+        <Text style={styles.count}>{especies(items.length)} de examen</Text>
       </View>
 
       <StudyCoach />

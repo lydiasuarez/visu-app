@@ -11,11 +11,6 @@ export const BLOCK_ICONS: Record<BlockId, IconName> = {
   fosiles: 'fossil',
 };
 
-/** "1 ficha" / "52 fichas". */
-export function fichas(count: number): string {
-  return `${count} ${count === 1 ? 'ficha' : 'fichas'}`;
-}
-
 /** Parte una lista en filas de `size` elementos (cuadrículas de dos columnas). */
 export function chunk<T>(list: readonly T[], size: number): T[][] {
   const rows: T[][] = [];

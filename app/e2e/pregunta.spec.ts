@@ -13,7 +13,7 @@ async function openQuestion(page: Page, correction: Correction) {
   await page.getByRole('radio', { name: correction, exact: true }).click();
   await expect(page.getByRole('radio', { name: correction, exact: true })).toBeChecked();
   await expect(page.getByRole('radio', { name: other, exact: true })).not.toBeChecked();
-  await page.getByText('Empezar práctica', { exact: true }).click();
+  await page.getByRole('button', { name: 'Empezar práctica' }).click();
   await expect(page.getByText('¿Qué especie es?')).toBeVisible();
 }
 

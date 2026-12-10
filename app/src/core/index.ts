@@ -8,6 +8,7 @@ export {
   toggleRegion,
   topicTree,
   topicDescendants,
+  withSpecies,
   type ExamFilter,
   type TopicNode,
 } from './catalog';
@@ -21,6 +22,8 @@ export {
   type OptionState,
   type SessionOptions,
 } from './session';
+export { buildDailyQuestion, dailyItem, dayKey } from './daily';
+export { sessionExit, type SessionExit, type SessionOrigin } from './exit';
 export { explainMistake, type Explanation } from './explain';
 export { RANKS, RANK_LABELS_ES, sharedDepth, type Rank } from './taxonomy';
 export { mulberry32, shuffle } from './rng';

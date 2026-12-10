@@ -1,24 +1,17 @@
-import { Redirect, router } from 'expo-router';
-import { useMemo } from 'react';
-
 import { RegionStep } from '@/components/RegionStep';
 import { getCatalog } from '@/core';
-import { setRegions, useStudy } from '@/session/store';
+import { setRegions } from '@/session/store';
 
-/** Bienvenida (solo la primera vez, mientras no haya comunidad elegida). */
+/** Bienvenida: solo la primera vez, mientras no haya comunidad elegida (ver _layout). */
 export default function WelcomeScreen() {
-  const { regionIds } = useStudy();
-  const catalog = useMemo(() => getCatalog(), []);
-  if (regionIds.length > 0) return <Redirect href="/" />;
+  const catalog = getCatalog();
 
   return (
     <RegionStep
       catalog={catalog}
       initial={[]}
-      onDone={(ids) => {
-        setRegions(ids);
-        router.replace('/');
-      }}
+      // Al guardar, la raíz deja de permitir la bienvenida y lleva al inicio.
+      onDone={setRegions}
     />
   );
 }

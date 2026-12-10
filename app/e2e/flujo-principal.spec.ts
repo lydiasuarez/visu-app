@@ -8,7 +8,7 @@ test('elegir comunidad, tema y nivel, y responder una pregunta', async ({ page }
   await wholeBlock(page).click();
 
   // Configurar práctica: la dificultad fácil viene elegida por defecto.
-  await page.getByText('Empezar práctica', { exact: true }).click();
+  await page.getByRole('button', { name: 'Empezar práctica' }).click();
 
   // Pregunta: 4 opciones; por defecto se corrige al momento al elegir.
   await expect(page.getByText('¿Qué especie es?')).toBeVisible();

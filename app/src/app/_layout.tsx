@@ -13,7 +13,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useEffect } from 'react';
 
 import { PhoneFrame } from '@/components/PhoneFrame';
-import { loadSaved, useReady } from '@/session/store';
+import { loadSaved, useHasRegions, useReady } from '@/session/store';
 import { colors } from '@/theme';
 
 /** Navegación raíz: una pila sin cabecera nativa (cada pantalla dibuja la suya). */
@@ -28,6 +28,7 @@ export default function RootLayout() {
   });
 
   const ready = useReady();
+  const hasRegions = useHasRegions();
   useEffect(() => {
     void loadSaved();
   }, []);
@@ -46,12 +47,23 @@ export default function RootLayout() {
             contentStyle: { backgroundColor: colors.background },
           }}
         >
-          <Stack.Screen name="(tabs)" />
-          <Stack.Screen name="bienvenida" />
-          <Stack.Screen name="comunidades" options={{ presentation: 'modal' }} />
-          <Stack.Screen name="level" options={{ presentation: 'modal' }} />
-          <Stack.Screen name="quiz" options={{ gestureEnabled: false }} />
-          <Stack.Screen name="results" options={{ gestureEnabled: false }} />
+          {/* Sin comunidad elegida solo se puede ver la bienvenida (también si se
+              entra por un enlace directo); con ella, la bienvenida ya no aparece. */}
+          <Stack.Protected guard={hasRegions} redirectTo="/bienvenida">
+            <Stack.Screen name="(tabs)" />
+            <Stack.Screen name="comunidades" options={{ presentation: 'modal' }} />
+            <Stack.Screen name="level" options={{ presentation: 'modal' }} />
+            <Stack.Screen name="temas" />
+            <Stack.Screen name="quiz" options={{ gestureEnabled: false }} />
+            <Stack.Screen name="results" options={{ gestureEnabled: false }} />
+            <Stack.Screen name="recursos/tema/[topicId]" />
+            <Stack.Screen name="recursos/especie/[itemId]" />
+            <Stack.Screen name="perfil/premium" />
+            <Stack.Screen name="perfil/revisor" />
+          </Stack.Protected>
+          <Stack.Protected guard={!hasRegions} redirectTo="/">
+            <Stack.Screen name="bienvenida" />
+          </Stack.Protected>
           <Stack.Screen name="design" />
         </Stack>
       </PhoneFrame>

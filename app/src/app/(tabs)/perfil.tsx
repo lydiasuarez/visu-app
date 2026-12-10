@@ -1,5 +1,4 @@
 import { router } from 'expo-router';
-import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Chip } from '@/components/Chip';
@@ -16,7 +15,7 @@ const AVATAR = 76;
 /** Pestaña Perfil: comunidades, plan (todo abierto en la beta) y ajustes. */
 export default function ProfileScreen() {
   const { regionIds } = useStudy();
-  const catalog = useMemo(() => getCatalog(), []);
+  const catalog = getCatalog();
   const regionText = catalog.regions
     .filter((r) => regionIds.includes(r.id))
     .map((r) => r.name)

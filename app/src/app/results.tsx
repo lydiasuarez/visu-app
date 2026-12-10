@@ -1,22 +1,20 @@
 import { router } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { FeedbackPanel } from '@/components/FeedbackPanel';
 import { Icon } from '@/components/Icon';
 import { Screen } from '@/components/Screen';
-import { explainMistake, getCatalog } from '@/core';
+import { explainMistake, getCatalog, sessionExit } from '@/core';
 import { repeatMistakes, useStudy } from '@/session/store';
 import { colors, font, fonts, radius, spacing, touchMin, overline } from '@/theme';
 
 /** Resultados de la sesión: puntuación y lista de fallos. */
 export default function ResultsScreen() {
   const { session } = useStudy();
-  const catalog = useMemo(() => getCatalog(), []);
+  const catalog = getCatalog();
   const [openIndex, setOpenIndex] = useState<number | null>(null);
-
-  const backToTopics = () => router.dismissTo('/practicar');
 
   if (!session) {
     return (
@@ -27,6 +25,7 @@ export default function ResultsScreen() {
     );
   }
 
+  const exit = sessionExit(session.origin, session.topicId);
   const results = session.results;
   const hits = results.filter((r) => r.correct).length;
   const mistakes = results.filter((r) => !r.correct);
@@ -44,7 +43,11 @@ export default function ResultsScreen() {
       footer={
         <>
           {mistakes.length > 0 && <Button label="Repetir fallos" onPress={repeat} />}
-          <Button label="Volver a temas" variant="secondary" onPress={backToTopics} />
+          <Button
+            label={exit.label}
+            variant="secondary"
+            onPress={() => router.dismissTo(exit.route)}
+          />
         </>
       }
     >

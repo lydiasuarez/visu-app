@@ -15,6 +15,8 @@ interface Props {
   /** Icono opcional a la izquierda del texto. */
   icon?: IconName;
   disabled?: boolean;
+  /** Nombre para el lector de pantalla si el texto visible no basta (p. ej. varios "Todo"). */
+  accessibilityLabel?: string;
 }
 
 type Variant = 'primary' | 'secondary' | 'text' | 'link';
@@ -23,13 +25,21 @@ const SHADOW = 5;
 const SHADOW_PRESSED = 2;
 
 /** Botón grande de acción, con efecto de botón físico al pulsar. */
-export function Button({ label, onPress, variant = 'primary', icon, disabled = false }: Props) {
+export function Button({
+  label,
+  onPress,
+  variant = 'primary',
+  icon,
+  disabled = false,
+  accessibilityLabel,
+}: Props) {
   const flat = variant === 'text' || variant === 'link';
   return (
     <Pressable
       onPress={onPress}
       disabled={disabled}
       accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
       style={({ pressed }) => [
         styles.base,
         styles[variant],

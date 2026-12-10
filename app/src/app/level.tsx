@@ -1,4 +1,4 @@
-import { Redirect, router, useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -13,6 +13,7 @@ import { examItems, getCatalog, type FeedbackMode } from '@/core';
 import { startSession, useStudy, type ChoiceLevel } from '@/session/store';
 import { colors, font, fonts, radius, solidShadow, spacing, touchMin } from '@/theme';
 import { goBack } from '@/components/navigation';
+import { especies } from '@/components/format';
 
 const LEVELS: { level: 1 | 2 | 3 | 4; name: string; detail: string; enabled: boolean }[] = [
   { level: 1, name: 'Fácil', detail: '4 opciones muy diferentes', enabled: true },
@@ -47,8 +48,6 @@ export default function LevelScreen() {
     [regionIds, topicId],
   );
 
-  if (regionIds.length === 0) return <Redirect href="/" />;
-
   const close = () => goBack('/practicar');
 
   const start = () => {
@@ -72,7 +71,7 @@ export default function LevelScreen() {
       <PageIntro
         eyebrow="Antes de empezar"
         title="Prepara tu sesión"
-        text={`${topicName ?? 'Todo el temario'} · ${available} ${available === 1 ? 'especie' : 'especies'}`}
+        text={`${topicName ?? 'Todo el temario'} · ${especies(available)}`}
       />
 
       <SectionHead title="Dificultad" />
@@ -103,6 +102,7 @@ export default function LevelScreen() {
               key={s}
               onPress={() => setSize(s)}
               accessibilityRole="radio"
+              accessibilityLabel={`${s} preguntas`}
               aria-checked={selected}
               style={({ pressed }) => [
                 styles.size,
@@ -115,8 +115,10 @@ export default function LevelScreen() {
           );
         })}
       </View>
-      {size > available && (
-        <Text style={styles.note}>Este tema tiene {available} especies: se usarán todas.</Text>
+      {available > 0 && size > available && (
+        <Text style={styles.note}>
+          Este tema tiene {especies(available)}: se usarán {available === 1 ? 'esa' : 'todas'}.
+        </Text>
       )}
 
       <View style={styles.card}>

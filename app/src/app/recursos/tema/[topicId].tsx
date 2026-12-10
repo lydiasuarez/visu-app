@@ -10,12 +10,13 @@ import { SectionHead } from '@/components/SectionHead';
 import { SegmentedControl } from '@/components/SegmentedControl';
 import { examItems, getCatalog } from '@/core';
 import { atlasGroups, atlasSections, blockOf, topicLabel, type AtlasSort } from '@/core/atlas';
-import { BLOCK_ICONS, fichas } from '@/features/recursos/blocks';
+import { BLOCK_ICONS } from '@/features/recursos/blocks';
 import { openSheet, openTopic } from '@/features/recursos/navigation';
 import { SpeciesGrid } from '@/features/recursos/SpeciesGrid';
 import { useStudy } from '@/session/store';
 import { colors, font, fonts, spacing } from '@/theme';
 import { goBack } from '@/components/navigation';
+import { fichas } from '@/components/format';
 
 const SORTS = [
   { value: 'az', label: 'A–Z' },

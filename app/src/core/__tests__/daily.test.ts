@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { examItems } from '../catalog';
-import { dailyItem, dayKey } from '../daily';
+import { buildDailyQuestion, dailyItem, dayKey } from '../daily';
 import { REGION, loadCatalog } from './fixtures';
 
 const items = examItems(loadCatalog(), { regionIds: [REGION] });
@@ -21,5 +21,30 @@ describe('dailyItem', () => {
 
   it('sin especies no hay reto', () => {
     expect(dailyItem([], new Date())).toBeNull();
+  });
+});
+
+describe('buildDailyQuestion', () => {
+  const catalog = loadCatalog();
+
+  it('pregunta por la especie del día con 4 opciones de las comunidades elegidas', () => {
+    const item = items[0];
+    const q = buildDailyQuestion(catalog, item.id, [REGION]);
+    expect(q?.itemId).toBe(item.id);
+    expect(q?.options).toHaveLength(4);
+    const allowed = new Set(items.map((i) => i.id));
+    expect(q?.options.every((id) => allowed.has(id))).toBe(true);
+  });
+
+  it('con una especie que no existe no hay pregunta', () => {
+    expect(buildDailyQuestion(catalog, 'no-existe', [REGION])).toBeNull();
+  });
+});
+
+describe('dailyItem sin fotos', () => {
+  it('nunca elige una especie sin foto', () => {
+    const noPhoto = items.map((i, n) => (n === 0 ? i : { ...i, image_ids: [] }));
+    expect(dailyItem(noPhoto, new Date(2026, 3, 1))?.id).toBe(items[0].id);
+    expect(dailyItem([{ ...items[0], image_ids: [] }], new Date())).toBeNull();
   });
 });

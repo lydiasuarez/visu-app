@@ -1,7 +1,6 @@
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
@@ -9,14 +8,13 @@ import { NavRow } from '@/components/NavRow';
 import { Screen } from '@/components/Screen';
 import { SectionHead } from '@/components/SectionHead';
 import { photoSource } from '@/components/imageSource';
-import { examItems, getCatalog, topicTree, type TopicNode } from '@/core';
+import { examItems, getCatalog, topicTree, withSpecies, type TopicNode } from '@/core';
 import { useStudy } from '@/session/store';
 import { colors, font, fonts, overline, radius, solidShadow, spacing } from '@/theme';
 import { goBack } from '@/components/navigation';
+import { especies } from '@/components/format';
 
 const COVER_HEIGHT = 200;
-
-const species = (n: number) => `${n} ${n === 1 ? 'especie' : 'especies'}`;
 
 function configure(node: TopicNode) {
   router.push({
@@ -28,8 +26,9 @@ function configure(node: TopicNode) {
 /** Elegir qué practicar: portada del bloque y sus temas numerados (como en el diseño). */
 export default function TopicsScreen() {
   const { regionIds } = useStudy();
-  const catalog = useMemo(() => getCatalog(), []);
-  const blocks = useMemo(() => topicTree(catalog), [catalog]);
+  const catalog = getCatalog();
+  // Solo los temas con especies en sus comunidades: el resto no se puede practicar.
+  const blocks = withSpecies(topicTree(catalog, regionIds));
   const back = () => goBack('/practicar');
 
   return (
@@ -56,7 +55,7 @@ export default function TopicsScreen() {
                 <Text style={styles.coverTitle} accessibilityRole="header">
                   {block.topic.name}
                 </Text>
-                <Text style={styles.coverDetail}>{species(block.examCount)}</Text>
+                <Text style={styles.coverDetail}>{especies(block.examCount)}</Text>
               </View>
             </View>
             <Button
@@ -68,14 +67,21 @@ export default function TopicsScreen() {
               <View key={group.topic.id} style={styles.group}>
                 <SectionHead
                   title={group.topic.name}
-                  right={<Button label="Todo" variant="link" onPress={() => configure(group)} />}
+                  right={
+                    <Button
+                      label="Todo"
+                      accessibilityLabel={`Practicar todo ${group.topic.name}`}
+                      variant="link"
+                      onPress={() => configure(group)}
+                    />
+                  }
                 />
                 {group.children.map((topic, i) => (
                   <NavRow
                     key={topic.topic.id}
                     number={String(i + 1).padStart(2, '0')}
                     title={topic.topic.name}
-                    detail={species(topic.examCount)}
+                    detail={especies(topic.examCount)}
                     onPress={() => configure(topic)}
                   />
                 ))}

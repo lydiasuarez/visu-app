@@ -11,9 +11,13 @@ test('las pestañas de abajo llevan a cada sección', async ({ page }) => {
   await tab('Practicar').click();
   await expect(page.getByRole('heading', { name: '¿Cómo quieres practicar?' })).toBeVisible();
   await tab('Recursos').click();
-  await expect(page.getByRole('heading', { name: 'Recursos' }).first()).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Recursos' }).filter({ visible: true }),
+  ).toBeVisible();
   await tab('Perfil').click();
-  await expect(page.getByRole('heading', { name: 'Perfil' }).first()).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Perfil' }).filter({ visible: true }),
+  ).toBeVisible();
   await tab('Inicio').click();
   await expect(page.getByText(/especies? de examen/)).toBeVisible();
 });
@@ -30,7 +34,7 @@ test('"Cancelar" cierra el nivel y "Salir" abandona el test tras confirmar', asy
   await expect(topicsHeading(page)).toBeVisible();
 
   await wholeBlock(page).click();
-  await page.getByText('Empezar práctica', { exact: true }).click();
+  await page.getByRole('button', { name: 'Empezar práctica' }).click();
   await expect(page.getByText('¿Qué especie es?')).toBeVisible();
 
   // Si se rechaza la confirmación, se sigue en la pregunta.
@@ -40,5 +44,6 @@ test('"Cancelar" cierra el nivel y "Salir" abandona el test tras confirmar', asy
 
   page.once('dialog', (d) => d.accept());
   await page.getByRole('button', { name: 'Salir', exact: true }).click();
-  await expect(page.getByRole('heading', { name: '¿Cómo quieres practicar?' })).toBeVisible();
+  // Se practicaba un bloque elegido en la lista de temas: se vuelve a ella.
+  await expect(topicsHeading(page)).toBeVisible();
 });

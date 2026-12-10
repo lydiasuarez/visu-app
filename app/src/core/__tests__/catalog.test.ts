@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { examItems, parseSavedRegions, toggleRegion, topicTree } from '../catalog';
+import {
+  examItems,
+  parseSavedRegions,
+  toggleRegion,
+  topicDescendants,
+  topicTree,
+  withSpecies,
+} from '../catalog';
 import { REGION, loadCatalog } from './fixtures';
 
 const catalog = loadCatalog();
@@ -94,5 +101,22 @@ describe('topicTree', () => {
     expect(tree[0].children.map((n) => n.topic.id)).toEqual(['animales-i', 'animales-ii']);
     const sum = tree[0].children.reduce((s, n) => s + n.examCount, 0);
     expect(sum).toBe(52);
+  });
+
+  it('con comunidades, solo cuenta sus especies y se pueden quitar las ramas vacías', () => {
+    const elsewhere = {
+      ...catalog,
+      items: catalog.items.map((i) =>
+        i.topic_ids.some((t) => topicDescendants(catalog, 'animales-ii').has(t))
+          ? { ...i, regions: ['otra'] }
+          : i,
+      ),
+    };
+    const tree = topicTree(elsewhere, [REGION]);
+    const ii = tree[0].children.find((n) => n.topic.id === 'animales-ii');
+    expect(ii?.examCount).toBe(0);
+    const pruned = withSpecies(tree);
+    expect(pruned[0].children.map((n) => n.topic.id)).toEqual(['animales-i']);
+    expect(pruned[0].examCount).toBe(tree[0].children[0].examCount);
   });
 });

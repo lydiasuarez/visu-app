@@ -8,18 +8,21 @@ import { useSyncExternalStore } from 'react';
 
 import {
   buildChoiceQuestion,
+  buildDailyQuestion,
   buildSession,
   examItems,
   getCatalog,
   parseSavedRegions,
   setResultAt,
 } from '@/core';
+import type { SessionOrigin } from '@/core';
 import type { ChoiceQuestion, FeedbackMode, QuestionResult } from '@/core/types';
 
 export type ChoiceLevel = 1 | 2;
 
 export interface StudySession {
   id: number;
+  origin: SessionOrigin;
   regionIds: string[];
   topicId?: string;
   level: ChoiceLevel;
@@ -92,6 +95,15 @@ function getReady(): boolean {
   return state.ready;
 }
 
+/** Si ya eligió alguna comunidad (la raíz decide con esto qué pantallas se pueden abrir). */
+export function useHasRegions(): boolean {
+  return useSyncExternalStore(subscribe, getHasRegions, getHasRegions);
+}
+
+function getHasRegions(): boolean {
+  return state.regionIds.length > 0;
+}
+
 /** Hook de lectura del estado. */
 export function useStudy(): StudyState {
   return useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
@@ -124,6 +136,7 @@ export function startSession(params: {
   setState({
     session: {
       id: nextSessionId++,
+      origin: 'practice',
       regionIds: params.regionIds,
       topicId: params.topicId,
       level: params.level,
@@ -137,17 +150,16 @@ export function startSession(params: {
 
 /** Reto del día: una sola pregunta (nivel fácil, corrección al momento). */
 export function startDaily(itemId: string): boolean {
-  const catalog = getCatalog();
-  const item = catalog.items.find((i) => i.id === itemId);
-  if (!item) return false;
-  const pool = examItems(catalog, { regionIds: state.regionIds });
+  const question = buildDailyQuestion(getCatalog(), itemId, state.regionIds);
+  if (!question) return false;
   setState({
     session: {
       id: nextSessionId++,
+      origin: 'daily',
       regionIds: state.regionIds,
       level: 1,
       feedback: 'immediate',
-      questions: [buildChoiceQuestion(catalog, item, 1, pool)],
+      questions: [question],
       results: [],
     },
   });
