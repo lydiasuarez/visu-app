@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "test": "node run-tests.mjs",
+    "test:remote": "node run-remote-tests.mjs",
     "catalog-sql": "node build-catalog-sql.mjs"
   },
   "devDependencies": {

@@ -6,8 +6,10 @@ select plan(11);
 insert into auth.users (id, email) values
   ('aaaaaaaa-0000-4000-8000-000000000001', 'ana@example.com'),
   ('aaaaaaaa-0000-4000-8000-000000000002', 'bea@example.com');
-insert into auth.sessions (user_id) values
-  ('aaaaaaaa-0000-4000-8000-000000000001'), ('aaaaaaaa-0000-4000-8000-000000000002');
+-- (en Supabase real, auth.sessions no genera el id: se da aquí)
+insert into auth.sessions (id, user_id) values
+  (gen_random_uuid(), 'aaaaaaaa-0000-4000-8000-000000000001'),
+  (gen_random_uuid(), 'aaaaaaaa-0000-4000-8000-000000000002');
 -- Ana también es revisora y atendió una incidencia de Bea.
 insert into public.reviewers (user_id) values ('aaaaaaaa-0000-4000-8000-000000000001');
 
