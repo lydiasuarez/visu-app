@@ -3,6 +3,8 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { colors, font, fonts, spacing } from '@/theme';
 
+import { heading } from './heading';
+
 interface Props {
   title: string;
   /** Texto o acción a la derecha (p. ej. "Elige uno" o un botón). */
@@ -13,7 +15,7 @@ interface Props {
 export function SectionHead({ title, right }: Props) {
   return (
     <View style={styles.head}>
-      <Text style={styles.title} accessibilityRole="header">
+      <Text style={styles.title} {...heading(2)}>
         {title}
       </Text>
       {typeof right === 'string' ? <Text style={styles.right}>{right}</Text> : right}

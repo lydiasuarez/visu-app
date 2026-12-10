@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Chip } from '@/components/Chip';
+import { heading } from '@/components/heading';
 import { IconTile } from '@/components/IconTile';
 import { goBack } from '@/components/navigation';
 import { Screen } from '@/components/Screen';
@@ -46,7 +47,7 @@ export default function CuratorScreen() {
       <View style={styles.intro}>
         <View style={styles.introText}>
           <Text style={styles.eyebrow}>Bandeja de calidad</Text>
-          <Text style={styles.title} accessibilityRole="header">
+          <Text style={styles.title} {...heading(2)}>
             Incidencias
           </Text>
         </View>

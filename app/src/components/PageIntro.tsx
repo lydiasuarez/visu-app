@@ -3,6 +3,8 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { colors, font, fonts, lineHeight, overline, spacing } from '@/theme';
 
+import { heading } from './heading';
+
 type Tone = 'primary' | 'accent' | 'lilac' | 'correct' | 'neutral';
 
 interface Props {
@@ -30,7 +32,7 @@ export function PageIntro({
     <View style={[styles.intro, center && styles.center]}>
       {badge && <View style={styles.badge}>{badge}</View>}
       <Text style={[styles.eyebrow, { color: EYEBROW[tone] }]}>{eyebrow}</Text>
-      <Text style={[styles.title, center && styles.titleCenter]} accessibilityRole="header">
+      <Text style={[styles.title, center && styles.titleCenter]} {...heading(2)}>
         {title}
       </Text>
       {text && <Text style={[styles.text, center && styles.textCenter]}>{text}</Text>}

@@ -5,6 +5,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Button } from '@/components/Button';
 import { ChoiceCard } from '@/components/ChoiceCard';
 import { especies, sizeNote } from '@/components/format';
+import { heading } from '@/components/heading';
 import { goBack } from '@/components/navigation';
 import { PageIntro } from '@/components/PageIntro';
 import { Screen } from '@/components/Screen';
@@ -115,7 +116,7 @@ export default function LevelScreen() {
       {note && <Text style={styles.note}>{note}</Text>}
 
       <View style={styles.card}>
-        <Text style={styles.cardTitle} accessibilityRole="header">
+        <Text style={styles.cardTitle} {...heading(2)}>
           ¿Cuándo quieres ver el resultado?
         </Text>
         <SegmentedControl

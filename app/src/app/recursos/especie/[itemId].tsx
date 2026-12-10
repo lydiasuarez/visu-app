@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { commonNames, regionNames, sharedRankText } from '@/components/format';
+import { heading } from '@/components/heading';
 import { Icon } from '@/components/Icon';
 import { goBack } from '@/components/navigation';
 import { Screen } from '@/components/Screen';
@@ -54,7 +55,7 @@ export default function SpeciesSheetScreen() {
 
       <View style={styles.names}>
         {eyebrow !== '' && <Text style={styles.eyebrow}>{eyebrow}</Text>}
-        <Text style={styles.title} accessibilityRole="header">
+        <Text style={styles.title} {...heading(2)}>
           {item.answer.name}
         </Text>
         {common !== '' && <Text style={styles.common}>{common}</Text>}

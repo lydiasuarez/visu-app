@@ -6,6 +6,7 @@ import type { Item } from '@/core/types';
 import { border, colors, font, fonts, radius, solidShadow, spacing } from '@/theme';
 
 import { commonNames, sharedRankText, taxonomySummary } from './format';
+import { heading } from './heading';
 import { photoSource } from './imageSource';
 
 type Explanation = ReturnType<typeof explainMistake>;
@@ -25,7 +26,7 @@ export function FeedbackPanel({ correctItem, correctImageId, explanation }: Prop
 
   return (
     <View style={styles.card}>
-      <Text style={styles.eyebrow} accessibilityRole="header">
+      <Text style={styles.eyebrow} {...heading(2)}>
         Respuesta correcta
       </Text>
       <Text style={styles.name}>{correctItem.answer.name}</Text>
@@ -35,7 +36,7 @@ export function FeedbackPanel({ correctItem, correctImageId, explanation }: Prop
       {chosenImageId ? (
         <>
           <View style={styles.divider} />
-          <Text style={styles.eyebrow} accessibilityRole="header">
+          <Text style={styles.eyebrow} {...heading(2)}>
             No la confundas con
           </Text>
           <View style={styles.compare}>

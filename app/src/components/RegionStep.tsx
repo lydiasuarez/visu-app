@@ -7,6 +7,7 @@ import { colors, font, fonts, lineHeight, overline, radius, spacing } from '@/th
 
 import { Announcer } from './Announcer';
 import { Button } from './Button';
+import { heading } from './heading';
 import { photoSource } from './imageSource';
 import { IntroLayout, MapArt } from './IntroLayout';
 import { RegionPicker } from './RegionPicker';
@@ -103,7 +104,7 @@ export function RegionStep(props: {
         </View>
       )}
       <Text style={styles.eyebrow}>{slide.eyebrow}</Text>
-      <Text style={styles.introTitle} accessibilityRole="header">
+      <Text style={styles.introTitle} {...heading(1)}>
         {slide.title[0]}
         <Text style={styles.introHighlight}>{slide.title[1]}</Text>
         {slide.title[2]}

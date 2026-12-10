@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { buttonHeight, colors, font, fonts, spacing } from '@/theme';
 
+import { heading } from './heading';
 import type { IconName } from './Icon';
 import { RoundIconButton } from './RoundIconButton';
 
@@ -58,7 +59,7 @@ export function Screen({
           {center ? (
             <View style={styles.center}>{center}</View>
           ) : (
-            <Text style={styles.title} numberOfLines={1} accessibilityRole="header">
+            <Text style={styles.title} numberOfLines={1} {...heading(1)}>
               {title}
             </Text>
           )}

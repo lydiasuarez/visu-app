@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 import { chooseAndalucia, openTopics } from './helpers';
 
@@ -64,4 +64,55 @@ test('si se piden más preguntas de las que hay, avisa y usa todas las especies'
   ).toBeVisible();
   await page.getByRole('button', { name: 'Empezar práctica' }).click();
   await expect(page.getByRole('progressbar', { name: `Pregunta 1 de ${available}` })).toBeVisible();
+});
+
+/**
+ * Juega una ronda (corrección al momento) y devuelve las especies falladas.
+ * Si solo una opción está entre las que se sabe que tocan, es la correcta.
+ */
+async function playRound(page: Page, known: Set<string>): Promise<Set<string>> {
+  const progress = page.getByRole('progressbar', { name: /^Pregunta 1 de \d+$/ });
+  const total = Number((await progress.getAttribute('aria-label'))!.split(' de ')[1]);
+  const missed = new Set<string>();
+  for (let n = 1; n <= total; n++) {
+    await expect(
+      page.getByRole('progressbar', { name: `Pregunta ${n} de ${total}` }),
+    ).toBeVisible();
+    const names = (await page
+      .getByRole('radio')
+      .evaluateAll((els) => els.map((e) => e.getAttribute('aria-label')!))) as string[];
+    const candidates = names.filter((name) => known.has(name));
+    await page.getByRole('radio', { name: candidates[0] ?? names[0], exact: true }).click();
+    const correct = (await page
+      .getByRole('radio', { name: /, respuesta correcta$/ })
+      .getAttribute('aria-label'))!.split(',')[0];
+    if (await page.getByRole('radio', { name: /, tu respuesta, incorrecta$/ }).count()) {
+      missed.add(correct);
+    }
+    await page
+      .getByRole('button', { name: n === total ? 'Ver resultados' : 'Siguiente', exact: true })
+      .click();
+  }
+  return missed;
+}
+
+test('repetir los fallos hasta acertarlos todos muestra "¡Sin fallos!" y ya no ofrece repetir', async ({
+  page,
+}) => {
+  await chooseAndalucia(page);
+  await page.getByRole('tab', { name: 'Practicar' }).click();
+  await page.getByRole('button', { name: /^Reto rápido/ }).click();
+
+  let missed = await playRound(page, new Set());
+  for (let round = 0; missed.size > 0 && round < 8; round++) {
+    await expect(page.getByRole('heading', { name: 'Respuestas incorrectas' })).toBeVisible();
+    await page.getByRole('button', { name: 'Repetir fallos' }).click();
+    missed = await playRound(page, missed);
+  }
+
+  expect(missed.size).toBe(0);
+  await expect(page.getByText('¡Sin fallos!')).toBeVisible();
+  await expect(page.getByRole('img', { name: /^(\d+) de \1 aciertos, 100 %/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Respuestas incorrectas' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Repetir fallos' })).toHaveCount(0);
 });

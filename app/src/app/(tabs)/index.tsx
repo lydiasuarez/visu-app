@@ -4,6 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Button } from '@/components/Button';
 import { Chip } from '@/components/Chip';
 import { especies } from '@/components/format';
+import { heading } from '@/components/heading';
 import { NavRow } from '@/components/NavRow';
 import { Screen } from '@/components/Screen';
 import { SectionHead } from '@/components/SectionHead';
@@ -29,7 +30,7 @@ export default function HomeScreen() {
     <Screen inTabs>
       <View style={styles.welcome}>
         <Text style={styles.hello}>¡Hola!</Text>
-        <Text style={styles.title} accessibilityRole="header">
+        <Text style={styles.title} {...heading(1)}>
           El reto visual de hoy
         </Text>
       </View>

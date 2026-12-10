@@ -8,6 +8,7 @@ import { Chip } from '@/components/Chip';
 import { askConfirm, showMessage } from '@/components/dialogs';
 import { FeedbackPanel } from '@/components/FeedbackPanel';
 import { regionNames } from '@/components/format';
+import { heading } from '@/components/heading';
 import { NoSession } from '@/components/NoSession';
 import { OptionButton } from '@/components/OptionButton';
 import { ProgressBar } from '@/components/ProgressBar';
@@ -152,7 +153,7 @@ function QuizRunner({ session }: { session: StudySession }) {
       />
       <View style={styles.titleBlock}>
         <Chip label={`Nivel ${session.level}`} uppercase />
-        <Text style={styles.title} accessibilityRole="header">
+        <Text style={styles.title} {...heading(1)}>
           ¿Qué especie es?
         </Text>
         <Text style={styles.subtitle}>

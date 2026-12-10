@@ -4,6 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { border, colors, font, fonts, overline, radius, solidShadow, spacing } from '@/theme';
 
+import { heading } from './heading';
 import { photoSource } from './imageSource';
 
 interface Props {
@@ -36,7 +37,7 @@ export function PhotoCover({ imageId, eyebrow, title, italicTitle, detail, heigh
       />
       <View style={styles.text}>
         <Text style={styles.eyebrow}>{eyebrow}</Text>
-        <Text style={[styles.title, italicTitle && styles.italic]} accessibilityRole="header">
+        <Text style={[styles.title, italicTitle && styles.italic]} {...heading(2)}>
           {title}
         </Text>
         {detail ? <Text style={styles.detail}>{detail}</Text> : null}
