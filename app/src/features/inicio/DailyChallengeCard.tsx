@@ -34,8 +34,11 @@ interface Props {
 
 /** Tarjeta del reto del día: foto oculta para empezar o, ya hecho, la especie descubierta. */
 export function DailyChallengeCard({ imageId, solved, onPress }: Props) {
+  const detail = solved?.correct
+    ? 'Buen trabajo: vuelve a verla cuando quieras'
+    : 'Mira en qué se diferencian';
   const label = solved
-    ? `Reto completado. Especie descubierta: ${solved.name}. Ver resultado`
+    ? `Reto completado. Especie descubierta: ${solved.name}. ${solved.correct ? 'La acertaste' : 'Se te escapó'}. Ver resultado`
     : 'Reto del día: una imagen oculta. ¿Qué especie será? Empezar reto';
   return (
     <Pressable
@@ -74,11 +77,7 @@ export function DailyChallengeCard({ imageId, solved, onPress }: Props) {
           <View style={styles.challengeText}>
             <Text style={styles.challengeEyebrow}>Especie descubierta</Text>
             <Text style={[styles.challengeTitle, styles.solvedTitle]}>{solved.name}</Text>
-            <Text style={styles.challengeDetail}>
-              {solved.correct
-                ? 'Buen trabajo: vuelve a verla cuando quieras'
-                : 'Mira en qué se diferencian'}
-            </Text>
+            <Text style={styles.challengeDetail}>{detail}</Text>
             <CardCta label="Ver resultado" />
           </View>
         ) : (

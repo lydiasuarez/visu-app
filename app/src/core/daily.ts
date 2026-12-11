@@ -3,7 +3,7 @@ import { closeDistractors } from './distractors';
 import { explainMistake } from './explain';
 import { defaultRng, shuffle } from './rng';
 import { randomImage } from './session';
-import { RANK_LABELS_ES, RANKS, displayRank } from './taxonomy';
+import { RANK_LABELS_ES, RANKS, displayRank, sameAtRank, type Rank } from './taxonomy';
 import type { Catalog, ChoiceQuestion, Item, Rng } from './types';
 
 /** "2026-12-10" en hora local: el reto cambia a medianoche del dispositivo. */
@@ -65,12 +65,55 @@ export function dailyGroup(catalog: Catalog, item: Item): string | null {
 }
 
 export interface DailyComparison {
-  /** Filo → género de las dos especies («?» si falta el dato). */
-  rows: { rank: string; correct: string; chosen: string }[];
-  /** «Solo comparten el reino Animalia», «Comparten hasta la familia Felinos»… */
-  shared: string;
+  /** Filo → género de las dos especies («?» si falta el dato). `italic`: el género (latín). */
+  rows: { rank: string; correct: string; chosen: string; italic: boolean }[];
+  /**
+   * Hasta dónde comparten: «Solo comparten el reino» + «Animalia». `name` va
+   * aparte para ponerlo en cursiva si es un género.
+   */
+  shared: { text: string; name: string; italic: boolean };
   /** Pista visual de la ficha de confusión del catálogo (solo si existe el par). */
   clue?: { text: string; tips: string[] };
+}
+
+const ARTICLE: Record<Rank, string> = {
+  kingdom: 'el',
+  phylum: 'el',
+  class: 'la',
+  order: 'el',
+  family: 'la',
+  genus: 'el',
+};
+
+/**
+ * Rango más profundo que se sabe que comparten, sin tomar un dato que falta
+ * por una diferencia (se sigue mirando más abajo); `unsure` si faltaba alguno.
+ */
+function sharedRank(a: Item, b: Item): { rank: Rank | null; unsure: boolean; differ: boolean } {
+  let rank: Rank | null = null;
+  let unsure = false;
+  for (const r of RANKS) {
+    const same = sameAtRank(a, b, r);
+    if (same === false) return { rank, unsure, differ: true };
+    if (same === null) unsure = true;
+    else rank = r;
+  }
+  return { rank, unsure, differ: false };
+}
+
+function sharedText(a: Item, b: Item): DailyComparison['shared'] {
+  const { rank, unsure, differ } = sharedRank(a, b);
+  if (rank === null) {
+    const text = differ && !unsure ? 'No comparten ni el reino' : 'No hay datos para compararlas';
+    return { text, name: '', italic: false };
+  }
+  const name = displayRank(a, rank) ?? '';
+  const label = `${ARTICLE[rank]} ${RANK_LABELS_ES[rank].toLowerCase()}`;
+  const text =
+    rank === 'kingdom' && !unsure
+      ? `Solo comparten ${label}`
+      : `Comparten ${unsure ? 'al menos ' : ''}hasta ${label}`;
+  return { text, name, italic: rank === 'genus' };
 }
 
 /** Lo que se enseña al fallar el reto: en qué se parecen y en qué no. */
@@ -79,20 +122,14 @@ export function dailyComparison(
   correctId: string,
   chosenId: string,
 ): DailyComparison {
-  const { correct, chosen, sharedRank, confusion } = explainMistake(catalog, correctId, chosenId);
+  const { correct, chosen, confusion } = explainMistake(catalog, correctId, chosenId);
   const rows = RANKS.filter((rank) => rank !== 'kingdom').map((rank) => ({
     rank: RANK_LABELS_ES[rank],
     correct: displayRank(correct, rank) ?? '?',
     chosen: displayRank(chosen, rank) ?? '?',
+    italic: rank === 'genus',
   }));
-  const label = sharedRank ? RANK_LABELS_ES[sharedRank].toLowerCase() : '';
-  const name = sharedRank ? (displayRank(correct, sharedRank) ?? '') : '';
-  const shared =
-    sharedRank === null
-      ? 'No comparten ni el reino'
-      : sharedRank === 'kingdom'
-        ? `Solo comparten el reino ${name}`
-        : `Comparten hasta ${label === 'clase' || label === 'familia' ? 'la' : 'el'} ${label} ${name}`;
+  const shared = sharedText(correct, chosen);
   const clue = confusion?.differences.trim()
     ? { text: confusion.differences.trim(), tips: confusion.tips }
     : undefined;
@@ -102,16 +139,19 @@ export function dailyComparison(
 /** Lo que se guarda del reto de hoy: para no repetirlo y volver a ver el resultado. */
 export interface DailyRecord {
   day: string;
+  /** Cuenta que lo hizo (null sin cuenta): otra cuenta en el mismo móvil no lo hereda. */
+  userId: string | null;
   question: ChoiceQuestion;
   answeredItemId: string;
   correct: boolean;
 }
 
-/** El reto guardado si es de hoy y sigue teniendo sentido (si no, null). */
+/** El reto guardado si es de hoy, de esta cuenta y sigue teniendo sentido (si no, null). */
 export function parseDailyRecord(
   catalog: Catalog,
   raw: string | null,
   today: Date,
+  userId: string | null,
 ): DailyRecord | null {
   if (!raw) return null;
   let saved: unknown;
@@ -124,6 +164,7 @@ export function parseDailyRecord(
   const q = r?.question;
   const valid =
     r?.day === dayKey(today) &&
+    (r.userId ?? null) === userId &&
     typeof r.answeredItemId === 'string' &&
     typeof r.correct === 'boolean' &&
     q?.kind === 'choice' &&
@@ -131,5 +172,5 @@ export function parseDailyRecord(
     [q.itemId, r.answeredItemId, ...q.options].every((id) =>
       catalog.items.some((i) => i.id === id),
     );
-  return valid ? (r as DailyRecord) : null;
+  return valid ? { ...(r as DailyRecord), userId } : null;
 }

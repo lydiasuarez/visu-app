@@ -11,7 +11,7 @@ import type { Item } from '@/core/types';
 import { border, colors, font, fonts, overline, radius, solidShadow, spacing } from '@/theme';
 
 const PHOTO_HEIGHT = 133;
-const RANK_COLUMN = 64;
+const RANK_COLUMN = 84;
 
 interface Props {
   correct: Item;
@@ -54,8 +54,13 @@ export function DailyComparison({ correct, correctImageId, chosen }: Props) {
         </View>
       )}
 
-      <View style={styles.table} accessibilityLabel="Clasificación de las dos especies">
-        <View style={[styles.row, styles.headRow]}>
+      <View style={styles.table}>
+        {/* Cada fila ya dice cuál es cuál: la cabecera solo es visual. */}
+        <View
+          style={[styles.row, styles.headRow]}
+          aria-hidden
+          importantForAccessibility="no-hide-descendants"
+        >
           <View style={styles.rankCell} />
           <Text style={[styles.cell, styles.headCell]}>Correcta</Text>
           <Text style={[styles.cell, styles.headCell, styles.chosenHead]}>Elegiste</Text>
@@ -68,15 +73,22 @@ export function DailyComparison({ correct, correctImageId, chosen }: Props) {
             accessibilityLabel={`${row.rank}: ${row.correct} la correcta, ${row.chosen} la que elegiste`}
           >
             <Text style={[styles.rankCell, styles.rankText]}>{row.rank}</Text>
-            <Text style={[styles.cell, styles.correctCell]}>{row.correct}</Text>
-            <Text style={[styles.cell, styles.chosenCell]}>{row.chosen}</Text>
+            <Text style={[styles.cell, styles.correctCell, row.italic && styles.latin]}>
+              {row.correct}
+            </Text>
+            <Text style={[styles.cell, styles.chosenCell, row.italic && styles.latin]}>
+              {row.chosen}
+            </Text>
           </View>
         ))}
       </View>
 
       <View style={styles.shared}>
         <Icon name="check" size={14} color={colors.correctBorder} />
-        <Text style={styles.sharedText}>{shared}</Text>
+        <Text style={styles.sharedText}>
+          {shared.text}{' '}
+          <Text style={[styles.sharedName, shared.italic && styles.latin]}>{shared.name}</Text>
+        </Text>
       </View>
     </View>
   );
@@ -224,5 +236,8 @@ const styles = StyleSheet.create({
   chosenCell: { color: colors.wrong, borderLeftWidth: border.thin, borderLeftColor: colors.border },
 
   shared: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
-  sharedText: { fontFamily: fonts.body, fontSize: font.small, color: colors.textMuted },
+  sharedName: { fontFamily: fonts.bodyBold, color: colors.text },
+  // Nombres científicos (el género), en cursiva.
+  latin: { fontFamily: fonts.italic },
+  sharedText: { flex: 1, fontFamily: fonts.body, fontSize: font.small, color: colors.textMuted },
 });

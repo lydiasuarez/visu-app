@@ -30,11 +30,22 @@ import { colors, font, fonts, spacing } from '@/theme';
 export default function QuizScreen() {
   const { session } = useStudy();
 
-  if (!session || session.questions.length === 0) {
+  // Una sesión ya respondida entera (p. ej. el reto del día reabierto para ver
+  // su resultado) no se puede volver a contestar.
+  const [doneOnArrival] = useState(() => isAnswered(session));
+  if (!session || session.questions.length === 0 || doneOnArrival) {
     return <NoSession title="Test" message="No hay ninguna sesión en marcha." />;
   }
   // La key reinicia el estado local al empezar otra sesión (p. ej. "Repetir fallos").
   return <QuizRunner key={session.id} session={session} />;
+}
+
+function isAnswered(session: StudySession | null): boolean {
+  return (
+    session !== null &&
+    session.questions.length > 0 &&
+    session.questions.every((_, i) => session.results[i] !== undefined)
+  );
 }
 
 /** Milisegundos transcurridos desde `start` (solo se llama desde eventos). */
@@ -134,7 +145,8 @@ function QuizRunner({ session }: { session: StudySession }) {
   // Atrás en Android = «Salir» (con su aviso), salvo con la hoja de avisos
   // abierta, que se cierra ella. Una sola suscripción, siempre con lo último.
   const onBack = useEffectEvent(() => {
-    if (!reporting) void quit();
+    // En el reto ya respondido no se pierde nada: se espera al salto al resultado.
+    if (!reporting && !(daily && revealed)) void quit();
     return true;
   });
   useEffect(() => {

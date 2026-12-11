@@ -110,7 +110,7 @@ export function loadSaved(): Promise<void> {
       setState({
         ready: true,
         regionIds,
-        daily: parseDailyRecord(getCatalog(), rawDaily, new Date()),
+        daily: parseDailyRecord(getCatalog(), rawDaily, new Date(), account?.id ?? null),
         userId: account?.id ?? null,
         email: account?.email ?? null,
       });
@@ -334,6 +334,7 @@ export function recordResult(index: number, result: QuestionResult): void {
   if (session.origin === 'daily' && result.question.kind === 'choice' && result.answeredItemId) {
     rememberDaily({
       day: dayKey(new Date(session.startedAt)),
+      userId: state.userId,
       question: result.question,
       answeredItemId: result.answeredItemId,
       correct: result.correct,
@@ -350,10 +351,20 @@ function getDaily(): DailyRecord | null {
   return state.daily;
 }
 
-/** El reto de hoy si ya se respondió (null: aún no, o el guardado es de otro día). */
-export function useDailyDone(): DailyRecord | null {
-  const daily = useSyncExternalStore(subscribe, getDaily, getDaily);
-  return daily?.day === dayKey(new Date()) ? daily : null;
+/** El reto guardado, si es de `day` y de la cuenta actual. */
+function dailyFor(day: string): DailyRecord | null {
+  const daily = state.daily;
+  return daily && daily.day === day && daily.userId === state.userId ? daily : null;
+}
+
+/**
+ * El reto de `day` si ya se respondió (null: aún no, es de otro día o de otra
+ * cuenta). La pantalla pasa el día para repintarse cuando cambia.
+ */
+export function useDailyDone(day: string): DailyRecord | null {
+  useSyncExternalStore(subscribe, getDaily, getDaily);
+  useSyncExternalStore(subscribe, getUserId, getUserId);
+  return dailyFor(day);
 }
 
 /**
@@ -361,8 +372,8 @@ export function useDailyDone(): DailyRecord | null {
  * respondida, que no se vuelve a guardar). false si hoy aún no se ha hecho.
  */
 export function reopenDaily(): boolean {
-  const daily = state.daily;
-  if (!daily || daily.day !== dayKey(new Date())) return false;
+  const daily = dailyFor(dayKey(new Date()));
+  if (!daily) return false;
   setState({
     session: {
       id: nextSessionId++,

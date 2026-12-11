@@ -55,7 +55,7 @@ test('acertar el reto: revela la especie y en el inicio queda completado, sin re
 
   await page.getByRole('button', { name: 'Volver al inicio' }).click();
   const done = page.getByRole('button', {
-    name: `Reto completado. Especie descubierta: ${species}. Ver resultado`,
+    name: `Reto completado. Especie descubierta: ${species}. La acertaste. Ver resultado`,
   });
   await expect(done).toBeVisible();
   await expect(page.getByRole('button', { name: /^Reto del día/ })).toHaveCount(0);
@@ -65,6 +65,23 @@ test('acertar el reto: revela la especie y en el inicio queda completado, sin re
   await done.click();
   await expect(page.getByRole('heading', { name: '¡Buen ojo!' })).toBeVisible();
   await expect(page.getByRole('progressbar')).toHaveCount(0);
+  // Ni con un enlace directo se puede volver a contestar.
+  await page.goto('/quiz');
+  await expect(page.getByText('No hay ninguna sesión en marcha.')).toBeVisible();
+});
+
+test('a medianoche, con la app abierta, el reto vuelve a estar por hacer', async ({ page }) => {
+  await page.clock.install({ time: new Date(2026, 11, 11, 23, 58) });
+  await openDailyChallenge(page);
+  await page.getByRole('radio').first().click();
+  await expect(
+    page.getByRole('heading', { name: /^(¡Buen ojo!|Hoy se te ha escapado)$/ }),
+  ).toBeVisible();
+  await page.getByRole('button', { name: 'Volver al inicio' }).click();
+  await expect(page.getByRole('button', { name: /^Reto completado/ })).toBeVisible();
+
+  await page.clock.fastForward('03:00');
+  await expect(page.getByRole('button', { name: /^Reto del día/ })).toBeVisible();
 });
 
 test('fallar el reto: compara las dos especies y deja abrir la ficha', async ({ page }) => {

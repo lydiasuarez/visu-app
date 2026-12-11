@@ -129,15 +129,34 @@ describe('dailyComparison', () => {
       'b',
     );
     expect(c.rows.map((r) => r.rank)).toEqual(['Filo', 'Clase', 'Orden', 'Familia', 'Género']);
-    expect(c.rows[0]).toEqual({ rank: 'Filo', correct: 'Annelida', chosen: 'Nematoda' });
-    expect(c.shared).toBe('Solo comparten el reino Animalia');
+    expect(c.rows[0]).toEqual({
+      rank: 'Filo',
+      correct: 'Annelida',
+      chosen: 'Nematoda',
+      italic: false,
+    });
+    expect(c.rows[4].italic).toBe(true); // el género, en latín
+    expect(c.shared).toEqual({ text: 'Solo comparten el reino', name: 'Animalia', italic: false });
     expect(c.clue).toBeUndefined();
   });
 
   it('dice hasta dónde comparten si son parientes', () => {
     const b = { ...tax('Annelida', 'F1'), genus: 'otro' };
     const c = dailyComparison(make(animal('a', tax('Annelida', 'F1')), animal('b', b)), 'a', 'b');
-    expect(c.shared).toBe('Comparten hasta la familia F1');
+    expect(c.shared).toEqual({ text: 'Comparten hasta la familia', name: 'F1', italic: false });
+  });
+
+  it('un dato que falta no cuenta como diferencia: dice «al menos»', () => {
+    const a = tax('Annelida', 'F1');
+    const b = { ...tax('Annelida', 'F1'), class: undefined, genus: 'otro' };
+    const c = dailyComparison(make(animal('a', a), animal('b', b)), 'a', 'b');
+    expect(c.shared.text).toBe('Comparten al menos hasta la familia');
+  });
+
+  it('mismo género: el nombre va en cursiva', () => {
+    const b = { ...tax('Annelida', 'F1') };
+    const c = dailyComparison(make(animal('a', tax('Annelida', 'F1')), animal('b', b)), 'a', 'b');
+    expect(c.shared).toEqual({ text: 'Comparten hasta el género', name: 'F1-g', italic: true });
   });
 
   it('la pista visual sale de la ficha de confusión, solo si existe', () => {
@@ -164,17 +183,30 @@ describe('parseDailyRecord', () => {
   const catalog = loadCatalog();
   const today = new Date(2026, 11, 11, 9);
   const question = buildDailyQuestion(catalog, items[0].id, [REGION])!;
-  const record = { day: '2026-12-11', question, answeredItemId: items[0].id, correct: true };
+  const record = {
+    day: '2026-12-11',
+    userId: 'u1',
+    question,
+    answeredItemId: items[0].id,
+    correct: true,
+  };
 
-  it('devuelve el reto de hoy', () => {
-    expect(parseDailyRecord(catalog, JSON.stringify(record), today)).toEqual(record);
+  it('devuelve el reto de hoy de esta cuenta', () => {
+    expect(parseDailyRecord(catalog, JSON.stringify(record), today, 'u1')).toEqual(record);
+  });
+
+  it('el de otra cuenta (o sin cuenta) no vale', () => {
+    expect(parseDailyRecord(catalog, JSON.stringify(record), today, 'u2')).toBeNull();
+    expect(parseDailyRecord(catalog, JSON.stringify(record), today, null)).toBeNull();
   });
 
   it('el de otro día, roto o con especies que ya no existen no vale', () => {
-    expect(parseDailyRecord(catalog, JSON.stringify(record), new Date(2026, 11, 12))).toBeNull();
-    expect(parseDailyRecord(catalog, '{roto', today)).toBeNull();
-    expect(parseDailyRecord(catalog, null, today)).toBeNull();
+    expect(
+      parseDailyRecord(catalog, JSON.stringify(record), new Date(2026, 11, 12), 'u1'),
+    ).toBeNull();
+    expect(parseDailyRecord(catalog, '{roto', today, 'u1')).toBeNull();
+    expect(parseDailyRecord(catalog, null, today, 'u1')).toBeNull();
     const gone = { ...record, answeredItemId: 'no-existe' };
-    expect(parseDailyRecord(catalog, JSON.stringify(gone), today)).toBeNull();
+    expect(parseDailyRecord(catalog, JSON.stringify(gone), today, 'u1')).toBeNull();
   });
 });

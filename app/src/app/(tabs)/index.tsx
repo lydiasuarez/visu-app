@@ -11,6 +11,7 @@ import { SectionHead } from '@/components/SectionHead';
 import { dailyItem, examItems, findItem, getCatalog } from '@/core';
 import { DailyChallengeCard } from '@/features/inicio/DailyChallengeCard';
 import { StudyCoach } from '@/features/inicio/StudyCoach';
+import { useToday } from '@/features/inicio/useToday';
 import { reopenDaily, startDaily, useDailyDone, useStudy } from '@/session/store';
 import { colors, font, fonts, spacing } from '@/theme';
 
@@ -20,15 +21,18 @@ export default function HomeScreen() {
   const catalog = getCatalog();
   const regions = catalog.regions.filter((r) => regionIds.includes(r.id));
   const items = examItems(catalog, { regionIds });
-  const daily = dailyItem(items, new Date());
+  // Se repinta al cambiar el día (medianoche o al volver a la app al día siguiente).
+  const today = useToday();
+  const daily = dailyItem(items, new Date(`${today}T12:00`));
   // Ya hecho hoy: la tarjeta enseña la especie y lleva directa al resultado.
-  const done = useDailyDone();
+  const done = useDailyDone(today);
   const doneItem = done ? findItem(catalog, done.question.itemId) : undefined;
 
   const playDaily = () => {
-    if (done && doneItem) {
-      if (reopenDaily()) router.push('/results');
-    } else if (daily && startDaily(daily.id)) router.push('/quiz');
+    if (reopenDaily()) return router.push('/results');
+    // Si entretanto ha cambiado el día, el reto es el de ahora, no el que se veía.
+    const current = dailyItem(items, new Date());
+    if (current && startDaily(current.id)) router.push('/quiz');
   };
 
   return (
