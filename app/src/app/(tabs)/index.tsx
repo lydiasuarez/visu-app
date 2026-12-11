@@ -10,7 +10,6 @@ import { Screen } from '@/components/Screen';
 import { SectionHead } from '@/components/SectionHead';
 import { dailyItem, examItems, findItem, getCatalog } from '@/core';
 import { DailyChallengeCard } from '@/features/inicio/DailyChallengeCard';
-import { StudyCoach } from '@/features/inicio/StudyCoach';
 import { useToday } from '@/features/inicio/useToday';
 import { reopenDaily, startDaily, useDailyDone, useStudy } from '@/session/store';
 import { colors, font, fonts, spacing } from '@/theme';
@@ -52,7 +51,6 @@ export default function HomeScreen() {
         <Text style={styles.count}>{especies(items.length)} de examen</Text>
       </View>
 
-      <StudyCoach />
 
       {doneItem && done ? (
         <DailyChallengeCard

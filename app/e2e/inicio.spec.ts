@@ -138,3 +138,9 @@ test('con comunidad ya elegida, la bienvenida no vuelve a salir aunque se abra p
   await expect(page.getByText(/especies? de examen/)).toBeVisible();
   await expect(page.getByLabel('Paso 1 de 3')).toHaveCount(0);
 });
+
+test('el inicio no tiene la tarjeta del compañero de estudio', async ({ page }) => {
+  await chooseAndalucia(page);
+  await expect(page.getByRole('heading', { name: 'El reto visual de hoy' })).toBeVisible();
+  await expect(page.getByText(/bajo la lupa|compañero de estudio/i)).toHaveCount(0);
+});
