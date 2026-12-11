@@ -6,12 +6,12 @@
  * Cada respuesta se identifica por (session_id, position), así que subir la
  * misma sesión dos veces no duplica nada. Ver docs/09-base-de-datos.md.
  */
-import type { SessionOrigin } from './exit';
+import type { SavedOrigin } from './exit';
 import type { FeedbackMode, Level, Question, QuestionResult } from './types';
 
 export interface PracticeSessionRow {
   id: string;
-  origin: SessionOrigin;
+  origin: SavedOrigin;
   level: Level;
   feedback: FeedbackMode;
   topic_id: string | null;
@@ -42,7 +42,7 @@ export const MAX_ANSWER_TEXT = 200;
 export interface SessionToSave {
   /** uuid creado en el móvil al empezar la sesión. */
   id: string;
-  origin: SessionOrigin;
+  origin: SavedOrigin;
   level: Level;
   feedback: FeedbackMode;
   topicId?: string;

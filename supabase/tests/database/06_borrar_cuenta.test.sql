@@ -23,9 +23,11 @@ insert into public.practice_sessions (id, user_id, origin, level, feedback, ques
 insert into public.answers (id, session_id, user_id, position, item_id, image_id, level, correct, ms)
   select gen_random_uuid(), s.id, s.user_id, 0, m.item_id, m.id, 2, false, 3000
   from public.practice_sessions s,
-       lateral (select * from public.images where published order by id limit 1) m;
+       lateral (select * from public.images where published order by id limit 1) m
+  where s.user_id in ('aaaaaaaa-0000-4000-8000-000000000001', 'aaaaaaaa-0000-4000-8000-000000000002');
 insert into public.reports (user_id, item_id, type)
-  select s.user_id, a.item_id, 'other' from public.answers a join public.practice_sessions s on s.id = a.session_id;
+  select s.user_id, a.item_id, 'other' from public.answers a join public.practice_sessions s on s.id = a.session_id
+  where s.user_id in ('aaaaaaaa-0000-4000-8000-000000000001', 'aaaaaaaa-0000-4000-8000-000000000002');
 update public.reports set status = 'accepted', reviewed_by = 'aaaaaaaa-0000-4000-8000-000000000001'
   where user_id = 'aaaaaaaa-0000-4000-8000-000000000002';
 
@@ -54,7 +56,8 @@ select is_empty($$
   union all select user_id from public.answers where user_id = 'aaaaaaaa-0000-4000-8000-000000000001'
   union all select user_id from public.reports where user_id = 'aaaaaaaa-0000-4000-8000-000000000001' $$,
   'ni sus comunidades, sesiones, respuestas o incidencias');
-select is_empty($$ select user_id from public.reviewers $$, 'ni su permiso de revisora');
+select is_empty($$ select user_id from public.reviewers where user_id = 'aaaaaaaa-0000-4000-8000-000000000001' $$,
+  'ni su permiso de revisora');
 
 select is((select count(*)::int from public.answers where user_id = 'aaaaaaaa-0000-4000-8000-000000000002'), 1,
   'los datos de Bea siguen ahí');

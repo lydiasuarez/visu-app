@@ -44,7 +44,9 @@ export function startCloudSync(store: StoreAccess): void {
       if (account.email !== email) store.set({ email: account.email });
       return;
     }
-    store.set({ userId: account.id, email: account.email, restoring: true });
+    // Si venía de la demo, esa sesión no es suya: fuera (no se guarda).
+    const demo = store.get().session?.origin === 'demo';
+    store.set({ userId: account.id, email: account.email, restoring: true, ...(demo ? { session: null } : {}) });
     onSignedIn(store, account.id).catch(() => {});
   });
 
@@ -81,10 +83,11 @@ async function onSignedIn(store: StoreAccess, userId: string): Promise<void> {
 
 /** Sesión de práctica terminada (con cuenta): a la cola del móvil y de ahí a la nube. */
 export function saveFinishedSession(ownerId: string | null, session: StudySession): void {
-  if (!remoteEnabled || !ownerId) return;
+  const { origin } = session;
+  if (!remoteEnabled || !ownerId || origin === 'demo') return; // la demo no se guarda
   const rows = sessionToRows({
     id: session.uuid,
-    origin: session.origin,
+    origin,
     level: session.level,
     feedback: session.feedback,
     topicId: session.topicId,

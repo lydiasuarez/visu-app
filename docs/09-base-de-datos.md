@@ -114,6 +114,9 @@ Ojo con dos cosas:
 - Supabase guarda registros técnicos (IP, intentos de inicio de sesión) que no
   dependen de estas tablas. Hay que mencionarlos en la política de privacidad.
 
+Para descargar los datos (derecho de acceso y portabilidad) está
+`export_my_data()`: ver `docs/10-antes-de-publicar.md`.
+
 ## Publicar el catálogo desde `catalog/`
 
 Todo pasa por una función: `publish_catalog(catálogo)`. Recibe el catálogo
@@ -195,7 +198,7 @@ proyecto se **pausa tras una semana sin uso**: se reactiva desde el panel.
 
 | Qué | Dónde | Cómo |
 | --- | --- | --- |
-| Seguridad por fila, publicación, cupos y borrado de cuenta (pgTAP, 89 comprobaciones) | `supabase/tests/database/*.test.sql` | Sin Docker: `cd tools/db && npm install && npm test` (PGlite, PostgreSQL en memoria). Con Docker: `supabase start && supabase test db`. |
+| Seguridad por fila, publicación, cupos, borrado de cuenta y descarga de datos (pgTAP, 103 comprobaciones) | `supabase/tests/database/*.test.sql` | Sin Docker: `cd tools/db && npm install && npm test` (PGlite, PostgreSQL en memoria). Con Docker: `supabase start && supabase test db`. |
 | Filas ↔ tipos de la app | `app/src/core/__tests__/dbCatalog.test.ts`, `dbSession.test.ts` | `cd app && npm test` |
 
 `tools/db/supabase-shim.sql` imita lo mínimo de Supabase (roles, permisos por
@@ -217,6 +220,11 @@ producción, así que se pasan solo con permiso.
 **10/12/2026:** las 89 comprobaciones pasan en el proyecto real (Irlanda). Después
 se comprobó que no quedaba nada: 0 usuarios, sesiones, incidencias y revisores.
 
+**11/12/2026:** las 103 pasan en el proyecto real, ya con usuarios de verdad.
+Por eso las pruebas solo miran y crean datos de sus usuarios de prueba (ids
+`aaaaaaaa-…`), nunca cuentan el total de una tabla de usuario. Los datos
+reales quedaron iguales antes y después.
+
 ## Integración en la app (hecha por dentro; faltan las pantallas)
 
 Aprobada el 10/12/2026: cuenta **obligatoria**, acceso con **código por
@@ -227,7 +235,7 @@ pantallas actuales no han cambiado.
 | --- | --- |
 | `session/remote.ts` | Lo único que habla con Supabase. Sin `EXPO_PUBLIC_SUPABASE_*` no hace nada y la app funciona en local, como en las pruebas. |
 | `session/cloud.ts` | Copia del catálogo en el móvil, descarga de versiones nuevas, cola de sesiones pendientes y comunidades de la cuenta. |
-| `session/account.ts` | `requestEmailCode`, `confirmEmailCode`, `uploadPending`, `signOut`, `deleteAccount` y `useAccount`. |
+| `session/account.ts` | `requestEmailCode`, `confirmEmailCode`, `uploadPending`, `signOut`, `deleteAccount`, `exportMyData` y `useAccount`. |
 | `session/sync.ts` | Qué hacer al arrancar, al entrar o salir de la cuenta y al terminar una sesión. |
 | `session/store.ts` | Al arrancar lee también la sesión de la cuenta y el catálogo guardado; al terminar una sesión la pone en la cola. |
 | `core/bundled.ts` | `replaceCatalog()` y fotos nuevas por URL (`expo-image` las guarda en el móvil). |
@@ -317,7 +325,7 @@ lo que necesitan ya existe en `session/account.ts`:
 - **Authentication → URL Configuration:** «Site URL» = `http://localhost:8081`
   mientras se prueba en la web (Supabase trae `localhost:3000`, que no existe)
   y en «Redirect URLs» `visu://**` y `http://localhost:8081/**`.
-- **Authentication → SMTP Settings:** un SMTP propio (Resend o Brevo, ver
+- **Authentication → Emails → SMTP Settings:** un SMTP propio (Resend o Brevo, ver
   «Coste»). Sin él, solo te llegarán códigos a ti.
 
 ## Aplicar al proyecto de Supabase
@@ -353,17 +361,12 @@ psql "$SUPABASE_DB_URL" -f /tmp/publicar.sql   # carga el catálogo
 
 Si puedes, antes pasa `supabase test db` con Docker.
 
-## Pendiente de decidir (usuaria)
+## Pendiente
 
 Decidido el 10/12/2026: acceso con código por email, cuenta obligatoria e
-integración aprobada.
+integración aprobada. El SMTP (Brevo) y las plantillas del email ya están
+configurados.
 
-1. Configurar el SMTP y la plantilla del email en el panel (ver arriba).
-2. **Idea en pausa (10/12/2026): una demo antes de registrarse**, para ver
-   cómo se usa la app sin cuenta. Encaja con lo hecho: sin cuenta no se guarda
-   ni se sube nada (`saveFinishedSession` solo encola con sesión iniciada),
-   así que la demo podría ser un test corto con el catálogo empaquetado.
-   Falta decidir qué incluye.
-3. Más adelante: exportar los datos del usuario (portabilidad, RGPD art. 20)
-   y redactar la política de privacidad, aceptando también el acuerdo de
-   tratamiento de datos (DPA) de Supabase.
+Lo que falta antes de publicar (descarga de datos, política de privacidad,
+DPA, dominio del correo, captcha, dirección de la app y la demo antes de
+registrarse) está en **`docs/10-antes-de-publicar.md`**.

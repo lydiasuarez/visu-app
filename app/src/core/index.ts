@@ -25,7 +25,8 @@ export {
   type SessionOptions,
 } from './session';
 export { buildDailyQuestion, dailyItem, dayKey } from './daily';
-export { sessionExit, type SessionExit, type SessionOrigin } from './exit';
+export { sessionExit, type SavedOrigin, type SessionExit, type SessionOrigin } from './exit';
+export { buildDemoSession, DEMO_SIZE, type DemoSession } from './demo';
 export { sessionScore, type SessionScore } from './score';
 export { explainMistake, type Explanation } from './explain';
 export { RANKS, RANK_LABELS_ES, sharedDepth, type Rank } from './taxonomy';

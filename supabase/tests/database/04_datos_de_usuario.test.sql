@@ -13,7 +13,8 @@ create temp table sample as
   where i.published and m.published order by i.id, m.id limit 1;
 grant select on sample to authenticated;
 
-select is((select count(*)::int from public.profiles), 2, 'al registrarse se crea el perfil');
+-- (en el proyecto real hay más usuarios: se miran solo los de la prueba)
+select is((select count(*)::int from public.profiles where id in ('aaaaaaaa-0000-4000-8000-000000000001', 'aaaaaaaa-0000-4000-8000-000000000002')), 2, 'al registrarse se crea el perfil');
 
 -- ------------------------------------------------------------ Bea guarda sus datos
 select set_config('request.jwt.claims', '{"sub":"aaaaaaaa-0000-4000-8000-000000000002"}', true);
