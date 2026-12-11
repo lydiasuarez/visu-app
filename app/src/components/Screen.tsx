@@ -1,12 +1,12 @@
-import type { ReactNode } from "react";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import type { ReactNode } from 'react';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { buttonHeight, colors, font, fonts, spacing } from "@/theme";
+import { buttonHeight, colors, font, fonts, spacing } from '@/theme';
 
-import { heading } from "./heading";
-import type { IconName } from "./Icon";
-import { RoundIconButton } from "./RoundIconButton";
+import { heading } from './heading';
+import type { IconName } from './Icon';
+import { RoundIconButton } from './RoundIconButton';
 
 interface Props {
   title?: string;
@@ -17,7 +17,7 @@ interface Props {
   /** Etiqueta accesible del botón (por defecto "Atrás"). */
   backLabel?: string;
   /** Flecha para volver o aspa para salir/cancelar. */
-  backIcon?: Extract<IconName, "back" | "close">;
+  backIcon?: Extract<IconName, 'back' | 'close'>;
   /** Elemento opcional a la derecha de la cabecera. */
   right?: ReactNode;
   /** Si es false, el contenido no va dentro de un ScrollView. */
@@ -31,7 +31,7 @@ interface Props {
    * (listas largas), centrado (resultados, avisos) o repartido entre los grupos
    * de arriba y de abajo (pantallas de pocas tarjetas). Así no queda todo pegado arriba.
    */
-  align?: "start" | "center" | "between";
+  align?: 'start' | 'center' | 'between';
   /** Capa por encima de todo (hoja inferior, aviso): ocupa la pantalla entera. */
   overlay?: ReactNode;
   children: ReactNode;
@@ -42,14 +42,14 @@ export function Screen({
   title,
   center,
   onBack,
-  backLabel = "Atrás",
-  backIcon = "back",
+  backLabel = 'Atrás',
+  backIcon = 'back',
   right,
   scroll = true,
   inTabs = false,
   footer,
   overlay,
-  align = "start",
+  align = 'start',
   children,
 }: Props) {
   const hasHeader = Boolean(title || center || onBack || right);
@@ -59,20 +59,12 @@ export function Screen({
   return (
     <SafeAreaView
       style={styles.safe}
-      edges={
-        inTabs ? ["top", "left", "right"] : ["top", "bottom", "left", "right"]
-      }
+      edges={inTabs ? ['top', 'left', 'right'] : ['top', 'bottom', 'left', 'right']}
     >
       {hasHeader && (
         <View style={styles.header}>
           <View style={side}>
-            {onBack && (
-              <RoundIconButton
-                icon={backIcon}
-                label={backLabel}
-                onPress={onBack}
-              />
-            )}
+            {onBack && <RoundIconButton icon={backIcon} label={backLabel} onPress={onBack} />}
           </View>
           {center ? (
             <View style={styles.center}>{center}</View>
@@ -89,10 +81,7 @@ export function Screen({
       {scroll ? (
         <ScrollView
           style={styles.flex}
-          contentContainerStyle={[
-            styles.content,
-            align !== "start" && ALIGN[align],
-          ]}
+          contentContainerStyle={[styles.content, align !== 'start' && ALIGN[align]]}
         >
           {children}
         </ScrollView>
@@ -106,8 +95,8 @@ export function Screen({
 }
 
 const ALIGN = {
-  center: { justifyContent: "center" },
-  between: { justifyContent: "space-between" },
+  center: { justifyContent: 'center' },
+  between: { justifyContent: 'space-between' },
 } as const;
 
 const styles = StyleSheet.create({
@@ -115,19 +104,19 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   header: {
     minHeight: buttonHeight,
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.xs,
     backgroundColor: colors.background,
   },
-  side: { width: 96, justifyContent: "center" },
-  sideFit: { justifyContent: "center" },
-  sideRight: { alignItems: "flex-end" },
-  center: { flex: 1, paddingHorizontal: spacing.md, justifyContent: "center" },
+  side: { width: 96, justifyContent: 'center' },
+  sideFit: { justifyContent: 'center' },
+  sideRight: { alignItems: 'flex-end' },
+  center: { flex: 1, paddingHorizontal: spacing.md, justifyContent: 'center' },
   title: {
     flex: 1,
-    textAlign: "center",
+    textAlign: 'center',
     fontSize: font.large,
     fontFamily: fonts.title,
     color: colors.text,

@@ -1,22 +1,20 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from '@playwright/test';
 
-import { chooseAndalucia, openTopics } from "./helpers";
+import { chooseAndalucia, openTopics } from './helpers';
 
-test("la bienvenida lleva a elegir comunidades con casillas y se pueden cambiar después", async ({
+test('la bienvenida lleva a elegir comunidades con casillas y se pueden cambiar después', async ({
   page,
 }) => {
-  await page.goto("/");
-  await expect(page.getByLabel("Paso 1 de 3")).toBeVisible();
-  await page.getByRole("button", { name: "Continuar" }).click();
-  await expect(page.getByLabel("Paso 2 de 3")).toBeVisible();
-  await page.getByRole("button", { name: "Continuar" }).click();
-  await expect(
-    page.getByRole("heading", { name: "¿Dónde te presentas?" }),
-  ).toBeVisible();
+  await page.goto('/');
+  await expect(page.getByLabel('Paso 1 de 3')).toBeVisible();
+  await page.getByRole('button', { name: 'Continuar' }).click();
+  await expect(page.getByLabel('Paso 2 de 3')).toBeVisible();
+  await page.getByRole('button', { name: 'Continuar' }).click();
+  await expect(page.getByRole('heading', { name: '¿Dónde te presentas?' })).toBeVisible();
 
-  const empezar = page.getByRole("button", { name: "Empezar a estudiar" });
-  const andalucia = page.getByRole("checkbox", {
-    name: "Andalucía",
+  const empezar = page.getByRole('button', { name: 'Empezar a estudiar' });
+  const andalucia = page.getByRole('checkbox', {
+    name: 'Andalucía',
     exact: true,
   });
   await expect(empezar).toBeDisabled();
@@ -33,13 +31,9 @@ test("la bienvenida lleva a elegir comunidades con casillas y se pueden cambiar 
   await empezar.click();
 
   // En inicio, la comunidad es una etiqueta (no se pulsa) y cambiarla es un botón aparte.
-  await expect(
-    page.getByText("Andalucía", { exact: true }).first(),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("button", { name: "Andalucía", exact: true }),
-  ).toHaveCount(0);
-  await page.getByRole("button", { name: "Cambiar comunidad" }).click();
+  await expect(page.getByText('Andalucía', { exact: true }).first()).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Andalucía', exact: true })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Cambiar comunidad' }).click();
 
   // Al cambiar se va directo a elegir, con lo que ya estaba marcado.
   await expect(andalucia).toBeChecked();
@@ -47,46 +41,34 @@ test("la bienvenida lleva a elegir comunidades con casillas y se pueden cambiar 
   await expect(page.getByText(/especies? de examen/)).toBeVisible();
 });
 
-test("cambiar comunidades se puede cancelar sin perder la selección", async ({
-  page,
-}) => {
+test('cambiar comunidades se puede cancelar sin perder la selección', async ({ page }) => {
   await chooseAndalucia(page);
-  await page.getByRole("button", { name: "Cambiar comunidad" }).click();
+  await page.getByRole('button', { name: 'Cambiar comunidad' }).click();
 
   // Aunque se desmarque todo, Cancelar vuelve al inicio con lo de antes.
-  await page.getByRole("checkbox", { name: "Andalucía", exact: true }).click();
-  await page.getByRole("button", { name: "Cancelar" }).click();
-  await expect(
-    page.getByText("Andalucía", { exact: true }).first(),
-  ).toBeVisible();
+  await page.getByRole('checkbox', { name: 'Andalucía', exact: true }).click();
+  await page.getByRole('button', { name: 'Cancelar' }).click();
+  await expect(page.getByText('Andalucía', { exact: true }).first()).toBeVisible();
   await expect(page.getByText(/especies? de examen/)).toBeVisible();
 });
 
-test("la comunidad elegida se recuerda al recargar la página", async ({
-  page,
-}) => {
+test('la comunidad elegida se recuerda al recargar la página', async ({ page }) => {
   await openTopics(page);
 
   // Antes, recargar aquí devolvía al selector de comunidades.
   await page.reload();
-  await expect(
-    page.getByRole("heading", { name: "Elige qué practicar" }),
-  ).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Elige qué practicar' })).toBeVisible();
 });
 
-test("al volver a abrir la app no repite la bienvenida", async ({ page }) => {
+test('al volver a abrir la app no repite la bienvenida', async ({ page }) => {
   await chooseAndalucia(page);
   await page.reload();
   await expect(page.getByText(/especies? de examen/)).toBeVisible();
-  await expect(page.getByRole("button", { name: "Continuar" })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Continuar' })).toHaveCount(0);
 });
 
-test("con datos guardados rotos se empieza de cero, sin pantalla en blanco", async ({
-  page,
-}) => {
-  await page.addInitScript(() =>
-    localStorage.setItem("visu.regionIds", "{roto"),
-  );
-  await page.goto("/");
-  await expect(page.getByLabel("Paso 1 de 3")).toBeVisible();
+test('con datos guardados rotos se empieza de cero, sin pantalla en blanco', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('visu.regionIds', '{roto'));
+  await page.goto('/');
+  await expect(page.getByLabel('Paso 1 de 3')).toBeVisible();
 });
