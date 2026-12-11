@@ -1,31 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
 
-import { fakeSupabase, type FakeOptions } from './fakeSupabase';
+import { openProfile, signIn, title } from './conCuenta';
+import { fakeSupabase } from './fakeSupabase';
 
 /**
  * Acceso y cuenta con un Supabase simulado (servidor de pruebas «cuenta»).
  * Sin Supabase, la app entra sin acceso como siempre: lo prueban los demás archivos.
  */
-
-const title = (page: Page, name: string) => page.getByRole('heading', { name, level: 1 });
-
-async function signIn(page: Page, options: FakeOptions = {}) {
-  const fake = await fakeSupabase(page, options);
-  await page.goto('/');
-  await expect(title(page, 'Entra en VISU')).toBeVisible();
-  await page.getByLabel('Tu email').fill('  Ana@Correo.es ');
-  await page.getByRole('button', { name: 'Enviarme un código' }).click();
-  await expect(title(page, 'Escribe el código')).toBeVisible();
-  // Al completar las 6 cifras entra solo (también si el móvil rellena el código).
-  await page.getByLabel('Código de 6 cifras').fill('123 456');
-  return fake;
-}
-
-/** Abre la pestaña Perfil y espera las filas de la cuenta. */
-async function openProfile(page: Page) {
-  await page.getByRole('tab', { name: 'Perfil' }).click();
-  await expect(page.getByRole('button', { name: /^Cerrar sesión/ })).toBeVisible();
-}
 
 test('las pruebas no pueden llegar nunca al Supabase real', async ({ page }) => {
   await page.goto('/');
@@ -155,8 +136,6 @@ test('cerrar sesión vuelve al acceso y no deja nada de la cuenta en el móvil',
 test('con sesiones sin subir, avisa antes de cerrar sesión y se puede cancelar', async ({
   page,
 }) => {
-  // 10 preguntas más la espera de la subida que falla: no cabe en los 60 s por defecto.
-  test.slow();
   await signIn(page, { accountRegions: ['andalucia'], uploadFails: true });
   await page.getByRole('tab', { name: 'Practicar' }).click();
   await page.getByRole('button', { name: /^Reto rápido/ }).click();
@@ -172,13 +151,17 @@ test('con sesiones sin subir, avisa antes de cerrar sesión y se puede cancelar'
   await page.getByRole('button', { name: 'Volver a practicar' }).click();
   await openProfile(page);
 
-  const dialog = page.waitForEvent('dialog');
+  // El aviso se cierra en cuanto sale: si se esperase después del clic, el clic
+  // se quedaría bloqueado por el propio aviso (y la prueba fallaría a veces).
+  let warning = '';
+  page.once('dialog', (d) => {
+    warning = d.message();
+    void d.dismiss();
+  });
   await page.getByRole('button', { name: /^Cerrar sesión/ }).click();
-  const warning = await dialog;
-  expect(warning.message()).toContain(
-    'Tienes 1 sesión sin guardar en la nube. Si cierras la sesión se perderá.',
-  );
-  await warning.dismiss();
+  await expect
+    .poll(() => warning)
+    .toContain('Tienes 1 sesión sin guardar en la nube. Si cierras la sesión se perderá.');
   // Cancelado: sigue dentro.
   await expect(page.getByRole('button', { name: /^Borrar mi cuenta/ })).toBeEnabled();
   await expect(title(page, 'Perfil')).toBeVisible();

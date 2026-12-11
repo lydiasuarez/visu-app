@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildDataExport, DATA_EXPORT_FORMAT, dataExportFileName } from '../dataExport';
+import {
+  buildDataExport,
+  DATA_EXPORT_FORMAT,
+  dataExportFileName,
+  dataExportNotice,
+} from '../dataExport';
 
 const account = { id: 'u1', email: 'ana@example.com' };
 const raw = {
@@ -44,5 +49,16 @@ describe('buildDataExport', () => {
 
   it('sin email también sirve', () => {
     expect(JSON.parse(buildDataExport(raw, { id: 'u1', email: null })!.text).email).toBeNull();
+  });
+});
+
+describe('aviso de sesiones sin subir', () => {
+  it('sin pendientes no avisa', () => {
+    expect(dataExportNotice(0)).toBeNull();
+  });
+
+  it('concuerda en singular y plural', () => {
+    expect(dataExportNotice(1)).toMatch(/^Falta 1 sesión .* no va en el archivo/);
+    expect(dataExportNotice(3)).toMatch(/^Faltan 3 sesiones .* no van en el archivo/);
   });
 });

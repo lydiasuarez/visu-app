@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { BackHandler, StyleSheet, Text, View } from 'react-native';
 
@@ -19,6 +20,7 @@ import {
   type AuthError,
 } from '@/core';
 import { confirmEmailCode, requestEmailCode, type AuthResult } from '@/session/account';
+import { startDemo } from '@/session/store';
 import { colors, font, fonts, spacing } from '@/theme';
 
 type Step = 'email' | 'code';
@@ -128,6 +130,10 @@ export default function AccessScreen() {
     if (clean.length === CODE_LENGTH && clean !== code && !busy) void enter(clean);
   };
 
+  const tryDemo = () => {
+    if (startDemo() > 0) router.push('/quiz');
+  };
+
   return (
     <IntroLayout
       scrollKey={step}
@@ -136,11 +142,15 @@ export default function AccessScreen() {
         onCode ? (
           <Button label={busy ? 'Entrando…' : 'Entrar'} onPress={() => enter()} disabled={busy} />
         ) : (
-          <Button
-            label={busy ? 'Enviando…' : 'Enviarme un código'}
-            onPress={() => send()}
-            disabled={busy}
-          />
+          <>
+            <Button
+              label={busy ? 'Enviando…' : 'Enviarme un código'}
+              onPress={() => send()}
+              disabled={busy}
+            />
+            {/* Para ver cómo funciona antes de dar el email (no se guarda nada). */}
+            <Button variant="text" label="Probar sin cuenta" onPress={tryDemo} disabled={busy} />
+          </>
         )
       }
     >

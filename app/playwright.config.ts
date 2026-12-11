@@ -20,7 +20,7 @@ const PORT = Number(process.env.E2E_PORT ?? 8082);
 // Puerto propio y nunca reutilizado: si se reutilizara un servidor ajeno
 // (configurado con el Supabase real), las pruebas hablarían con la base de datos de verdad.
 const ACCOUNT_PORT = PORT + 11;
-const ACCOUNT_SPECS = /(cuenta|reportar)\.spec\.ts/;
+const ACCOUNT_SPECS = /(cuenta|reportar|demo|datos)\.spec\.ts/;
 
 export default defineConfig({
   testDir: './e2e',

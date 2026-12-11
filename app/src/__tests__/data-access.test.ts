@@ -10,6 +10,8 @@ const DATA_LAYER = [
   'session/cloud.ts',
   'session/remote.ts',
   'session/sync.ts',
+  'session/shareFile.ts',
+  'session/shareFile.web.ts',
 ];
 
 // Módulos de almacenamiento, red o datos que solo puede importar la capa de datos.

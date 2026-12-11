@@ -75,6 +75,7 @@ const paths = {
   logout: <Path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4m7 14 5-5-5-5m5 5H9" />,
   trash: <Path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m5 5v6m4-6v6" />,
   mail: <Path d="M3 5h18v14H3zM3 6l9 7 9-7" />,
+  download: <Path d="M12 3v12m-5-5 5 5 5-5M4 21h16" />,
   lock: (
     <>
       <Rect x="5" y="10" width="14" height="11" rx="2" />

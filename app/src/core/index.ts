@@ -56,3 +56,9 @@ export {
   type ReportResult,
   type ReportType,
 } from './report';
+export {
+  DATA_EXPORT_OFFLINE,
+  DATA_EXPORT_UNAVAILABLE,
+  dataExportNotice,
+  type DataExportFile,
+} from './dataExport';

@@ -32,6 +32,7 @@ export default function ResultsScreen() {
   const score = sessionScore(session.results);
   const mistakes = session.results.filter((r) => !r.correct);
   const daily = session.origin === 'daily';
+  const demo = session.origin === 'demo';
 
   const repeat = () => {
     if (repeatMistakes() > 0) router.replace('/quiz');
@@ -39,19 +40,23 @@ export default function ResultsScreen() {
 
   const footer = (
     <>
-      {daily ? (
+      {daily && (
         <Button label="Descubrir la ficha" onPress={() => openSheet(session.questions[0].itemId)} />
-      ) : (
-        mistakes.length > 0 && <Button label="Repetir fallos" onPress={repeat} />
       )}
-      <Button label={exit.label} variant="text" onPress={() => router.dismissTo(exit.route)} />
+      {!daily && !demo && mistakes.length > 0 && <Button label="Repetir fallos" onPress={repeat} />}
+      {/* En la demo, crear la cuenta es lo principal. */}
+      <Button
+        label={exit.label}
+        variant={demo ? 'primary' : 'text'}
+        onPress={() => router.dismissTo(exit.route)}
+      />
     </>
   );
 
   return (
     // Sin "Atrás": volvería al test ya terminado; se sale con los botones de abajo.
     <Screen
-      title={daily ? 'Reto del día' : 'Resumen de práctica'}
+      title={daily ? 'Reto del día' : demo ? 'Prueba sin cuenta' : 'Resumen de práctica'}
       footer={footer}
       align={daily ? 'center' : 'start'}
     >
@@ -63,9 +68,13 @@ export default function ResultsScreen() {
             align="center"
             badge={<IconTile icon="spark" tone="lilac" size={64} tilted />}
             tone="lilac"
-            eyebrow="Práctica completada"
-            title="Este ha sido tu resultado"
-            text={`${topicLabel(catalog, session.topicId)} · ${countOf(score.total, 'pregunta', 'preguntas')}`}
+            eyebrow={demo ? 'Prueba completada' : 'Práctica completada'}
+            title={demo ? 'Así se entrena en VISU' : 'Este ha sido tu resultado'}
+            text={
+              demo
+                ? 'Crea tu cuenta gratis para elegir tu comunidad, practicar todo el temario y guardar tus sesiones.'
+                : `${topicLabel(catalog, session.topicId)} · ${countOf(score.total, 'pregunta', 'preguntas')}`
+            }
           />
           <ScoreCard score={score} />
         </>

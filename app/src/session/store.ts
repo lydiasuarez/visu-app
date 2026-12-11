@@ -176,6 +176,15 @@ export function getEmail(): string | null {
   return state.email;
 }
 
+function getInDemo(): boolean {
+  return state.session?.origin === 'demo';
+}
+
+/** Si hay una demo en curso (la raíz deja abrir el test y su resumen sin cuenta). */
+export function useInDemo(): boolean {
+  return useSyncExternalStore(subscribe, getInDemo, getInDemo);
+}
+
 /** Si ya eligió alguna comunidad (la raíz decide con esto qué pantallas se pueden abrir). */
 export function useHasRegions(): boolean {
   return useSyncExternalStore(subscribe, getHasRegions, getHasRegions);

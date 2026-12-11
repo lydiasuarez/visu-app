@@ -16,6 +16,8 @@ export interface FakeOptions {
   otpWaitSeconds?: number;
   /** Sin conexión al subir sesiones (quedan pendientes en el móvil). */
   uploadFails?: boolean;
+  /** Sin conexión al pedir «Descargar mis datos». */
+  exportFails?: boolean;
 }
 
 /**
@@ -31,6 +33,7 @@ export async function fakeSupabase(page: Page, options: FakeOptions = {}) {
     uploadFails = false,
     otpWaitSeconds,
     reportLimit = false,
+    exportFails = false,
   } = options;
   const calls: { method: string; path: string; body: unknown }[] = [];
   const user = {
@@ -106,6 +109,10 @@ export async function fakeSupabase(page: Page, options: FakeOptions = {}) {
         status: 201,
         headers: { 'access-control-allow-origin': '*' },
       });
+    }
+    if (path === '/rest/v1/rpc/export_my_data') {
+      if (exportFails) return route.abort('internetdisconnected');
+      return json(route, 200, { userId: user.id, regions: accountRegions, sessions: [] });
     }
     if (path === '/rest/v1/rpc/delete_my_account') {
       return deleteFails ? route.abort('internetdisconnected') : json(route, 200, null);

@@ -40,3 +40,20 @@ export function buildDataExport(
   };
   return { fileName: dataExportFileName(now), text: JSON.stringify(content, null, 2) };
 }
+
+/** Textos de «Descargar mis datos». */
+export const DATA_EXPORT_OFFLINE =
+  'Hace falta conexión a internet para preparar tus datos. Inténtalo de nuevo con conexión.';
+export const DATA_EXPORT_UNAVAILABLE =
+  'Este dispositivo no permite compartir archivos. Prueba desde la web de VISU.';
+
+/**
+ * Aviso tras preparar el archivo si quedaron sesiones en el móvil sin subir
+ * (no van dentro). null si va todo.
+ */
+export function dataExportNotice(unsent: number): string | null {
+  if (unsent <= 0) return null;
+  return unsent === 1
+    ? 'Falta 1 sesión que aún no se ha guardado en la nube: no va en el archivo. Vuelve a descargarlo cuando tengas conexión.'
+    : `Faltan ${unsent} sesiones que aún no se han guardado en la nube: no van en el archivo. Vuelve a descargarlo cuando tengas conexión.`;
+}

@@ -204,7 +204,8 @@ function QuizRunner({ session }: { session: StudySession }) {
           <Button label="Ver por qué" variant="text" onPress={() => setShowWhy(true)} />
         ))}
       {/* Sin cuenta no hay a dónde enviarlo (solo en desarrollo, sin base de datos). */}
-      {account.enabled && (
+      {/* Avisar necesita cuenta (en la demo no hay). */}
+      {account.signedIn && (
         <Button
           label="Reportar un problema"
           variant="link"

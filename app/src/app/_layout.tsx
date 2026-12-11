@@ -12,7 +12,7 @@ import { useEffect } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { PhoneFrame } from '@/components/PhoneFrame';
-import { loadSaved, useAccount, useHasRegions, useReady } from '@/session/store';
+import { loadSaved, useAccount, useHasRegions, useInDemo, useReady } from '@/session/store';
 import { colors } from '@/theme';
 
 /** Navegación raíz: una pila sin cabecera nativa (cada pantalla dibuja la suya). */
@@ -34,6 +34,8 @@ export default function RootLayout() {
   const needsAccount = account.enabled && (!account.signedIn || account.restoring);
   const app = !needsAccount && hasRegions;
   const welcome = !needsAccount && !hasRegions;
+  // La demo (sin cuenta) solo abre el test y su resumen; nada más de la app.
+  const demo = useInDemo() && needsAccount;
   useEffect(() => {
     void loadSaved();
   }, []);
@@ -60,8 +62,6 @@ export default function RootLayout() {
             <Stack.Screen name="comunidades" options={{ presentation: 'modal' }} />
             <Stack.Screen name="level" options={{ presentation: 'modal' }} />
             <Stack.Screen name="temas" />
-            <Stack.Screen name="quiz" options={{ gestureEnabled: false }} />
-            <Stack.Screen name="results" options={{ gestureEnabled: false }} />
             <Stack.Screen name="recursos/tema/[topicId]" />
             <Stack.Screen name="recursos/especie/[itemId]" />
             <Stack.Screen name="perfil/premium" />
@@ -72,6 +72,13 @@ export default function RootLayout() {
           </Stack.Protected>
           <Stack.Protected guard={needsAccount} redirectTo={hasRegions ? '/' : '/bienvenida'}>
             <Stack.Screen name="acceso" />
+          </Stack.Protected>
+          <Stack.Protected
+            guard={app || demo}
+            redirectTo={needsAccount ? '/acceso' : '/bienvenida'}
+          >
+            <Stack.Screen name="quiz" options={{ gestureEnabled: false }} />
+            <Stack.Screen name="results" options={{ gestureEnabled: false }} />
           </Stack.Protected>
         </Stack>
       </PhoneFrame>
