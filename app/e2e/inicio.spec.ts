@@ -9,19 +9,39 @@ const openDailyChallenge = async (page: Page) => {
   await expect(page.getByRole('progressbar', { name: 'Pregunta 1 de 1' })).toBeVisible();
 };
 
-/** El reto es la misma especie todo el día: se juega una vez para saber cuál es y se vuelve a empezar. */
+/**
+ * El reto es la misma especie todo el día y no se puede repetir: se juega una
+ * vez para saber cuál es, se borra lo guardado y se vuelve a empezar.
+ */
 async function learnDailySpecies(page: Page): Promise<string> {
   await openDailyChallenge(page);
   await page.getByRole('radio').first().click();
   const label = await page
     .getByRole('radio', { name: /, respuesta correcta$/ })
     .getAttribute('aria-label');
-  await page.getByRole('button', { name: 'Volver al inicio' }).click();
+  await expect(
+    page.getByRole('heading', { name: /^(¡Buen ojo!|Hoy se te ha escapado)$/ }),
+  ).toBeVisible();
+  await page.evaluate(() => localStorage.removeItem('visu.daily'));
+  await page.goto('/');
   await page.getByRole('button', { name: /^Reto del día/ }).click();
+  await expect(page.getByRole('progressbar', { name: 'Pregunta 1 de 1' })).toBeVisible();
   return label!.split(',')[0];
 }
 
-test('acertar el reto del día: salta solo al resultado, revela la especie y vuelve al inicio', async ({
+test('la pregunta del reto tiene dos opciones y la etiqueta del grupo, no la comunidad', async ({
+  page,
+}) => {
+  await openDailyChallenge(page);
+  await expect(page.getByRole('radio')).toHaveCount(2);
+  await expect(page.getByText('Elige entre las dos: se corrige al momento')).toBeVisible();
+  // (El inicio sigue debajo, oculto: solo cuenta lo visible.)
+  await expect(page.getByText('Andalucía', { exact: true }).filter({ visible: true })).toHaveCount(
+    0,
+  );
+});
+
+test('acertar el reto: revela la especie y en el inicio queda completado, sin repetirlo', async ({
   page,
 }) => {
   const species = await learnDailySpecies(page);
@@ -33,37 +53,52 @@ test('acertar el reto del día: salta solo al resultado, revela la especie y vue
   await expect(page.getByRole('heading', { name: 'Respuestas incorrectas' })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Repetir fallos' })).toHaveCount(0);
 
-  // Antes llevaba a Practicar, una pestaña que no se había abierto.
   await page.getByRole('button', { name: 'Volver al inicio' }).click();
-  await expect(page.getByRole('heading', { name: 'El reto visual de hoy' })).toBeVisible();
+  const done = page.getByRole('button', {
+    name: `Reto completado. Especie descubierta: ${species}. Ver resultado`,
+  });
+  await expect(done).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Reto del día/ })).toHaveCount(0);
+
+  // Sigue completado al volver a abrir la app, y lleva directo al resultado.
+  await page.reload();
+  await done.click();
+  await expect(page.getByRole('heading', { name: '¡Buen ojo!' })).toBeVisible();
+  await expect(page.getByRole('progressbar')).toHaveCount(0);
 });
 
-test('fallar el reto del día: lo dice, explica el fallo y deja abrir la ficha', async ({
-  page,
-}) => {
+test('fallar el reto: compara las dos especies y deja abrir la ficha', async ({ page }) => {
   const species = await learnDailySpecies(page);
-  // Una opción cualquiera que no sea la del día.
   const labels = await page
     .getByRole('radio')
-    .evaluateAll((els) => els.map((e) => e.getAttribute('aria-label')));
+    .evaluateAll((els) => els.map((e) => e.getAttribute('aria-label')!));
   const wrong = labels.find((l) => l !== species)!;
   await page.getByRole('radio', { name: wrong, exact: true }).click();
+  await expect(
+    page.getByText('Ahora podrás comparar ambas especies.', { exact: false }),
+  ).toBeVisible();
 
   await expect(page.getByRole('heading', { name: 'Hoy se te ha escapado' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: species, exact: true })).toBeVisible();
-
-  // El fallo se despliega con la misma explicación que "Ver por qué".
-  const row = page.getByRole('button', {
-    name: new RegExp(`^${species}\\. Respondiste .+ explicación$`),
-  });
-  await expect(row).toHaveAttribute('aria-expanded', 'false');
-  await row.click();
-  await expect(row).toHaveAttribute('aria-expanded', 'true');
-  await expect(page.getByLabel(`La correcta: ${species}`)).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Se parecen, pero no son lo mismo' }),
+  ).toBeVisible();
+  await expect(page.getByLabel(new RegExp(`^La correcta: ${species}`))).toBeVisible();
+  await expect(page.getByLabel(new RegExp(`^Tu elección: ${wrong}`))).toBeVisible();
+  await expect(page.getByLabel(/^Filo: .+ la correcta, .+ la que elegiste$/)).toBeVisible();
+  await expect(page.getByText(/comparten/i)).toBeVisible();
+  // La comparación sustituye a la lista de fallos.
+  await expect(page.getByRole('heading', { name: 'Respuestas incorrectas' })).toHaveCount(0);
 
   await page.getByRole('button', { name: 'Descubrir la ficha' }).click();
   await expect(page).toHaveURL(/\/recursos\/especie\//);
   await expect(page.getByRole('heading', { name: 'Hoy se te ha escapado' })).toHaveCount(0);
+
+  // En el inicio queda hecho: vuelve a la comparación, no a la pregunta.
+  await page.goto('/');
+  await page.getByRole('button', { name: /^Reto completado/ }).click();
+  await expect(
+    page.getByRole('heading', { name: 'Se parecen, pero no son lo mismo' }),
+  ).toBeVisible();
 });
 
 test('salir del reto del día vuelve al inicio', async ({ page }) => {

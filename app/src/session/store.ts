@@ -14,12 +14,14 @@ import {
   buildDailyQuestion,
   buildDemoSession,
   buildSession,
+  dayKey,
   examItems,
   getCatalog,
+  parseDailyRecord,
   parseSavedRegions,
   setResultAt,
 } from '@/core';
-import type { SessionOrigin } from '@/core';
+import type { DailyRecord, SessionOrigin } from '@/core';
 import { uuidV4 } from '@/core/sync';
 import type { ChoiceQuestion, FeedbackMode, QuestionResult } from '@/core/types';
 
@@ -59,6 +61,8 @@ export interface StudyState {
   restoring: boolean;
   /** Cambia cuando se pone en uso un catálogo descargado (para repintar). */
   catalogVersion: number;
+  /** El reto del día ya respondido (para no repetirlo y volver a ver el resultado). */
+  daily: DailyRecord | null;
 }
 
 let state: StudyState = {
@@ -69,9 +73,11 @@ let state: StudyState = {
   email: null,
   restoring: false,
   catalogVersion: 0,
+  daily: null,
 };
 
 const REGIONS_KEY = 'visu.regionIds';
+const DAILY_KEY = 'visu.daily';
 let loading: Promise<void> | null = null;
 
 /** Si el almacenamiento no responde en este tiempo, se empieza sin lo guardado. */
@@ -90,8 +96,9 @@ function withTimeout<T>(promise: Promise<T>, fallback: T): Promise<T> {
  */
 export function loadSaved(): Promise<void> {
   loading ??= (async () => {
-    const [rawRegions, account, cached] = await Promise.all([
+    const [rawRegions, rawDaily, account, cached] = await Promise.all([
       withTimeout(AsyncStorage.getItem(REGIONS_KEY), null),
+      withTimeout(AsyncStorage.getItem(DAILY_KEY), null),
       withTimeout(storedAccount(), null),
       withTimeout(readCachedCatalog(), null),
     ]);
@@ -103,6 +110,7 @@ export function loadSaved(): Promise<void> {
       setState({
         ready: true,
         regionIds,
+        daily: parseDailyRecord(getCatalog(), rawDaily, new Date()),
         userId: account?.id ?? null,
         email: account?.email ?? null,
       });
@@ -323,6 +331,59 @@ export function recordResult(index: number, result: QuestionResult): void {
   setState({ session });
   const answered = session.results.filter((r) => r !== undefined).length;
   if (answered === session.questions.length) saveFinishedSession(state.userId, session);
+  if (session.origin === 'daily' && result.question.kind === 'choice' && result.answeredItemId) {
+    rememberDaily({
+      day: dayKey(new Date(session.startedAt)),
+      question: result.question,
+      answeredItemId: result.answeredItemId,
+      correct: result.correct,
+    });
+  }
+}
+
+function rememberDaily(daily: DailyRecord): void {
+  setState({ daily });
+  AsyncStorage.setItem(DAILY_KEY, JSON.stringify(daily)).catch(() => {});
+}
+
+function getDaily(): DailyRecord | null {
+  return state.daily;
+}
+
+/** El reto de hoy si ya se respondió (null: aún no, o el guardado es de otro día). */
+export function useDailyDone(): DailyRecord | null {
+  const daily = useSyncExternalStore(subscribe, getDaily, getDaily);
+  return daily?.day === dayKey(new Date()) ? daily : null;
+}
+
+/**
+ * Vuelve a abrir el resultado del reto de hoy sin repetirlo (la sesión ya
+ * respondida, que no se vuelve a guardar). false si hoy aún no se ha hecho.
+ */
+export function reopenDaily(): boolean {
+  const daily = state.daily;
+  if (!daily || daily.day !== dayKey(new Date())) return false;
+  setState({
+    session: {
+      id: nextSessionId++,
+      uuid: uuidV4(),
+      startedAt: Date.now(),
+      origin: 'daily',
+      regionIds: state.regionIds,
+      level: 1,
+      feedback: 'immediate',
+      questions: [daily.question],
+      results: [
+        {
+          question: daily.question,
+          answeredItemId: daily.answeredItemId,
+          correct: daily.correct,
+          ms: 0,
+        },
+      ],
+    },
+  });
+  return true;
 }
 
 /**
@@ -330,7 +391,15 @@ export function recordResult(index: number, result: QuestionResult): void {
  * queda en el móvil ni en pantalla.
  */
 export async function clearUserState(options: { keepPending?: boolean } = {}): Promise<void> {
-  setState({ userId: null, email: null, restoring: false, regionIds: [], session: null });
-  if (options.keepPending) await AsyncStorage.removeItem(REGIONS_KEY).catch(() => {});
-  else await clearLocalUserData([REGIONS_KEY]);
+  setState({
+    userId: null,
+    email: null,
+    restoring: false,
+    regionIds: [],
+    session: null,
+    daily: null,
+  });
+  if (options.keepPending) {
+    await AsyncStorage.multiRemove([REGIONS_KEY, DAILY_KEY]).catch(() => {});
+  } else await clearLocalUserData([REGIONS_KEY, DAILY_KEY]);
 }

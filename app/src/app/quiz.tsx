@@ -14,7 +14,14 @@ import { OptionButton } from '@/components/OptionButton';
 import { ProgressBar } from '@/components/ProgressBar';
 import { QuizPhoto } from '@/components/QuizPhoto';
 import { Screen } from '@/components/Screen';
-import { checkChoice, choiceOptionState, explainMistake, getCatalog, sessionExit } from '@/core';
+import {
+  checkChoice,
+  choiceOptionState,
+  dailyGroup,
+  explainMistake,
+  getCatalog,
+  sessionExit,
+} from '@/core';
 import { ReportSheet } from '@/features/reportes/ReportSheet';
 import { recordResult, useAccount, useStudy, type StudySession } from '@/session/store';
 import { colors, font, fonts, spacing } from '@/theme';
@@ -114,6 +121,16 @@ function QuizRunner({ session }: { session: StudySession }) {
     if (ok) router.dismissTo(sessionExit(session.origin, session.topicId).route);
   };
 
+  const subtitle = daily
+    ? failed
+      ? 'Respuesta incorrecta. Ahora podrás comparar ambas especies.'
+      : revealed
+        ? '¡Correcto!'
+        : 'Elige entre las dos: se corrige al momento'
+    : immediate
+      ? 'Elige una opción: se corrige al momento'
+      : 'Elige una opción. Verás los aciertos al terminar';
+
   // Atrás en Android = «Salir» (con su aviso), salvo con la hoja de avisos
   // abierta, que se cierra ella. Una sola suscripción, siempre con lo último.
   const onBack = useEffectEvent(() => {
@@ -170,18 +187,21 @@ function QuizRunner({ session }: { session: StudySession }) {
     >
       <QuizPhoto
         imageId={question.imageId}
-        regions={item ? regionNames(catalog, item, session.regionIds) : []}
+        // En el reto del día, el grupo (p. ej. «Anélidos») en vez de la comunidad.
+        regions={
+          !item
+            ? []
+            : daily
+              ? [dailyGroup(catalog, item)].filter((g): g is string => g !== null)
+              : regionNames(catalog, item, session.regionIds)
+        }
       />
       <View style={styles.titleBlock}>
         <Chip label={`Nivel ${session.level}`} uppercase />
         <Text style={styles.title} {...heading(1)}>
           ¿Qué especie es?
         </Text>
-        <Text style={styles.subtitle}>
-          {immediate
-            ? 'Elige una opción: se corrige al momento'
-            : 'Elige una opción. Verás los aciertos al terminar'}
-        </Text>
+        <Text style={styles.subtitle}>{subtitle}</Text>
       </View>
       <View
         style={styles.options}

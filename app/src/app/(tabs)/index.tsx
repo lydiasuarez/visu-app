@@ -8,10 +8,10 @@ import { heading } from '@/components/heading';
 import { NavRow } from '@/components/NavRow';
 import { Screen } from '@/components/Screen';
 import { SectionHead } from '@/components/SectionHead';
-import { dailyItem, examItems, getCatalog } from '@/core';
+import { dailyItem, examItems, findItem, getCatalog } from '@/core';
 import { DailyChallengeCard } from '@/features/inicio/DailyChallengeCard';
 import { StudyCoach } from '@/features/inicio/StudyCoach';
-import { startDaily, useStudy } from '@/session/store';
+import { reopenDaily, startDaily, useDailyDone, useStudy } from '@/session/store';
 import { colors, font, fonts, spacing } from '@/theme';
 
 /** Pestaña Inicio: el reto visual del día y accesos para seguir aprendiendo (como en el diseño). */
@@ -21,9 +21,14 @@ export default function HomeScreen() {
   const regions = catalog.regions.filter((r) => regionIds.includes(r.id));
   const items = examItems(catalog, { regionIds });
   const daily = dailyItem(items, new Date());
+  // Ya hecho hoy: la tarjeta enseña la especie y lleva directa al resultado.
+  const done = useDailyDone();
+  const doneItem = done ? findItem(catalog, done.question.itemId) : undefined;
 
   const playDaily = () => {
-    if (daily && startDaily(daily.id)) router.push('/quiz');
+    if (done && doneItem) {
+      if (reopenDaily()) router.push('/results');
+    } else if (daily && startDaily(daily.id)) router.push('/quiz');
   };
 
   return (
@@ -45,7 +50,15 @@ export default function HomeScreen() {
 
       <StudyCoach />
 
-      {daily && <DailyChallengeCard imageId={daily.image_ids[0]} onPress={playDaily} />}
+      {doneItem && done ? (
+        <DailyChallengeCard
+          imageId={done.question.imageId}
+          solved={{ name: doneItem.answer.name, correct: done.correct }}
+          onPress={playDaily}
+        />
+      ) : (
+        daily && <DailyChallengeCard imageId={daily.image_ids[0]} onPress={playDaily} />
+      )}
 
       <SectionHead
         title="Sigue aprendiendo"

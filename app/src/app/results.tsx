@@ -11,7 +11,9 @@ import { PhotoCover } from '@/components/PhotoCover';
 import { Screen } from '@/components/Screen';
 import { SectionHead } from '@/components/SectionHead';
 import { findItem, getCatalog, sessionExit, sessionScore, topicLabel } from '@/core';
+import type { QuestionResult } from '@/core/types';
 import { openSheet } from '@/features/recursos/navigation';
+import { DailyComparison } from '@/features/resultados/DailyComparison';
 import { MistakeRow } from '@/features/resultados/MistakeRow';
 import { ScoreCard } from '@/features/resultados/ScoreCard';
 import { repeatMistakes, useStudy } from '@/session/store';
@@ -61,7 +63,7 @@ export default function ResultsScreen() {
       align={daily ? 'center' : 'start'}
     >
       {daily ? (
-        <DailyReveal hit={session.results[0].correct} itemId={session.questions[0].itemId} />
+        <DailyReveal result={session.results[0]} />
       ) : (
         <>
           <PageIntro
@@ -80,7 +82,8 @@ export default function ResultsScreen() {
         </>
       )}
 
-      {mistakes.length > 0 ? (
+      {/* En el reto del día, el fallo ya se explica en la comparación. */}
+      {daily ? null : mistakes.length > 0 ? (
         <>
           <SectionHead
             title="Respuestas incorrectas"
@@ -98,15 +101,18 @@ export default function ResultsScreen() {
           </View>
         </>
       ) : (
-        !daily && <Text style={styles.perfect}>¡Sin fallos!</Text>
+        <Text style={styles.perfect}>¡Sin fallos!</Text>
       )}
     </Screen>
   );
 }
 
-/** Reto del día: si se acertó y la especie revelada. */
-function DailyReveal({ hit, itemId }: { hit: boolean; itemId: string }) {
-  const item = findItem(getCatalog(), itemId);
+/** Reto del día: si se acertó y la especie revelada; si no, las dos comparadas. */
+function DailyReveal({ result }: { result: QuestionResult }) {
+  const catalog = getCatalog();
+  const hit = result.correct;
+  const item = findItem(catalog, result.question.itemId);
+  const chosen = result.answeredItemId ? findItem(catalog, result.answeredItemId) : undefined;
   return (
     <>
       <PageIntro
@@ -128,15 +134,19 @@ function DailyReveal({ hit, itemId }: { hit: boolean; itemId: string }) {
             : 'No pasa nada: ahora ya tienes una pista más para recordarla.'
         }
       />
-      {item && (
-        <PhotoCover
-          imageId={item.image_ids[0]}
-          eyebrow="La especie de hoy"
-          title={item.answer.name}
-          italicTitle
-          detail={commonNames(item)}
-          height={240}
-        />
+      {item && !hit && chosen ? (
+        <DailyComparison correct={item} correctImageId={result.question.imageId} chosen={chosen} />
+      ) : (
+        item && (
+          <PhotoCover
+            imageId={result.question.imageId}
+            eyebrow="La especie de hoy"
+            title={item.answer.name}
+            italicTitle
+            detail={commonNames(item)}
+            height={240}
+          />
+        )
       )}
     </>
   );

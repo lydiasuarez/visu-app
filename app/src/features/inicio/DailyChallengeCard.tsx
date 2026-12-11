@@ -19,34 +19,40 @@ import {
 } from '@/theme';
 
 const CHALLENGE_HEIGHT = 300;
+const SOLVED_HEIGHT = 235;
 const CHALLENGE_BLUR = 18;
 const CHALLENGE_SHADOW = 7;
 const MYSTERY = 64;
 
 interface Props {
-  /** Foto de la especie del día (se muestra desenfocada: es la sorpresa). */
+  /** Foto de la especie del día (desenfocada hasta hacer el reto: es la sorpresa). */
   imageId: string;
+  /** Ya hecho hoy: se ve la especie y se va directo al resultado. */
+  solved?: { name: string; correct: boolean };
   onPress: () => void;
 }
 
-/** Tarjeta del reto del día: foto oculta y botón para empezar. */
-export function DailyChallengeCard({ imageId, onPress }: Props) {
+/** Tarjeta del reto del día: foto oculta para empezar o, ya hecho, la especie descubierta. */
+export function DailyChallengeCard({ imageId, solved, onPress }: Props) {
+  const label = solved
+    ? `Reto completado. Especie descubierta: ${solved.name}. Ver resultado`
+    : 'Reto del día: una imagen oculta. ¿Qué especie será? Empezar reto';
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel="Reto del día: una imagen oculta. ¿Qué especie será? Empezar reto"
+      accessibilityLabel={label}
       style={({ pressed }) => [styles.challenge, pressed && styles.challengePressed]}
     >
-      <View style={styles.challengeBox}>
+      <View style={[styles.challengeBox, solved && styles.solvedBox]}>
         <Image
           source={photoSource(imageId)}
           style={StyleSheet.absoluteFill}
           contentFit="cover"
-          blurRadius={CHALLENGE_BLUR}
+          blurRadius={solved ? 0 : CHALLENGE_BLUR}
           accessible={false}
         />
-        <View style={styles.challengeShade} />
+        {!solved && <View style={styles.challengeShade} />}
         {/* Más oscuro abajo, detrás del texto pequeño: se lee aunque la foto sea clara. */}
         <LinearGradient
           colors={['transparent', colors.scrimStrong]}
@@ -54,19 +60,40 @@ export function DailyChallengeCard({ imageId, onPress }: Props) {
           style={styles.textShade}
           pointerEvents="none"
         />
-        <View style={styles.tag}>
-          <Icon name="spark" size={14} color={colors.accentInk} />
-          <Text style={styles.tagText}>Reto del día</Text>
+        <View style={[styles.tag, solved && styles.solvedTag]}>
+          <Icon
+            name={solved ? 'check' : 'spark'}
+            size={14}
+            color={solved ? colors.correct : colors.accentInk}
+          />
+          <Text style={[styles.tagText, solved && styles.solvedTagText]}>
+            {solved ? 'Reto completado' : 'Reto del día'}
+          </Text>
         </View>
-        <View style={styles.mystery}>
-          <Text style={styles.mysteryText}>?</Text>
-        </View>
-        <View style={styles.challengeText}>
-          <Text style={styles.challengeEyebrow}>Una imagen oculta</Text>
-          <Text style={styles.challengeTitle}>¿Qué especie será?</Text>
-          <Text style={styles.challengeDetail}>Descúbrela y pon a prueba tu memoria</Text>
-          <CardCta label="Empezar reto" />
-        </View>
+        {solved ? (
+          <View style={styles.challengeText}>
+            <Text style={styles.challengeEyebrow}>Especie descubierta</Text>
+            <Text style={[styles.challengeTitle, styles.solvedTitle]}>{solved.name}</Text>
+            <Text style={styles.challengeDetail}>
+              {solved.correct
+                ? 'Buen trabajo: vuelve a verla cuando quieras'
+                : 'Mira en qué se diferencian'}
+            </Text>
+            <CardCta label="Ver resultado" />
+          </View>
+        ) : (
+          <>
+            <View style={styles.mystery}>
+              <Text style={styles.mysteryText}>?</Text>
+            </View>
+            <View style={styles.challengeText}>
+              <Text style={styles.challengeEyebrow}>Una imagen oculta</Text>
+              <Text style={styles.challengeTitle}>¿Qué especie será?</Text>
+              <Text style={styles.challengeDetail}>Descúbrela y pon a prueba tu memoria</Text>
+              <CardCta label="Empezar reto" />
+            </View>
+          </>
+        )}
       </View>
     </Pressable>
   );
@@ -83,6 +110,11 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     backgroundColor: colors.photoBackground,
   },
+  solvedBox: { height: SOLVED_HEIGHT },
+  solvedTag: { backgroundColor: colors.correctSoft },
+  solvedTagText: { color: colors.correct },
+  // Nombre científico: en cursiva.
+  solvedTitle: { fontFamily: fonts.italic },
   challengeShade: {
     position: 'absolute',
     top: 0,
