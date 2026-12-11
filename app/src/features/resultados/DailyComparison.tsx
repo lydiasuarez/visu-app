@@ -1,7 +1,6 @@
 import { Image } from 'expo-image';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { commonNames } from '@/components/format';
 import { heading } from '@/components/heading';
 import { Icon } from '@/components/Icon';
 import { IconTile } from '@/components/IconTile';
@@ -11,7 +10,7 @@ import type { Item } from '@/core/types';
 import { border, colors, font, fonts, overline, radius, solidShadow, spacing } from '@/theme';
 
 const PHOTO_HEIGHT = 133;
-const RANK_COLUMN = 84;
+const RANK_COLUMN = 72;
 
 interface Props {
   correct: Item;
@@ -104,7 +103,8 @@ function SpeciesCard({
   isCorrect?: boolean;
 }) {
   const caption = isCorrect ? 'La correcta' : 'Tu elección';
-  const names = commonNames(item);
+  // Solo el primer nombre común, como en el diseño (la lista entera ocupa mucho).
+  const names = item.common_names_es[0] ?? '';
   return (
     // Se lee como una sola cosa: «La correcta: Arenicola marina, gusana de mar».
     <View
@@ -181,13 +181,13 @@ const styles = StyleSheet.create({
     marginTop: spacing.xs,
     marginHorizontal: spacing.sm,
     fontFamily: fonts.italic,
-    fontSize: font.body,
+    fontSize: font.small,
     color: colors.text,
   },
   cardCommon: {
     marginHorizontal: spacing.sm,
     fontFamily: fonts.body,
-    fontSize: font.small,
+    fontSize: font.tiny,
     color: colors.textMuted,
   },
 
@@ -216,13 +216,14 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    minHeight: 44,
+    minHeight: 40,
     borderTopWidth: border.thin,
     borderTopColor: colors.border,
   },
-  headRow: { borderTopWidth: 0, minHeight: 36, backgroundColor: colors.background },
+  headRow: { borderTopWidth: 0, minHeight: 34, backgroundColor: colors.background },
   rankCell: { width: RANK_COLUMN, paddingLeft: spacing.sm },
-  rankText: { ...overline, fontFamily: fonts.black, fontSize: font.tiny },
+  // Como en el diseño: «Filo», sin mayúsculas.
+  rankText: { fontFamily: fonts.black, fontSize: font.tiny, color: colors.textMuted },
   cell: {
     flex: 1,
     paddingHorizontal: spacing.sm,
@@ -230,7 +231,7 @@ const styles = StyleSheet.create({
     fontFamily: fonts.bodyBold,
     fontSize: font.small,
   },
-  headCell: { color: colors.textMuted },
+  headCell: { fontSize: font.tiny, color: colors.textMuted },
   chosenHead: { color: colors.wrong },
   correctCell: { color: colors.correct },
   chosenCell: { color: colors.wrong, borderLeftWidth: border.thin, borderLeftColor: colors.border },

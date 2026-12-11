@@ -59,7 +59,9 @@ export default function ResultsScreen() {
     // Sin "Atrás": volvería al test ya terminado; se sale con los botones de abajo.
     <Screen
       title={daily ? 'Reto del día' : demo ? 'Prueba sin cuenta' : 'Resumen de práctica'}
-      footer={footer}
+      // En el reto del día, como en el diseño, los botones van al final del
+      // contenido (fijos abajo taparían la comparación).
+      footer={daily ? undefined : footer}
       align={daily ? 'center' : 'start'}
     >
       {daily ? (
@@ -103,6 +105,7 @@ export default function ResultsScreen() {
       ) : (
         <Text style={styles.perfect}>¡Sin fallos!</Text>
       )}
+      {daily && <View style={styles.actions}>{footer}</View>}
     </Screen>
   );
 }
@@ -154,6 +157,7 @@ function DailyReveal({ result }: { result: QuestionResult }) {
 
 const styles = StyleSheet.create({
   list: { gap: spacing.sm },
+  actions: { gap: spacing.sm, marginTop: spacing.sm },
   perfect: {
     fontSize: font.large,
     textAlign: 'center',
