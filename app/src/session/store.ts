@@ -263,6 +263,11 @@ export function startDemo(): number {
   return questions.length;
 }
 
+/** Al salir de la demo (vuelta al acceso): se descarta y ya no abre nada más. */
+export function endDemo(): void {
+  if (state.session?.origin === 'demo') setState({ session: null });
+}
+
 /** Reto del día: una sola pregunta (nivel fácil, corrección al momento). */
 export function startDaily(itemId: string): boolean {
   const question = buildDailyQuestion(getCatalog(), itemId, state.regionIds);

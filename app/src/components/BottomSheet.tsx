@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useEffectEvent, type ReactNode } from 'react';
 import {
   BackHandler,
   KeyboardAvoidingView,
@@ -16,32 +16,47 @@ interface Props {
   /** Nombre del diálogo para el lector de pantalla. */
   label: string;
   onClose: () => void;
+  /** false mientras no se puede cerrar (p. ej. enviando): el velo y Atrás no hacen nada. */
+  closable?: boolean;
   children: ReactNode;
 }
 
 /**
  * Hoja que sube desde abajo, sobre un velo. Se pone en `Screen overlay`, así
  * queda dentro de la pantalla (también en el marco de móvil de la web).
- * Se cierra tocando el velo o con Atrás en Android.
+ * Se cierra tocando el velo, con Atrás en Android o con Escape en la web; la
+ * pantalla de debajo queda oculta para el lector de pantalla (ver Screen).
  */
-export function BottomSheet({ label, onClose, children }: Props) {
+export function BottomSheet({ label, onClose, closable = true, children }: Props) {
   const insets = useSafeAreaInsets();
+  // Una sola suscripción mientras está abierta (así ninguna otra se pone delante).
+  const close = useEffectEvent(() => {
+    if (closable) onClose();
+  });
   useEffect(() => {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
-      onClose();
+      close();
       return true;
     });
-    return () => sub.remove();
-  }, [onClose]);
+    // En la web, Escape también cierra.
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close();
+    if (Platform.OS === 'web') document.addEventListener('keydown', onKey);
+    return () => {
+      sub.remove();
+      if (Platform.OS === 'web') document.removeEventListener('keydown', onKey);
+    };
+  }, []);
 
   return (
     <KeyboardAvoidingView
       style={styles.wrap}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      // Android ya no encoge la ventana con el teclado (pantalla completa): hay que hacerlo aquí.
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      aria-modal
     >
       <Pressable
         style={styles.backdrop}
-        onPress={onClose}
+        onPress={closable ? onClose : undefined}
         accessibilityRole="button"
         accessibilityLabel="Cerrar"
       />

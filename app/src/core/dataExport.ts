@@ -45,7 +45,7 @@ export function buildDataExport(
 export const DATA_EXPORT_OFFLINE =
   'Hace falta conexión a internet para preparar tus datos. Inténtalo de nuevo con conexión.';
 export const DATA_EXPORT_UNAVAILABLE =
-  'Este dispositivo no permite compartir archivos. Prueba desde la web de VISU.';
+  'No se ha podido guardar ni compartir el archivo en este dispositivo. Inténtalo otra vez o prueba desde la web de VISU.';
 
 /**
  * Aviso tras preparar el archivo si quedaron sesiones en el móvil sin subir

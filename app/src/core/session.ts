@@ -20,7 +20,7 @@ export interface SessionOptions {
 }
 
 /** Imagen aleatoria del item. */
-function randomImage(item: Item, rng: Rng): string {
+export function randomImage(item: Item, rng: Rng = defaultRng): string {
   if (item.image_ids.length === 0) throw new Error(`El item ${item.id} no tiene imágenes`);
   return pick(item.image_ids, rng);
 }

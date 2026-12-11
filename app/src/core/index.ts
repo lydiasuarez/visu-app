@@ -24,7 +24,17 @@ export {
   type OptionState,
   type SessionOptions,
 } from './session';
-export { buildDailyQuestion, dailyItem, dayKey } from './daily';
+export {
+  buildDailyQuestion,
+  DAILY_OPTIONS,
+  dailyComparison,
+  dailyGroup,
+  dailyItem,
+  dayKey,
+  parseDailyRecord,
+  type DailyComparison,
+  type DailyRecord,
+} from './daily';
 export { sessionExit, type SavedOrigin, type SessionExit, type SessionOrigin } from './exit';
 export { buildDemoSession, DEMO_SIZE, type DemoSession } from './demo';
 export { sessionScore, type SessionScore } from './score';

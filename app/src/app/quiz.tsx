@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
+import { BackHandler, StyleSheet, Text, View } from 'react-native';
 
 import { Announcer } from '@/components/Announcer';
 import { Button } from '@/components/Button';
@@ -114,6 +114,17 @@ function QuizRunner({ session }: { session: StudySession }) {
     if (ok) router.dismissTo(sessionExit(session.origin, session.topicId).route);
   };
 
+  // Atrás en Android = «Salir» (con su aviso), salvo con la hoja de avisos
+  // abierta, que se cierra ella. Una sola suscripción, siempre con lo último.
+  const onBack = useEffectEvent(() => {
+    if (!reporting) void quit();
+    return true;
+  });
+  useEffect(() => {
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => onBack());
+    return () => sub.remove();
+  }, []);
+
   // Sin cartel visual de resultado (basta con marcar las opciones), pero el
   // lector de pantalla sí debe enterarse.
   const announcement = !revealed
@@ -203,9 +214,9 @@ function QuizRunner({ session }: { session: StudySession }) {
         ) : (
           <Button label="Ver por qué" variant="text" onPress={() => setShowWhy(true)} />
         ))}
-      {/* Sin cuenta no hay a dónde enviarlo (solo en desarrollo, sin base de datos). */}
-      {/* Avisar necesita cuenta (en la demo no hay). */}
-      {account.signedIn && (
+      {/* Avisar necesita cuenta (en la demo no hay). En el reto del día se salta
+          solo al resultado: allí no da tiempo (se puede avisar desde la ficha). */}
+      {account.signedIn && !daily && (
         <Button
           label="Reportar un problema"
           variant="link"

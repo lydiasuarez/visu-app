@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { buttonHeight, colors, font, fonts, spacing } from '@/theme';
@@ -61,37 +61,52 @@ export function Screen({
       style={styles.safe}
       edges={inTabs ? ['top', 'left', 'right'] : ['top', 'bottom', 'left', 'right']}
     >
-      {hasHeader && (
-        <View style={styles.header}>
-          <View style={side}>
-            {onBack && <RoundIconButton icon={backIcon} label={backLabel} onPress={onBack} />}
+      {/* Con una capa encima (hoja, diálogo), lo de debajo no existe para el
+          lector de pantalla ni para el teclado. */}
+      <View style={styles.flex} {...hiddenBehind(Boolean(overlay))}>
+        {hasHeader && (
+          <View style={styles.header}>
+            <View style={side}>
+              {onBack && <RoundIconButton icon={backIcon} label={backLabel} onPress={onBack} />}
+            </View>
+            {center ? (
+              <View style={styles.center}>{center}</View>
+            ) : title ? (
+              <Text style={styles.title} numberOfLines={1} {...heading(1)}>
+                {title}
+              </Text>
+            ) : (
+              <View style={styles.center} />
+            )}
+            <View style={[side, styles.sideRight]}>{right}</View>
           </View>
-          {center ? (
-            <View style={styles.center}>{center}</View>
-          ) : title ? (
-            <Text style={styles.title} numberOfLines={1} {...heading(1)}>
-              {title}
-            </Text>
-          ) : (
-            <View style={styles.center} />
-          )}
-          <View style={[side, styles.sideRight]}>{right}</View>
-        </View>
-      )}
-      {scroll ? (
-        <ScrollView
-          style={styles.flex}
-          contentContainerStyle={[styles.content, align !== 'start' && ALIGN[align]]}
-        >
-          {children}
-        </ScrollView>
-      ) : (
-        <View style={styles.flex}>{children}</View>
-      )}
-      {footer && <View style={styles.footer}>{footer}</View>}
+        )}
+        {scroll ? (
+          <ScrollView
+            style={styles.flex}
+            contentContainerStyle={[styles.content, align !== 'start' && ALIGN[align]]}
+          >
+            {children}
+          </ScrollView>
+        ) : (
+          <View style={styles.flex}>{children}</View>
+        )}
+        {footer && <View style={styles.footer}>{footer}</View>}
+      </View>
       {overlay}
     </SafeAreaView>
   );
+}
+
+/** Oculta la pantalla de debajo mientras hay una capa encima (iOS, Android y web). */
+function hiddenBehind(hidden: boolean) {
+  if (!hidden) return {};
+  return {
+    'aria-hidden': true,
+    importantForAccessibility: 'no-hide-descendants' as const,
+    // En la web, además, el teclado no puede llegar a lo de debajo.
+    ...(Platform.OS === 'web' ? { inert: true } : {}),
+  };
 }
 
 const ALIGN = {

@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { BackHandler, StyleSheet, Text, View } from 'react-native';
 
@@ -20,7 +20,7 @@ import {
   type AuthError,
 } from '@/core';
 import { confirmEmailCode, requestEmailCode, type AuthResult } from '@/session/account';
-import { startDemo } from '@/session/store';
+import { endDemo, startDemo } from '@/session/store';
 import { colors, font, fonts, spacing } from '@/theme';
 
 type Step = 'email' | 'code';
@@ -75,6 +75,10 @@ export default function AccessScreen() {
     setError(null);
     setNotice('');
   };
+
+  // Al volver aquí desde la demo (terminada o no), se descarta: el test y el
+  // resumen dejan de abrirse sin cuenta.
+  useFocusEffect(endDemo);
 
   // Atrás en Android, en el paso del código: vuelve al email.
   useEffect(() => {

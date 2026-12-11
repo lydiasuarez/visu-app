@@ -53,8 +53,16 @@ test('desde una pregunta: elige el motivo, comenta y llega a los revisores', asy
   await expect(page.getByRole('progressbar', { name: 'Pregunta 1 de 10' })).toBeVisible();
 });
 
-test('se cierra tocando fuera o con Cancelar, sin enviar nada', async ({ page }) => {
+test('se cierra tocando fuera, con Escape o con Cancelar, sin enviar nada', async ({ page }) => {
   const fake = await openQuestion(page);
+  await page.getByRole('button', { name: 'Reportar un problema' }).click();
+  // Mientras está abierta, la pregunta de debajo no existe para el lector de pantalla.
+  await expect(page.getByRole('radiogroup', { name: 'Opciones' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Salir', exact: true })).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await expect(sheet(page)).toHaveCount(0);
+  await expect(page.getByRole('radiogroup', { name: 'Opciones' })).toBeVisible();
+
   await page.getByRole('button', { name: 'Reportar un problema' }).click();
   await page.getByRole('button', { name: 'Cancelar', exact: true }).click();
   await expect(sheet(page)).toHaveCount(0);

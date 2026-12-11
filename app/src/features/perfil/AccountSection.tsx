@@ -36,7 +36,8 @@ export function AccountSection({ email }: { email: string | null }) {
     run('export', async () => {
       const result = await exportMyData();
       if (!result) return showMessage('No se han podido preparar tus datos', DATA_EXPORT_OFFLINE);
-      if (!(await shareFile(result.file))) {
+      const saved = await shareFile(result.file).catch(() => false);
+      if (!saved) {
         return showMessage('No se ha podido guardar el archivo', DATA_EXPORT_UNAVAILABLE);
       }
       const notice = dataExportNotice(result.unsent);

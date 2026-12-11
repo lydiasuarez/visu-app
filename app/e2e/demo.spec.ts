@@ -35,6 +35,9 @@ test('sin cuenta: 5 preguntas, el resumen invita a crear la cuenta y no se guard
   await expect(page.getByRole('button', { name: 'Repetir fallos' })).toHaveCount(0);
   await page.getByRole('button', { name: 'Crear mi cuenta' }).click();
   await expect(page.getByLabel('Tu email')).toBeVisible();
+  // La demo se ha descartado: su resumen ya no se abre ni con un enlace directo.
+  await page.goto('/results');
+  await expect(page.getByLabel('Tu email')).toBeVisible();
 
   const writes = fake.calls.filter((c) => c.method !== 'GET' && c.path.startsWith('/rest/v1/'));
   expect(writes).toEqual([]);

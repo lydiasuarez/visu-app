@@ -60,7 +60,7 @@ export function ReportSheet({ itemId, imageId, onClose }: Props) {
   }
 
   return (
-    <BottomSheet label="Reportar un problema" onClose={onClose}>
+    <BottomSheet label="Reportar un problema" onClose={onClose} closable={!busy}>
       <View style={styles.head}>
         <Text style={styles.title} {...heading(2)}>
           Reportar un problema
