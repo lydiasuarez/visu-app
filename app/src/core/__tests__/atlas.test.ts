@@ -121,18 +121,15 @@ describe('searchItems', () => {
 });
 
 describe('taxonomyRows', () => {
-  it('da reino → género con latín y, si existe, español', () => {
+  it('da filo → familia solo en español, como el temario', () => {
     const rows = taxonomyRows(getItem(catalog, 'taenia-solium'));
-    expect(rows.map((r) => r.label)).toEqual([
-      'Reino',
-      'Filo',
-      'Clase',
-      'Orden',
-      'Familia',
-      'Género',
-    ]);
-    expect(rows[0]).toMatchObject({ latin: 'Animalia', spanish: null });
-    expect(rows[4]).toMatchObject({ latin: 'Taeniidae', spanish: 'Ténidos' });
+    expect(rows.map((r) => r.label)).toEqual(['Filo', 'Clase', 'Orden', 'Familia']);
+    expect(rows[3]).toMatchObject({ rank: 'family', name: 'Ténidos' });
+  });
+
+  it('todas las especies tienen su clasificación completa en español', () => {
+    const incomplete = catalog.items.filter((i) => taxonomyRows(i).length < 4).map((i) => i.id);
+    expect(incomplete).toEqual([]);
   });
 
   it('omite los rangos sin datos', () => {

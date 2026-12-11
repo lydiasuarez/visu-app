@@ -91,6 +91,11 @@ describe('sessionToRows', () => {
         },
       ],
     });
-    expect(answers[0]).toMatchObject({ options: [], answered_text: 'Aa bb', answered_item_id: null, level: 4 });
+    expect(answers[0]).toMatchObject({
+      options: [],
+      answered_text: 'Aa bb',
+      answered_item_id: null,
+      level: 4,
+    });
   });
 });

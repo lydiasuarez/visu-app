@@ -10,7 +10,7 @@ interface Props {
 const DOT = 8;
 const LINE = 2;
 
-/** Taxonomía en vertical (reino → género): latín en cursiva y, debajo, el nombre en español. */
+/** Taxonomía en vertical (filo → familia), en español como en el temario. */
 export function TaxonomyTree({ rows }: Props) {
   return (
     <View style={styles.tree}>
@@ -18,10 +18,7 @@ export function TaxonomyTree({ rows }: Props) {
         <View key={r.rank} style={[styles.row, i === rows.length - 1 && styles.last]}>
           <View style={styles.dot} />
           <Text style={styles.label}>{r.label}</Text>
-          <View style={styles.values}>
-            {r.latin && <Text style={styles.latin}>{r.latin}</Text>}
-            {r.spanish && r.spanish !== r.latin && <Text style={styles.spanish}>{r.spanish}</Text>}
-          </View>
+          <Text style={styles.name}>{r.name}</Text>
         </View>
       ))}
     </View>
@@ -53,7 +50,11 @@ const styles = StyleSheet.create({
     backgroundColor: colors.correctBorder,
   },
   label: { fontFamily: fonts.body, fontSize: font.small, color: colors.textMuted },
-  values: { flex: 1, alignItems: 'flex-end' },
-  latin: { fontFamily: fonts.italic, fontSize: font.body, color: colors.text },
-  spanish: { fontFamily: fonts.body, fontSize: font.small, color: colors.textMuted },
+  name: {
+    flex: 1,
+    textAlign: 'right',
+    fontFamily: fonts.bodyBold,
+    fontSize: font.body,
+    color: colors.text,
+  },
 });

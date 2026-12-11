@@ -96,7 +96,10 @@ describe('uploadFailure', () => {
 
 describe('regionsAfterSignIn', () => {
   it('mandan las comunidades de la cuenta', () => {
-    expect(regionsAfterSignIn(['murcia'], ['andalucia'])).toEqual({ regionIds: ['andalucia'], upload: false });
+    expect(regionsAfterSignIn(['murcia'], ['andalucia'])).toEqual({
+      regionIds: ['andalucia'],
+      upload: false,
+    });
   });
   it('si la cuenta no tiene, se quedan las del móvil y se suben', () => {
     expect(regionsAfterSignIn(['murcia'], [])).toEqual({ regionIds: ['murcia'], upload: true });
@@ -127,14 +130,17 @@ describe('isUsableCatalog', () => {
     const noExam = loadCatalog();
     noExam.items = noExam.items.filter((i) => i.status !== 'exam');
     const futureSchema = { ...loadCatalog(), schema_version: 2 };
-    [noImages, unknownRegion, noExam, futureSchema].forEach((c) => expect(isUsableCatalog(c)).toBe(false));
+    [noImages, unknownRegion, noExam, futureSchema].forEach((c) =>
+      expect(isUsableCatalog(c)).toBe(false),
+    );
   });
 });
 
 describe('copia del catálogo en el móvil', () => {
   const bundled = loadCatalog();
   const print = catalogFingerprint(bundled);
-  const saved = (over: object = {}) => JSON.stringify({ version: 4, bundled: print, catalog: bundled, ...over });
+  const saved = (over: object = {}) =>
+    JSON.stringify({ version: 4, bundled: print, catalog: bundled, ...over });
 
   it('la huella cambia si cambia el catálogo empaquetado', () => {
     const other = loadCatalog();
@@ -154,7 +160,16 @@ describe('copia del catálogo en el móvil', () => {
 });
 
 describe('isCatalogSnapshot', () => {
-  const lists = { regions: [], topics: [], items: [], itemTopics: [], itemRegions: [], images: [], confusions: [], confusionItems: [] };
+  const lists = {
+    regions: [],
+    topics: [],
+    items: [],
+    itemTopics: [],
+    itemRegions: [],
+    images: [],
+    confusions: [],
+    confusionItems: [],
+  };
   it('comprueba la forma de lo que devuelve get_catalog', () => {
     expect(isCatalogSnapshot({ version: 3, schemaVersion: 1, ...lists })).toBe(true);
     expect(isCatalogSnapshot({ version: null, schemaVersion: 1, ...lists })).toBe(false);

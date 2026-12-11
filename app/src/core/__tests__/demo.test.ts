@@ -25,7 +25,8 @@ describe('buildDemoSession', () => {
   });
 
   it('cambia de una vez a otra', () => {
-    const ids = (seed: number) => buildDemoSession(catalog, mulberry32(seed)).questions.map((q) => q.itemId);
+    const ids = (seed: number) =>
+      buildDemoSession(catalog, mulberry32(seed)).questions.map((q) => q.itemId);
     expect(ids(3)).not.toEqual(ids(4));
   });
 

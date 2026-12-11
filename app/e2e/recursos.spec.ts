@@ -44,7 +44,9 @@ test('del bloque a la ficha: grupos, cuadrícula ordenable, ficha y vuelta atrá
     page.getByText('Actinia roja o tomate de mar').filter({ visible: true }).last(),
   ).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Taxonomía' })).toBeVisible();
-  await expect(page.getByText('Animalia', { exact: true })).toBeVisible();
+  // Solo en español, como en el temario (sin el latín de GBIF).
+  await expect(page.getByText('Filo', { exact: true })).toBeVisible();
+  await expect(page.getByText('Animalia', { exact: true })).toHaveCount(0);
   await expect(page.getByText('Foto 1 de 2')).toBeVisible();
   await page.getByRole('button', { name: 'Foto siguiente' }).click();
   await expect(page.getByText('Foto 2 de 2')).toBeVisible();

@@ -5,7 +5,7 @@
  */
 import { examItems } from './catalog';
 import { confusionPartners } from './distractors';
-import { RANK_LABELS_ES, RANKS, deepestSharedRank, sharedDepth, type Rank } from './taxonomy';
+import { RANK_LABELS_ES, deepestSharedRank, sharedDepth, type Rank } from './taxonomy';
 import type { Catalog, Confusion, Item, Topic } from './types';
 
 // ---------------------------------------------------------------- bloques
@@ -169,20 +169,21 @@ export function searchItems(items: readonly Item[], query: string): Item[] {
 
 export interface TaxonomyRow {
   rank: Rank;
-  /** "Reino", "Filo"… */
+  /** "Filo", "Clase"… */
   label: string;
-  latin: string | null;
-  spanish: string | null;
+  /** Nombre en español, como en el temario ("Anélidos"). */
+  name: string;
 }
 
-/** Filas de la taxonomía (reino → género) que tengan algún dato. */
+/** Rangos que da el temario (en español): el reino es el bloque y el género va en el nombre. */
+const SYLLABUS_RANKS = ['phylum', 'class', 'order', 'family'] as const;
+
+/** Filas de la taxonomía en español (filo → familia), solo las que tienen dato. */
 export function taxonomyRows(item: Item): TaxonomyRow[] {
-  return RANKS.map((rank) => ({
-    rank,
-    label: RANK_LABELS_ES[rank],
-    latin: item.taxonomy?.[rank] ?? null,
-    spanish: rank === 'kingdom' || rank === 'genus' ? null : (item.taxonomy_es?.[rank] ?? null),
-  })).filter((r) => r.latin !== null || r.spanish !== null);
+  return SYLLABUS_RANKS.flatMap((rank) => {
+    const name = item.taxonomy_es?.[rank];
+    return name ? [{ rank, label: RANK_LABELS_ES[rank], name }] : [];
+  });
 }
 
 export interface Lookalike {

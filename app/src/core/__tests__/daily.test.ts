@@ -128,14 +128,13 @@ describe('dailyComparison', () => {
       'a',
       'b',
     );
-    expect(c.rows.map((r) => r.rank)).toEqual(['Filo', 'Clase', 'Orden', 'Familia', 'Género']);
+    expect(c.rows.map((r) => r.rank)).toEqual(['Filo', 'Clase', 'Orden', 'Familia']);
     expect(c.rows[0]).toEqual({
       rank: 'Filo',
       correct: 'Annelida',
       chosen: 'Nematoda',
       italic: false,
     });
-    expect(c.rows[4].italic).toBe(true); // el género, en latín
     expect(c.shared).toEqual({ text: 'Solo comparten el reino', name: 'Animalia', italic: false });
     expect(c.clue).toBeUndefined();
   });

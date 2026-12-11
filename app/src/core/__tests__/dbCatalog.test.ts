@@ -38,7 +38,12 @@ function rowsFromCatalog(catalog: Catalog): CatalogRows {
       position: catalog.items.find((i) => i.id === m.item_id)!.image_ids.indexOf(m.id),
       published: true,
     })),
-    confusions: catalog.confusions.map(({ id, differences, tips, origin }) => ({ id, differences, tips, origin })),
+    confusions: catalog.confusions.map(({ id, differences, tips, origin }) => ({
+      id,
+      differences,
+      tips,
+      origin,
+    })),
     confusionItems: catalog.confusions.flatMap((c) =>
       c.items.map((item_id, position) => ({ confusion_id: c.id, item_id, position })),
     ),
@@ -108,9 +113,23 @@ describe('catalogFromRows', () => {
 
   it('completa con null la taxonomía que venga a medias', () => {
     const rows = rowsFromCatalog(catalog);
-    rows.items = [{ ...rows.items[0], taxonomy: { genus: 'Aa' }, taxonomy_es: {}, problems: [{ type: 'other' }] }];
+    rows.items = [
+      {
+        ...rows.items[0],
+        taxonomy: { genus: 'Aa' },
+        taxonomy_es: {},
+        problems: [{ type: 'other' }],
+      },
+    ];
     const [item] = catalogFromRows(rows).items;
-    expect(item.taxonomy).toEqual({ kingdom: null, phylum: null, class: null, order: null, family: null, genus: 'Aa' });
+    expect(item.taxonomy).toEqual({
+      kingdom: null,
+      phylum: null,
+      class: null,
+      order: null,
+      family: null,
+      genus: 'Aa',
+    });
     expect(item.taxonomy_es).toEqual({ phylum: null, class: null, order: null, family: null });
     expect(item.problems).toEqual([{ type: 'other', detail: '', proposed_name: null }]);
   });

@@ -65,7 +65,7 @@ export function dailyGroup(catalog: Catalog, item: Item): string | null {
 }
 
 export interface DailyComparison {
-  /** Filo → género de las dos especies («?» si falta el dato). `italic`: el género (latín). */
+  /** Filo → familia de las dos especies, en español («?» si falta el dato). */
   rows: { rank: string; correct: string; chosen: string; italic: boolean }[];
   /**
    * Hasta dónde comparten: «Solo comparten el reino» + «Animalia». `name` va
@@ -123,11 +123,12 @@ export function dailyComparison(
   chosenId: string,
 ): DailyComparison {
   const { correct, chosen, confusion } = explainMistake(catalog, correctId, chosenId);
-  const rows = RANKS.filter((rank) => rank !== 'kingdom').map((rank) => ({
+  // Como en el temario: filo → familia en español.
+  const rows = RANKS.filter((rank) => rank !== 'kingdom' && rank !== 'genus').map((rank) => ({
     rank: RANK_LABELS_ES[rank],
     correct: displayRank(correct, rank) ?? '?',
     chosen: displayRank(chosen, rank) ?? '?',
-    italic: rank === 'genus',
+    italic: false,
   }));
   const shared = sharedText(correct, chosen);
   const clue = confusion?.differences.trim()
